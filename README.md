@@ -1,20 +1,10 @@
-# Project Name
-> Outline a brief description of your project.
-> Live demo [_here_](https://www.example.com). <!-- If you have the project hosted somewhere, include the link here. -->
+# Balance Bloom
 
-## Table of Contents
-* [General Info](#general-information)
-* [Technologies Used](#technologies-used)
-* [Features](#features)
-* [Screenshots](#screenshots)
-* [Setup](#setup)
-* [Usage](#usage)
-* [Project Status](#project-status)
-* [Room for Improvement](#room-for-improvement)
-* [Acknowledgements](#acknowledgements)
-* [Contact](#contact)
-<!-- * [License](#license) -->
-
+## Description
+- Our team consists of Gloria Ejikeme, Jackie Medrano, Jade Wilson, Nina Kesel, Olivia Dixon, and Prakriti Gautam. 
+- We are creating a web app that would act as a hub for tracking health and wellness. This app will allow users to improve their health and wellness by offering searching for healthy and nutritious recipes, allow users to track their menstrual cycles and allow users to track their mood and energy. 
+- We’re doing the app for girls and women who either want to learn about self-care or simply keep track of their habits. 
+- We’re doing this to help more women learn about their personal needs and habits. We want to be able to impact this demographic and inspire them to be the best version of themselves as possible. 
 
 ## General Information
 - Provide general information about your project here.
@@ -25,65 +15,53 @@
 
 
 ## Technologies Used
-- Tech 1 - version 1.0
-- Tech 2 - version 2.0
-- Tech 3 - version 3.0
+- Basic / Tools: GitKraken, Jira, Slack, Bitbucket, VS Code, GitHub 
+- Languages: Python, HTML / CSS, JavaScript 
+- Database: MongoDB 
+- Frameworks / Libraries: Flask (backend API), React (frontend), Express (if used for additional Node services) 
 
 
 ## Features
 List the ready features here:
-- Awesome feature 1
-- Awesome feature 2
-- Awesome feature 3
+- Recipe Suggester 
+
+What it does: Suggests recipes filtered by dietary restrictions (vegan, vegetarian, gluten-free, dairy-free), calorie goals, prep time, and ingredients on hand. Option to save favorites and log meals. 
+
+Who uses it: App users (girls/women tracking nutrition). 
+
+User stories: 
+
+As a user with a gluten sensitivity, I want recipe suggestions that are gluten-free so I can safely eat them. 
+
+As a busy student, I want recipes under 20 minutes so I can cook on tight schedules. 
+
+As someone tracking calories, I want to log the suggested meal to my daily intake. 
+
+- Menstrual Tracker 
+
+What it does: Users input past cycle start/end dates; the app predicts next cycle start, fertile window, and shows cycle history with symptom tagging. Optionally displays reminders (period coming in X days). 
+
+Who uses it: Anyone who menstruates and wants cycle awareness. 
+
+User stories:
+As a user who records period dates, I want to see the predicted next start date so I can prepare. 
+
+As someone tracking symptoms, I want to log cramps and mood so I can see patterns over time. 
+
+- Mood & Energy Journal 
+
+What it does: Daily journal entries for mood, energy level (1-10), tags (sleep, exercise, recipe tried), and free-text notes. Provide sentiment summary over time. 
+
+Who uses it: Users who want to reflect and track mental/energy trends. 
+
+User stories: 
+
+As a user who tried a new recipe, I want to write about it so I remember how it made me feel. 
+
+As someone tracking mental health, I want to see mood trends over the past month. 
 
 
 ## Screenshots
 ![Example screenshot](./img/screenshot.png)
 <!-- If you have screenshots you'd like to share, include them here. -->
 
-
-## Setup
-What are the project requirements/dependencies? Where are they listed? A requirements.txt or a Pipfile.lock file perhaps? Where is it located?
-
-Proceed to describe how to install / setup one's local environment / get started with the project.
-
-
-## Usage
-How does one go about using it?
-Provide various use cases and code examples here.
-
-`write-your-code-here`
-
-
-## Project Status
-Project is: _in progress_ / _complete_ / _no longer being worked on_. If you are no longer working on it, provide reasons why.
-
-
-## Room for Improvement
-Include areas you believe need improvement / could be improved. Also add TODOs for future development.
-
-Room for improvement:
-- Improvement to be done 1
-- Improvement to be done 2
-
-To do:
-- Feature to be added 1
-- Feature to be added 2
-
-
-## Acknowledgements
-Give credit here.
-- This project was inspired by...
-- This project was based on [this tutorial](https://www.example.com).
-- Many thanks to...
-
-
-## Contact
-Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
-
-
-<!-- Optional -->
-<!-- ## License -->
-<!-- This project is open source and available under the [... License](). -->
-
-<!-- You don't have to include all sections - just the one's relevant to your project -->
