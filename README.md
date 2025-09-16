@@ -2,17 +2,13 @@
 
 ## Description
 - Our team consists of Gloria Ejikeme, Jackie Medrano, Jade Wilson, Nina Kesel, Olivia Dixon, and Prakriti Gautam. 
-- We are creating a web app that would act as a hub for tracking health and wellness. 
+- We are creating a web app that would act as a hub for tracking health and wellness. This app will allow users to improve their health and wellness by offering searching for healthy and nutritious recipes, allow users to track their menstrual cycles and allow users to track their mood and energy. 
 - We’re doing the app for girls and women who either want to learn about self-care or simply keep track of their habits. 
 - We’re doing this to help more women learn about their personal needs and habits. We want to be able to impact this demographic and inspire them to be the best version of themselves as possible. 
 
 ## General Information
-- Provide general information about your project here.
-- What problem does it (intend to) solve?
-- What is the purpose of your project?
-- Why did you undertake it?
-<!-- You don't have to answer all the questions - just the ones relevant to your project. -->
 
+![Example screenshot](./img/logo.png)
 
 ## Technologies Used
 - Basic / Tools: GitKraken, Jira, Slack, Bitbucket, VS Code, GitHub 
@@ -59,7 +55,5 @@ As a user who tried a new recipe, I want to write about it so I remember how it 
 As someone tracking mental health, I want to see mood trends over the past month. 
 
 
-## Screenshots
-![Example screenshot](./img/logo.png)
-<!-- If you have screenshots you'd like to share, include them here. -->
+
 
