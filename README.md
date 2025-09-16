@@ -2,7 +2,7 @@
 
 ## Description
 - Our team consists of Gloria Ejikeme, Jackie Medrano, Jade Wilson, Nina Kesel, Olivia Dixon, and Prakriti Gautam. 
-- We are creating a web app that would act as a hub for tracking health and wellness. This app will allow users to improve their health and wellness by offering searching for healthy and nutritious recipes, allow users to track their menstrual cycles and allow users to track their mood and energy. 
+- We are creating a web app that would act as a hub for tracking health and wellness. 
 - We’re doing the app for girls and women who either want to learn about self-care or simply keep track of their habits. 
 - We’re doing this to help more women learn about their personal needs and habits. We want to be able to impact this demographic and inspire them to be the best version of themselves as possible. 
 
@@ -22,7 +22,6 @@
 
 
 ## Features
-List the ready features here:
 - Recipe Suggester 
 
 What it does: Suggests recipes filtered by dietary restrictions (vegan, vegetarian, gluten-free, dairy-free), calorie goals, prep time, and ingredients on hand. Option to save favorites and log meals. 
@@ -43,8 +42,7 @@ What it does: Users input past cycle start/end dates; the app predicts next cycl
 
 Who uses it: Anyone who menstruates and wants cycle awareness. 
 
-User stories:
-As a user who records period dates, I want to see the predicted next start date so I can prepare. 
+User stories:As a user who records period dates, I want to see the predicted next start date so I can prepare. 
 
 As someone tracking symptoms, I want to log cramps and mood so I can see patterns over time. 
 
