@@ -60,6 +60,6 @@ As someone tracking mental health, I want to see mood trends over the past month
 
 
 ## Screenshots
-![Example screenshot](./img/screenshot.png)
+![Example screenshot](./img/logo.png)
 <!-- If you have screenshots you'd like to share, include them here. -->
 
