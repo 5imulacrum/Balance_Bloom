@@ -18,10 +18,19 @@
 
 
 ## Features
+- Home Page
+
+What it does: This feature will allow users easy acess to current and future features.
+
+Who uses it: App users
+
+User stories:
+
+As a user I would like a easy and clear way to see and acess the services this app provides through a home page.
 
 - Recipe Suggester 
 
-What it does: Suggests recipes based on user searches. The searches can be filtered by dietary restrictions (vegan, vegetarian, gluten-free, dairy-free), calorie goals, prep time, and ingredients on hand. Option to save favorites and log meals. 
+What it does: This feature would suggest recipes based on user searches. The searches can be filtered by dietary restrictions (vegan, vegetarian, gluten-free, dairy-free), calorie goals, prep time, and ingredients on hand. 
 
 Who uses it: App users (girls/women tracking nutrition).
 
@@ -29,31 +38,20 @@ User stories:
 
 As a user with a gluten sensitivity, I want recipe suggestions that are gluten-free so I can safely eat them. 
 
-As a busy student, I want recipes under 20 minutes so I can cook on tight schedules. 
+As a busy student, I want to be able to search for recipes I can cook  in under 20 minutes so I can cook on tight schedules. 
 
-As someone tracking calories, I want to log the suggested meal to my daily intake. 
+As someone tracking calories, I want to log the suggested meal to my daily intake.
 
-- Menstrual Tracker 
+- Favorite Recipes
 
-What it does: Users input past cycle start/end dates; the app predicts next cycle start, fertile window, and shows cycle history with symptom tagging. Optionally displays reminders (period coming in X days). 
+What it does: This feature would allow users to save their favorite recipes.
 
-Who uses it: Anyone who menstruates and wants cycle awareness. 
-
-User stories:As a user who records period dates, I want to see the predicted next start date so I can prepare. 
-
-As someone tracking symptoms, I want to log cramps and mood so I can see patterns over time. 
-
-- Mood & Energy Journal 
-
-What it does: Daily journal entries for mood, energy level (1-10), tags (sleep, exercise, recipe tried), and free-text notes. Provide sentiment summary over time. 
-
-Who uses it: Users who want to reflect and track mental/energy trends. 
+Who uses it: App users
 
 User stories: 
 
-As a user who tried a new recipe, I want to write about it so I remember how it made me feel. 
-
-As someone tracking mental health, I want to see mood trends over the past month. 
+As a picky eater, I want a easy way to find my favorite recipies
+ 
 
 
 
