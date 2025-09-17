@@ -18,11 +18,12 @@
 
 
 ## Features
-### - Recipe Suggester 
+
+- Recipe Suggester 
 
 What it does: Suggests recipes based on user searches. The searches can be filtered by dietary restrictions (vegan, vegetarian, gluten-free, dairy-free), calorie goals, prep time, and ingredients on hand. Option to save favorites and log meals. 
 
-Who uses it: App users (girls/women tracking nutrition). 
+Who uses it: App users (girls/women tracking nutrition).
 
 User stories: 
 
