@@ -1,0 +1,132 @@
+:root {
+	--calendar-bg-color: #262829;
+	--calendar-font-color: #fff;
+	--weekdays-border-botton-color: #404040;
+	--calendar-date-hover-color: #b3b3b3;
+	--calendar-dummy-color: #505050;
+	--calendar-current-date-color: #1b1f21;
+	--calendar-today-color: linear-gradient(to bottom, #03a9f4, #2196f3)
+}
+
+* {
+	padding: 0;
+	margin: 0;
+	box-sizing: border-box;
+}
+
+.c_container {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 100vh;
+	font-family: "poppins", sans-serif;
+	overflow: hidden;
+}
+
+.calendar {
+	background-color: var(--calendar-bg-color);
+	color: var(--calendar-font-color);
+	border-radius: 5px;
+	max-width: 450px;
+	width: 100%;
+	box-shadow: 5px 5px 10px var(--calendar-bg-color);
+}
+
+.calendar_inner {
+	padding: 2rem;
+}
+
+.calendar_headings {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 1rem 0;
+}
+
+.fa-solid.fa-arrow-left,
+.fa-solid.fa-arrow-right {
+	cursor: pointer;
+	font-size: 1.2rem;
+}
+
+.current_datetime {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	background-color: var(--calendar-current-date-color);
+	padding: 0.7rem;
+	margin-bottom: 1rem;
+	border-radius: 5px;
+}
+
+.current_datetime .daytxt {
+	background-color: green;
+	color: var(--calendar-font-color);
+	border-radius: 5px;
+	padding: 0.5rem 1rem;
+}
+
+.days_date ul {
+	list-style-type: none;
+}
+
+.days_date .days, .dates {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	text-align: center;
+}
+
+.dates {
+	margin-top: 1rem;
+}
+
+.days_date .days li {
+	border-bottom: 2px solid var(--weekdays-border-botton-color);
+	margin: 0 0.2rem;
+}
+
+.dates li {
+	padding: 0.5rem;
+	margin: 0.2rem;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	border-radius: 5px;
+	color: var(--calendar-font-color);
+}
+
+.days_date .dates li:hover {
+	background-color: var(--calendar-date-hover-color);
+	color: var(--calendar-bg-color)
+}
+
+.days_date .dates li.active {
+	background: var(--calendar-today-color);
+}
+
+.days_date .dummy {
+	color: var(--calendar-dummy-color);
+}
+
+button {
+	cursor: pointer;
+				padding: 15px 25px;
+				font-size: 24px;
+				outline: none;
+				color: white;
+				background-color: palevioletred;
+				border: none;
+				border-radius: 15px;
+				box-shadow: 0 9px lightpink;
+}
+
+button:hover {
+	background-color: #bf4a70;
+}
+
+button:active {
+	background-color: #bf4a70;
+	box-shadow: 0 5px #ef6f82;
+	transform: translateY(4px);
+}
