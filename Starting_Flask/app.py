@@ -12,7 +12,7 @@ def about():
 
 @app.route("/contact")
 def contact():
-    return render_template("contact.html")
+    return render_template("contact.html", email = 'info@example.com')
 
 if __name__ == "__main__":
     app.run(debug=True)
