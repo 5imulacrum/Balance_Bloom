@@ -1,6 +1,8 @@
 from flask import Flask, render_template
+from forms import ContactForm
 
 app = Flask(__name__)
+app.secret_key = 'BLOOM' #FOR CSRF if we get to it
 
 @app.route("/")
 def home():
@@ -12,7 +14,14 @@ def about():
 
 @app.route("/contact")
 def contact():
-    return render_template("contact.html", email = 'info@example.com')
+    form = ContactForm()
+    success = False
+
+    if form.validate_on_submit():
+        #Processing the form data here (ex: send email?)
+        success = True
+
+    return render_template("contact.html", form=form, success=success)
 
 if __name__ == "__main__":
     app.run(debug=True)
