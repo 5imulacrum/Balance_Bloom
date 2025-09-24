@@ -3,29 +3,32 @@ body {
   padding: 0;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 1.5em;
-  color: #444;
+  color: #36293e;
 }
 
 /* Create dark grey header with a white logo */
 
 header {
-  background-color: #2B2B2B;
+  /*For the top header color */
+  background-color: #280b51;
   height: 60px;
   width: 100%;
   opacity: .9;
   margin-bottom: 10px;
 }
 
+/* BALANCE BLOOM header */
 header h1.logo {
   margin: 0;
   font-size: 2.0em;
-  color: #fff;
+  color: #ffffff;
   text-transform: uppercase;
   float: left;
 }
 
+/* When hovering over BALANCE BLOOM header */
 header h1.logo:hover {
-  color: #fff;
+  color: #ff98f3;
   text-decoration: none;
 }
 
@@ -42,9 +45,10 @@ header h1.logo:hover {
   display: flex;
 }
 
+/* Welcome Background color */
 div.jumbo {
   padding: 10px 0 30px 0;
-  background-color: #eeeeee;
+  background-color: #dcf9ff;
   -webkit-border-radius: 6px;
      -moz-border-radius: 6px;
           border-radius: 6px;
@@ -55,6 +59,7 @@ h2 {
   margin-top: 40px;
   text-align: center;
   letter-spacing: -2px;
+  color: #e7e735
 }
 
 h3 {
@@ -63,7 +68,7 @@ h3 {
   margin-top: 30px;
   text-align: center;
   letter-spacing: -1px;
-  color: #999;
+  color: #ffcc4c;
 }
 
 /* Display navigation links inline */
@@ -81,8 +86,9 @@ h3 {
   margin-left: 35px;
 }
 
+/*Menu Tabs color */
 .menu li a {
-  color: #999;
+  color: #dd3fe8;
   text-decoration: none;
 }
 
