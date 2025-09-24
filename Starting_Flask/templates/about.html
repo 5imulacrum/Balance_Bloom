@@ -1,19 +1,40 @@
-{% extends "layout.html" %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>About Us</h1>
+    </header>
 
-{% block content %}
-  <h2>About {{about_name}}</h2>
-{% if about_aboutMe == " " %}
-  <p>This is an About page for {{about_name}}. This is the standard about page. </p>
-{% else %}
-  <p style="text-align: center;">This is an About page for Balance Bloom</p>
-{% endif %}
+    <main>
+        <section id="team-info">
+            <h2>Our Team</h2>
+            <p>Our team consists of Gloria Ejikeme, Jackie Medrano, Jade Wilson, Nina Kesel, Olivia Dixon, and Prakriti Gautam.</p>
+        </section>
 
-<!-- Add links to special About pages here -->
-<nav>
-    <ul>
-      {% for name in team_names %}
-        <li><a href="{{ url_for('about', route_with_name=name) }}">About {{ name }}</a></li>
-      {% endfor %}
-    </ul>
-  </nav>
-{% endblock %}
+        <section id="project-info">
+            <h2>Project Overview</h2>
+            <p>We are creating a web app that would act as a hub for tracking health and wellness. 
+                This app will allow users to improve their health and wellness by offering searching for healthy and nutritious recipes, allow users to track their menstrual cycles and allow users to track their mood and energy.</p>
+            <ul>
+                <li>We’re doing the app for girls and women who either want to learn about self-care or simply keep track of their habits.</li>
+                <li>We’re doing this to help more women learn about their personal needs and habits.</li>
+                <li>We want to be able to impact this demographic and inspire them to be the best version of themselves as possible.</li>
+            </ul>
+
+        </section id="technologies-used">
+            <h2>Technologies Used</h2>
+            <ul>
+                <li>Basic/Tools: GitKraken, Jira, Slack, Bitbucket, VS Code, and GitHub.</li>
+                <li>Languages: Python, HTML, CSS, JavaScript.</li>
+                <li>Database: MongoDB</li>
+                <li>Frameworks/Libraries: Flask(backend API), React (Frontend), and Express (if used for additional Node services)</li>
+            </ul>
+    </main>
+</body>
+</html>
