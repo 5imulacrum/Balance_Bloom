@@ -23,5 +23,21 @@ def contact():
 
     return render_template("contact.html", form=form, success=success)
 
+#SIGNUP
+@app.route("/signup")
+def about():
+    return render_template("signup.html")
+
+#LOGIN
+@app.route("/login")
+def about():
+    return render_template("login.html")
+
+#SETTINGS
+@app.route("/settings")
+def about():
+    return render_template("settings.html")
+
+
 if __name__ == "__main__":
     app.run(debug=True)
