@@ -38,6 +38,11 @@ def about():
 def about():
     return render_template("settings.html")
 
+#FAQ
+@app.route("/faq")
+def about():
+    return render_template("faq.html")
+
 
 if __name__ == "__main__":
     app.run(debug=True)
