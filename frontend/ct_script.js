@@ -34,7 +34,63 @@ let dmObj = {
 
 let dateObj = new Date();
 
-let dayName = dmObj.days[dateObj.getDay()];
-let month = dateObj.getMonth();
-let year = dateObj.getFullYear();
-let date = dateObj.getDate();
+let dayName = dmObj.days[dateObj.getDay()]; // day
+let month = dateObj.getMonth(); // month
+let year = dateObj.getFullYear(); // year
+let date = dateObj.getDate(); // date
+
+// today's date
+datetxtEL.innerHTML = `${dayName}, ${dmObj.months[month]} ${date}, ${year}`;
+
+const displayCalendar = ()=> {
+    let firstDayofMonth = new Date(year, month, 1).getDay(); // first day of the month
+    let LastDateofMonth = new Date(year, month + 1, 0).getDate(); // last date of the month
+    let LastDayofMonth = new Date(year, month, LastDateofMonth).getDay(); // last day of month
+    let LastDateofLastMonth = new Date(year, month, 0).getDate(); // last date of previous month
+    let days = "";
+
+    // previous month last days
+    for (let i = firstDayofMonth; i > 0; i--) {
+        days += `<li class="dummy">${LastDateofLastMonth - i + 1}</li>`;
+    }
+
+    for (let i = 1; i <= LastDateofMonth; i++) {
+        let checkToday = i === dateObj.getDate() && 
+        month === new Date().getMonth() && 
+        year === new Date().getFullYear() 
+        ? "active" 
+        : "";
+
+        days += `<li class="${checkToday}">${i}</li>`;
+    }
+
+    // next month first days
+    for (let i = LastDayofMonth; i < 6; i++) {
+        days += `<li class="dummy">${i - LastDayofMonth + 1}</li>`;
+    }
+
+    // display all days appropriate days for a month inside HTML file
+    datesEL.innerHTML = days;
+
+    // display current month & year
+    monthYearEL.innerHTML = `${dmObj.months[month]}, ${year}`;
+}
+
+displayCalendar();
+
+// previous and next month
+btnEL.forEach((btns)=>{
+    btns.addEventListener('click', ()=>{
+        month = btns.id === "prev" ? month - 1 : month + 1;
+
+        if(month < 0 || month > 11) {
+            date = new Date(year, month, new Date().getDate());
+            year = date.getFullYear();
+            month = date.getMonth();
+        } else {
+            date = new Date();
+        }
+
+        displayCalendar();
+    });
+});

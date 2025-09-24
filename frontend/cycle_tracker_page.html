@@ -9,6 +9,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Cycle Tracker</title>
         <script src="https://kit.fontawesome.com/0e1f7d564f.js" crossorigin="anonymous"></script>
+        <script defer src="ct_script.js"></script>
         <link rel="stylesheet" href="ct_stylesheet.css">
     </head>
     <body>
@@ -18,13 +19,13 @@
                 <div class="calendar_inner">
                     <div class="calendar_controls">
                         <div class="calendar_headings">
-                            <i class="fa-solid fa-arrow-left"></i>
-                            <h2 class="month_year">September, 2025</h2>
-                            <i class="fa-solid fa-arrow-right"></i>
+                            <i class="fa-solid fa-arrow-left" id="prev"></i>
+                            <h2 class="month_year"></h2>
+                            <i class="fa-solid fa-arrow-right" id="next"></i>
                         </div>
                         <div class="current_datetime">
                             <p class="daytxt">Today</p>
-                            <p class="datetxt">Wed, 24, Sep 2025</p>
+                            <p class="datetxt"></p>
                         </div>
                         <div class="days_date">
                             <ul class="days">
@@ -67,6 +68,7 @@
                                 <li>28</li>
                                 <li>29</li>
                                 <li>30</li>
+                                <li>31</li>
                             </ul>
                         </div>
                     </div>
