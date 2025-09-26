@@ -1,5 +1,23 @@
+<<<<<<< Updated upstream
 from flask import Flask, render_template
 from forms import ContactForm
+=======
+from flask import Flask, render_template, request, redirect, url_for, flash
+from helpers.user_helpers import create_user, get_user, update_user, delete_user
+from dotenv import load_dotenv 
+#from forms import ContactForm
+#To set up Mongo connection
+from pymongo import MongoClient
+import os
+
+uri = os.environ.get("uri", "CONNECTION_STRING")
+client = MongoClient(uri)# MongoDB Atlas URI
+
+
+#db = client['my_flask_app']
+#users_collection = db['users']
+
+>>>>>>> Stashed changes
 
 app = Flask(__name__)
 app.secret_key = 'BLOOM' #FOR CSRF if we get to it
