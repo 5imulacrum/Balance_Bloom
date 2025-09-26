@@ -1,7 +1,6 @@
 import sys 
 #sys.dont_write_bytecode = True
-from flask import Flask
-
+from flask import Flask, render_template, redirect, url_for
 
 app = Flask(__name__)
 
@@ -13,11 +12,11 @@ app = Flask(__name__)
 
 @app.get("/")
 def root():
-    return ""  # the main page redirect to home page
+     return redirect(url_for("home")) # the main page redirect to home page
 
 @app.get("/home")
 def home():
-    return ""  # the home page send to home page
+    return render_template("home.html")  # the home page send to home page
 
 @app.route("/sign-up")
 def signup():
