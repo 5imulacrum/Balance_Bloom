@@ -76,6 +76,10 @@ def settings():
         """
     return render_template("settings.html")
 
+@app.route("/cycle")
+def cycle():
+    return render_template("cycle_tracker_page.html")
+
 #FAQ
 #@app.route("/faq")
 #def faq():
