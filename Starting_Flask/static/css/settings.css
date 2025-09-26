@@ -1,0 +1,73 @@
+/* General page styling */
+body {
+    background-color: #fffafc;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    color: #444;
+    padding: 2rem;
+    text-align: center;
+}
+
+/* Header styling */
+header .container {
+    background-color: #ffeef8;
+    padding: 1rem;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(255, 192, 203, 0.3);
+}
+
+.logo {
+    font-size: 2rem;
+    color: #ff69b4;
+    margin: 0;
+}
+
+/* Form styling */
+form {
+    background-color: #fff0f5;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 0 15px rgba(255, 182, 193, 0.4);
+    max-width: 400px;
+    margin: 2rem auto;
+    text-align: left;
+}
+
+/* Input fields */
+input[type="text"],
+input[type="email"] {
+    width: 100%;
+    padding: 0.6rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ffb6c1;
+    border-radius: 8px;
+    background-color: #fff;
+}
+
+/* Checkbox styling */
+input[type="checkbox"] {
+    margin-right: 0.5rem;
+}
+
+/* Labels */
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    color: #d63384;
+}
+
+/* Button styling */
+button {
+    background-color: #ff69b4;
+    color: white;
+    border: none;
+    padding: 0.7rem 1.2rem;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #ff85c1;
+}

@@ -1,5 +1,5 @@
 from flask import Flask, render_template
-from forms import ContactForm
+#from forms import ContactForm
 
 app = Flask(__name__)
 app.secret_key = 'BLOOM' #FOR CSRF if we get to it
@@ -12,36 +12,36 @@ def home():
 def about():
     return render_template("about.html")
 
-@app.route("/contact", methods=["GET", "POST"])
-def contact():
-    form = ContactForm()
-    success = False
+#@app.route("/contact", methods=["GET", "POST"])
+#def contact():
+#    form = ContactForm()
+#    success = False
 
-    if form.validate_on_submit():
+#    if form.validate_on_submit():
         #Processing the form data here (ex: send email?)
-        success = True
+#        success = True
 
-    return render_template("contact.html", form=form, success=success)
+#    return render_template("contact.html", form=form, success=success)
 
 #SIGNUP
-@app.route("/signup")
-def about():
-    return render_template("signup.html")
+#@app.route("/signup")
+#def signup():
+#    return render_template("signup.html")
 
 #LOGIN
-@app.route("/login")
-def about():
-    return render_template("login.html")
+#@app.route("/login")
+#def login():
+#    return render_template("login.html")
 
 #SETTINGS
 @app.route("/settings")
-def about():
+def settings():
     return render_template("settings.html")
 
 #FAQ
-@app.route("/faq")
-def about():
-    return render_template("faq.html")
+#@app.route("/faq")
+#def faq():
+#    return render_template("faq.html")
 
 
 if __name__ == "__main__":
