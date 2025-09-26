@@ -1,9 +1,21 @@
 from flask import Flask, render_template, request, redirect, url_for, flash
+from helpers.user_helpers import create_user, get_user, update_user, delete_user
 #from forms import ContactForm
+#To set up Mongo connection
+"""
+from pymongo import MongoClient
+
+client = MongoClient('mongodb://localhost:27017')  # or your MongoDB Atlas URI
+db = client['my_flask_app']
+users_collection = db['users']
+"""
 
 app = Flask(__name__)
 app.secret_key = 'BLOOM' #FOR CSRF if we get to it
 
+#Later add codes for these to other routes.
+
+#Eventually change root to login page?
 @app.route("/")
 def home():
     return render_template("home.html")
@@ -39,6 +51,7 @@ def login():
 @app.route("/settings", methods=['GET', 'POST'])
 def settings():
     if request.method == 'POST':
+        #After implementing Mongo.
         """
         username = request.form.get('username')
         email = request.form.get('email')
@@ -59,16 +72,13 @@ def settings():
         else:
             # Save new password to database here
             # Save to MongoDB
-            users_collection.update_one(
-                {'username': username},
-                {'$set': {
-                    'email': email,
-                    'notifications': notifications,
-                    'period_tracking': period_tracking,
-                    'password': password
-                }},
-            upsert=True
-            )
+            update_user(username, {
+            'email': email,
+            'notifications': notifications,
+            'period_tracking': period_tracking,
+            'password': new  # or hashed version if we use hashing
+            })
+
 
             flash("Password changed successfully!")
             # redirect or reload page
