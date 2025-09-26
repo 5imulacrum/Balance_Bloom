@@ -13,31 +13,7 @@ users_collection = db['users']
 app = Flask(__name__)
 app.secret_key = 'BLOOM' #FOR CSRF if we get to it
 
-#Stuff to connect to Mongo.
 #Later add codes for these to other routes.
-"""
-def create_user(username, email, password_hash):
-    user = {
-        'username': username,
-        'email': email,
-        'password': password_hash,
-        'notifications': False,
-        'period_tracking': False
-    }
-    return users_collection.insert_one(user)
-
-def update_user(username, updates):
-    return users_collection.update_one(
-        {'username': username},
-        {'$set': updates}
-    )
-
-def get_user(username):
-    return users_collection.find_one({'username': username})
-
-def delete_user(username):
-    return users_collection.delete_one({'username': username})
-"""
 
 #Eventually change root to login page?
 @app.route("/")
