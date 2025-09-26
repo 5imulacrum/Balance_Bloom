@@ -1,9 +1,45 @@
 from flask import Flask, render_template, request, redirect, url_for, flash
+from helpers.user_helpers import create_user, get_user, update_user, delete_user
 #from forms import ContactForm
+#To set up Mongo connection
+"""
+from pymongo import MongoClient
+
+client = MongoClient('mongodb://localhost:27017')  # or your MongoDB Atlas URI
+db = client['my_flask_app']
+users_collection = db['users']
+"""
 
 app = Flask(__name__)
 app.secret_key = 'BLOOM' #FOR CSRF if we get to it
 
+#Stuff to connect to Mongo.
+#Later add codes for these to other routes.
+"""
+def create_user(username, email, password_hash):
+    user = {
+        'username': username,
+        'email': email,
+        'password': password_hash,
+        'notifications': False,
+        'period_tracking': False
+    }
+    return users_collection.insert_one(user)
+
+def update_user(username, updates):
+    return users_collection.update_one(
+        {'username': username},
+        {'$set': updates}
+    )
+
+def get_user(username):
+    return users_collection.find_one({'username': username})
+
+def delete_user(username):
+    return users_collection.delete_one({'username': username})
+"""
+
+#Eventually change root to login page?
 @app.route("/")
 def home():
     return render_template("home.html")
@@ -39,6 +75,7 @@ def login():
 @app.route("/settings", methods=['GET', 'POST'])
 def settings():
     if request.method == 'POST':
+        #After implementing Mongo.
         """
         username = request.form.get('username')
         email = request.form.get('email')
@@ -59,16 +96,13 @@ def settings():
         else:
             # Save new password to database here
             # Save to MongoDB
-            users_collection.update_one(
-                {'username': username},
-                {'$set': {
-                    'email': email,
-                    'notifications': notifications,
-                    'period_tracking': period_tracking,
-                    'password': password
-                }},
-            upsert=True
-            )
+            update_user(username, {
+            'email': email,
+            'notifications': notifications,
+            'period_tracking': period_tracking,
+            'password': new  # or hashed version if we use hashing
+            })
+
 
             flash("Password changed successfully!")
             # redirect or reload page
