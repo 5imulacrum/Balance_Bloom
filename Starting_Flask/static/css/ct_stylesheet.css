@@ -14,11 +14,16 @@
 	box-sizing: border-box;
 }
 
-.c_container {
+.outer_container {
+	font-size: 1rem;
+}
+
+.inner_container {
 	display: flex;
-	align-items: center;
 	justify-content: center;
-	min-height: 100vh;
+	margin-top: 20px;
+	height: auto;
+	min-height: unset;
 	font-family: "poppins", sans-serif;
 	overflow: hidden;
 }
