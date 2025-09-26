@@ -1,5 +1,5 @@
-from flask import Flask, render_template
-from forms import ContactForm
+from flask import Flask, render_template, request, redirect, url_for, flash
+#from forms import ContactForm
 
 app = Flask(__name__)
 app.secret_key = 'BLOOM' #FOR CSRF if we get to it
@@ -12,6 +12,7 @@ def home():
 def about():
     return render_template("about.html")
 
+"""
 @app.route("/contact", methods=["GET", "POST"])
 def contact():
     form = ContactForm()
@@ -23,25 +24,62 @@ def contact():
 
     return render_template("contact.html", form=form, success=success)
 
-#SIGNUP
+SIGNUP
 @app.route("/signup")
-def about():
+def signup():
     return render_template("signup.html")
 
-#LOGIN
+LOGIN
 @app.route("/login")
-def about():
+def login():
     return render_template("login.html")
+"""
 
 #SETTINGS
-@app.route("/settings")
-def about():
+@app.route("/settings", methods=['GET', 'POST'])
+def settings():
+    if request.method == 'POST':
+        """
+        username = request.form.get('username')
+        email = request.form.get('email')
+        notifications = request.form.get('notifications') == 'on'
+        period_tracking = request.form.get('period') == 'on'
+        current = request.form.get('current_password')
+
+        new = request.form.get('new_password')
+        confirm = request.form.get('confirm_password')
+
+        # Replace this with your actual password check logic
+        stored_password = "old_password"  # Example only
+
+        if current != stored_password:
+            flash("Current password is incorrect.")
+        elif new != confirm:
+            flash("New passwords do not match.")
+        else:
+            # Save new password to database here
+            # Save to MongoDB
+            users_collection.update_one(
+                {'username': username},
+                {'$set': {
+                    'email': email,
+                    'notifications': notifications,
+                    'period_tracking': period_tracking,
+                    'password': password
+                }},
+            upsert=True
+            )
+
+            flash("Password changed successfully!")
+            # redirect or reload page
+            return redirect(url_for('settings'))
+        """
     return render_template("settings.html")
 
 #FAQ
-@app.route("/faq")
-def about():
-    return render_template("faq.html")
+#@app.route("/faq")
+#def faq():
+#    return render_template("faq.html")
 
 
 if __name__ == "__main__":
