@@ -1,3 +1,4 @@
+## Application options research
 
 ## Task: Scrum-93
 
