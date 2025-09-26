@@ -15,3 +15,5 @@
 ## What task(s) in Jira represent the work you will do that was/is dependent on the research/training:
 - All tasks require that this research be complete so that we can connect the pages together.
 
+## Note: Maybe use PyInstaller/Docker to create an executable of the Flask app?
+
