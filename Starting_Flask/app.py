@@ -91,9 +91,9 @@ def cycle():
     return render_template("cycle_tracker_page.html")
 
 #FAQ
-#@app.route("/faq")
-#def faq():
-#    return render_template("faq.html")
+@app.route("/faq")
+def faq():
+    return render_template("faq.html")
 
 
 if __name__ == "__main__":
