@@ -24,7 +24,13 @@ def home():
 def about():
     return render_template("about.html")
 
+#SIGNUP
+@app.route("/sign-up")
+def signup():
+    return render_template("sign-up.html")
+
 """
+
 @app.route("/contact", methods=["GET", "POST"])
 def contact():
     form = ContactForm()
@@ -36,7 +42,7 @@ def contact():
 
     return render_template("contact.html", form=form, success=success)
 
-SIGNUP
+#SIGNUP
 @app.route("/signup")
 def signup():
     return render_template("signup.html")
