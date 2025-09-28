@@ -1,4 +1,5 @@
-from flask import Flask, render_template, request, redirect, url_for, flash
+from pathlib import Path
+from flask import Flask, render_template, request, redirect, send_from_directory, url_for, flash
 from helpers.user_helpers import create_user, get_user, update_user, delete_user
 #from forms import ContactForm
 #To set up Mongo connection
@@ -9,8 +10,14 @@ client = MongoClient('mongodb://localhost:27017')  # or your MongoDB Atlas URI
 db = client['my_flask_app']
 users_collection = db['users']
 """
+STARTING_FLASK = Path(__file__).resolve().parent
 
-app = Flask(__name__)
+app = Flask(
+    __name__,
+    template_folder=str(STARTING_FLASK / "templates"),  # where the html files are
+    static_folder=str(STARTING_FLASK / "static"), # where the css files are
+    static_url_path="/static",
+)
 app.secret_key = 'BLOOM' #FOR CSRF if we get to it
 
 #Later add codes for these to other routes.
@@ -28,6 +35,10 @@ def about():
 @app.route("/sign-up")
 def signup():
     return render_template("sign-up.html")
+
+@app.route("/img/<path:filename>")
+def image(filename):
+    return send_from_directory(STARTING_FLASK / "img", filename)
 
 """
 
