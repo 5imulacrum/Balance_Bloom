@@ -1,16 +1,39 @@
-import os
-from pymongo import MongoClient
-#To set up Mongo connection
-#from forms import ContactForm
-from dotenv import load_dotenv 
-from helpers.user_helpers import create_user, get_user, update_user, delete_user
+from flask import Flask, render_template
 from flask import Flask, render_template, request, redirect, url_for, flash
+from helpers.user_helpers import create_user, get_user, update_user, delete_user
 
-#users_collection = db['users']
-#db = client['my_flask_app']
-client = MongoClient(uri)# MongoDB Atlas URI
-uri = os.environ.get("uri", "CONNECTION_STRING")
+'''#To set up Mongo connection
+from dotenv import load_dotenv              #Documentation: https://www.mongodb.com/docs/languages/python/pymongo-driver/current/
+from pymongo import MongoClient             #will need to include pymongo and Flask-pymongo into requirments.txt
+import os
 
+uri = os.environ.get("uri", "CONNECTION_STRING") #connection string is the shareable link from mongoDB
+client = MongoClient(uri)                        #MongoDB Atlas URI
+
+#How to acess a existing database in cluster then collection:
+database = client["test_database"]
+collection = database["test_collection"]
+
+#How to create a new collection in database and cluster:
+database = client["test_database"]
+database_name.create_collection("example_collection")
+
+#How to add 1 document into a collection:
+database_name.collection_name.insert_one({ "<field name>" : "<value>" })
+
+#How to add many entries at a time into a collection:
+document_list = [
+   { "<field name>" : "<value>" },
+   { "<field name>" : "<value>" }
+]
+database_name.collection_name.insert_many(document_list)
+
+#Documentation for more crud operations:
+#https://www.mongodb.com/docs/languages/python/pymongo-driver/current/crud/
+
+#Include this after you are done acessing the database:
+client.close()
+'''
 
 app = Flask(__name__)
 app.secret_key = 'BLOOM' #FOR CSRF if we get to it
