@@ -1,9 +1,10 @@
-"use strict"
+"use strict";
 
 const datetxtEL = document.querySelector('.datetxt');
 const datesEL = document.querySelector('.dates');
 const btnEL = document.querySelectorAll('.calendar_headings .fa-solid');
 const monthYearEL = document.querySelector('.month_year');
+const markBtnEL = document.querySelector('.start_stop');
 
 let dmObj = {
     days: [
@@ -42,7 +43,7 @@ let date = dateObj.getDate(); // date
 // today's date
 datetxtEL.innerHTML = `${dayName}, ${dmObj.months[month]} ${date}, ${year}`;
 
-const displayCalendar = ()=> {
+const displayCalendar = () => {
     let firstDayofMonth = new Date(year, month, 1).getDay(); // first day of the month
     let LastDateofMonth = new Date(year, month + 1, 0).getDate(); // last date of the month
     let LastDayofMonth = new Date(year, month, LastDateofMonth).getDay(); // last day of month
@@ -58,10 +59,10 @@ const displayCalendar = ()=> {
         let checkToday = i === dateObj.getDate() && 
         month === new Date().getMonth() && 
         year === new Date().getFullYear() 
-        ? "active" 
+        ? "today" 
         : "";
 
-        days += `<li class="${checkToday}">${i}</li>`;
+        days += `<li class="real-day ${checkToday}">${i}</li>`;
     }
 
     // next month first days
@@ -79,11 +80,11 @@ const displayCalendar = ()=> {
 displayCalendar();
 
 // previous and next month
-btnEL.forEach((btns)=>{
+btnEL.forEach((btns) => {
     btns.addEventListener('click', ()=>{
         month = btns.id === "prev" ? month - 1 : month + 1;
 
-        if(month < 0 || month > 11) {
+        if (month < 0 || month > 11) {
             date = new Date(year, month, new Date().getDate());
             year = date.getFullYear();
             month = date.getMonth();
@@ -92,5 +93,29 @@ btnEL.forEach((btns)=>{
         }
 
         displayCalendar();
-    });
-});
+    })
+})
+
+datesEL.addEventListener('click', (e) => {
+    const day = e.target.closest('.real-day');
+    if (!day || !datesEL.contains(day)) return;
+
+    const allSelected = datesEL.querySelectorAll('.selected');
+    allSelected.forEach(d => d.classList.remove('selected'))
+
+    console.log('Clicked day: ', day.textContent);
+    day.classList.add('selected');
+})
+
+markBtnEL.addEventListener('click', () => {
+    const selectedDay = datesEL.querySelector('.selected');
+    if (!selectedDay) return;
+
+    if (selectedDay.classList.contains('marked')) {
+        selectedDay.classList.remove('marked');
+    } else {
+        selectedDay.classList.add('marked');
+    }
+    
+    selectedDay.classList.remove('selected');
+})
