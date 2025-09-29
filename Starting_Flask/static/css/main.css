@@ -187,3 +187,53 @@ form input#submit:hover{
     opacity: 0;
   }
 }
+
+/* --- Cute Cloud Container Styles --- */
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2&display=swap');
+
+.cute-container {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  margin: 40px auto;
+  animation: float 3s ease-in-out infinite;
+}
+
+.cute-container svg {
+  width: 100%;
+  height: 100%;
+}
+
+.cute-container path {
+  fill: url(#cloudGradient);
+  stroke: #aaccee;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  transition: all 0.3s ease;
+}
+
+.cute-container path:hover {
+  fill: url(#hoverGradient);
+  stroke: #66ccff;
+}
+
+.container-text {
+  position: absolute;
+  top: 75%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 22px;
+  color: #336699;
+  font-weight: bold;
+  text-align: center;
+  width: 80%;
+  line-height: 1.4;
+  pointer-events: none;
+  font-family: 'Baloo 2', cursive;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
