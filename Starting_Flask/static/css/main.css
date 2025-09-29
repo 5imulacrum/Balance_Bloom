@@ -1,16 +1,16 @@
 body {
   margin: 0;
   padding: 0;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: "Pacifico", Helvetica, sans-serif;
   font-size: 1.5em;
-  color: #36293e;
+  color: #000000;
 }
 
 /* Create dark grey header with a white logo */
 
 header {
   /*For the top header color */
-  background-color: #280b51;
+  background-color: #c9356c;
   height: 60px;
   width: 100%;
   opacity: .9;
@@ -28,7 +28,7 @@ header h1.logo {
 
 /* When hovering over BALANCE BLOOM header */
 header h1.logo:hover {
-  color: #ff98f3;
+  color: #f48db4;
   text-decoration: none;
 }
 
@@ -59,7 +59,7 @@ h2.home {
   margin-top: 40px;
   text-align: center;
   letter-spacing: -2px;
-  color: #e7e735
+  color: #e55e99;
 }
 
 h3.home {
@@ -68,7 +68,7 @@ h3.home {
   margin-top: 30px;
   text-align: center;
   letter-spacing: -1px;
-  color: #ffcc4c;
+  color: #ffafcc;
 }
 
 /* Display navigation links inline */
@@ -88,8 +88,11 @@ h3.home {
 
 /*Menu Tabs color */
 .menu li a {
-  color: #dd3fe8;
+  color: #ffffff;
   text-decoration: none;
+}
+.menu li a:hover {
+  color: #f48db4;
 }
 
 /* Contact form */
@@ -164,4 +167,23 @@ form input#submit:hover{
   background-color: #FBB0B0;
   padding: 10px;
   width: 400px;
+}
+
+/*this is for the flower animation when you click on the logo*/
+.flower {
+  position: fixed;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+  font-size: 24px;
+  opacity: 0.9;
+  animation: fall 3s linear forwards;
+  z-index: 9999;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
 }
