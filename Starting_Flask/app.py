@@ -114,6 +114,11 @@ def settings():
 def cycle():
     return render_template("cycle_tracker_page.html")
 
+#MOOD JOURNAL
+@app.route("/journal")
+def journal():
+    return render_template("mood_journal.html")
+
 #FAQ
 @app.route("/faq")
 def faq():
