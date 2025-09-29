@@ -46,13 +46,7 @@ header h1.logo:hover {
 }
 
 /* Welcome Background color */
-div.jumbo {
-  padding: 10px 0 30px 0;
-  background-color: #dcf9ff;
-  -webkit-border-radius: 6px;
-     -moz-border-radius: 6px;
-          border-radius: 6px;
-}
+
 
 h2 {
   font-size: 2em;
@@ -206,7 +200,7 @@ form input#submit:hover{
 
 .cute-container path {
   fill: url(#cloudGradient);
-  stroke: #aaccee;
+  stroke: #c4dffa;
   stroke-width: 2.5;
   stroke-linejoin: round;
   transition: all 0.3s ease;
@@ -223,7 +217,7 @@ form input#submit:hover{
   left: 50%;
   transform: translate(-50%, -50%);
   font-size: 22px;
-  color: #336699;
+  color:#e55e99;
   font-weight: bold;
   text-align: center;
   width: 80%;
@@ -237,3 +231,40 @@ form input#submit:hover{
   50% { transform: translateY(-10px); }
   100% { transform: translateY(0px); }
 }
+/* Arrange the clouds in a row */
+.cloud-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 40px;
+  margin: 40px 0;
+  flex-wrap: wrap;
+}
+
+/* Override float animation settings per cloud */
+.cloud-left {
+  transform: translateY(-30px);
+  animation-duration: 5s;
+  animation-delay: 0s;
+  animation-name: float;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.cloud-right {
+  transform: translateY(10px);
+  animation-duration: 2.5s;
+  animation-delay: 1s;
+  animation-name: float;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* Optional: smaller text style inside clouds */
+.subtext {
+  font-size: 14px;
+  color: #ffafcc;
+  display: block;
+  margin-top: 5px;
+}
+
