@@ -1,10 +1,46 @@
 {% extends "layout.html" %}
 {% block content %}
 
+<!-- Cute Cloud Container -->
+  <div class="cute-container">
+    <svg viewBox="0 0 105 105" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Cloud Gradient Fill -->
+        <linearGradient id="cloudGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f0faff" />
+          <stop offset="100%" stop-color="#d6ecff" />
+        </linearGradient>
+        <linearGradient id="hoverGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#e0f7ff" />
+          <stop offset="100%" stop-color="#cceeff" />
+        </linearGradient>
+      </defs>
+
+      <!-- Cloud Shape Path -->
+      <path d="
+        M 25,60 
+        a 20,20 1 0,0 0,40 
+        h 50 
+        a 20,20 1 0,0 0,-40 
+        a 10,10 1 0,0 -15,-10 
+        a 15,15 1 0,0 -35,10  
+        z" />
+    </svg>
+
+    <div class="container-text">
+      Welcome to Balance Bloom!
+    </div>
+    
+    
+  </div>
+</div>
+
 <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo" style="display: block; margin: 0 auto;">
 
   <div class="jumbo">
-    <h2 class="home">Welcome to Balance Bloom!<h2>
-    <h3 class="home">This is the home page for our health and wellness app<h3>
+    <h3>This is the home page for our health and wellness app<h3>
   </div>
+
+
+
 {% endblock %}
