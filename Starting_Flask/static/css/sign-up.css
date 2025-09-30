@@ -57,3 +57,30 @@ body{
     margin-bottom: 1px;
     font-weight: bold;
 }
+
+.sign-up-input{
+    width: 100%;
+    padding: 0.25em;
+    box-sizing: border-box;
+    font-size: 1em;
+    outline: none;
+    border: 2px solid #dddddd;
+}
+
+.sign-up-input:focus{
+    border-color: #9c0c54;
+}
+
+.sign-up-button{
+    display: block;
+    margin-left: auto;
+    margin-top: 5px;
+    padding: 0.7em 1.4em;
+    font-weight: bold;
+    font-size: .675em;
+    background: #9c0c54;
+    color: #ffffff;
+    cursor: pointer;
+    border: none;
+    outline: none;
+}
