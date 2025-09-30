@@ -14,7 +14,52 @@
         <img class="sign-up-logo" src="/img/sign-up-logo.png" alt="Logo">
         </div>
         <div class="sign-up-right">
-
+            <h1 div class="sign-up-title">Title</h1>
+            <p class="sign-up-desc">
+                Create an account for completely <strong> FREE! </strong>
+            </p>
+            <p class="sign-up-desc">
+                Already have account? <a class="sign-up-link" href="./login"> Log in. </a>
+            </p>
+            <p class="sign-up-desc">
+                Not ready to sign up? <a class="home_page_link" href="./"> Continue as guest. </a>
+            </p>
+            <form action="./" method="post">
+                <ul class="sign-up-errors">
+                    <li>please enter a first name</li>
+                    <li>please enter a last name</li>
+                    <li>please enter a valid email address</li>
+                    <li>please enter a valid date of birth</li>
+                    <li>please enter a password</li>
+                </ul>
+                <div>
+                    <label for="inputFirstName" class="sign-up-label">First Name</label>
+                    <input type="text" class="sign-up-input" required>
+                </div>
+                <div>
+                    <label for="inputMiddleInitial" class="sign-up-label">Middle Initial</label>
+                    <input type="text" maxlength="1" pattern="[A-Za-z]" class="sign-up-input">
+                </div>
+                <div>
+                    <label for="inputLastName" class="sign-up-label">Last Name</label>
+                    <input type="text" class="sign-up-input" required>
+                </div>
+                <div>
+                    <label for="inputDOB" class="sign-up-label">Date Of Birth</label>
+                    <input type="date" class="sign-up-input" required>
+                </div>
+                <div>
+                    <label for="inputEmail" class="sign-up-label">Email Address</label>
+                    <input type="email" class="sign-up-input" required>
+                </div>
+                <div>
+                    <label for="inputPassword" class="sign-up-label">Password</label>
+                    <input type="password" class="sign-up-input" required>
+                </div>
+                <div>
+                    <button type="submit" class="sign-up-button">Create account</button>
+                </div>
+            </form>
         </div>
     </div>
 </body>
