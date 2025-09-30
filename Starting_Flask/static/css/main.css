@@ -11,7 +11,7 @@ body {
 header {
   /*For the top header color */
   background-color: #c9356c;
-  height: 60px;
+  height: 90px;
   width: 100%;
   opacity: .9;
   margin-bottom: 10px;
@@ -20,7 +20,7 @@ header {
 /* BALANCE BLOOM header */
 header h1.logo {
   margin: 0;
-  font-size: 2.0em;
+  font-size: 1.7em;
   color: #ffffff;
   text-transform: uppercase;
   float: left;
