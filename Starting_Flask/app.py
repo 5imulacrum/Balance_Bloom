@@ -36,6 +36,11 @@ def about():
 def signup():
     return render_template("sign-up.html")
 
+#LOGIN
+@app.route("/login")
+def login():
+    return render_template("login.html")
+
 @app.route("/img/<path:filename>")
 def image(filename):
     return send_from_directory(STARTING_FLASK / "img", filename)
