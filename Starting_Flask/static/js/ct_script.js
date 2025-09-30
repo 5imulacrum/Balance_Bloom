@@ -103,7 +103,6 @@ datesEL.addEventListener('click', (e) => {
     const allSelected = datesEL.querySelectorAll('.selected');
     allSelected.forEach(d => d.classList.remove('selected'))
 
-    console.log('Clicked day: ', day.textContent);
     day.classList.add('selected');
 })
 
@@ -117,5 +116,39 @@ markBtnEL.addEventListener('click', () => {
         selectedDay.classList.add('marked');
     }
     
+    if (selectedDay) {
+        const dayNum = parseInt(selectedDay.textContent);
+        const thisDate = new Date(year, month, dayNum);
+
+        if(!cycleStart) {
+            cycleStart = thisDate;
+            console.log(`Cycle start: ${cycleStart}`);
+        } else if (!cycleEnd) {
+            cycleEnd = thisDate;
+            console.log(`Cycle end: ${cycleEnd}`);
+
+            const nextCycle = cyclePrediction(cycleStart);
+            console.log(`Predicted next cycle start: ${nextCycle}`);
+        } else {
+            cycleStart = thisDate;
+            cycleEnd = null;
+            console.log(`New cycle started: ${cycleStart}`);
+        }
+    }
+
     selectedDay.classList.remove('selected');
 })
+
+let periodLength = 4; // default value
+let cycleLength = 28; // default value
+
+let cycleStart = null;
+let cycleEnd = null;
+
+function cyclePrediction(startDate) {
+    let next = new Date(startDate);
+    next.setDate(next.getDate() + cycleLength - 1);
+    return next;
+}
+
+cyclePrediction();
