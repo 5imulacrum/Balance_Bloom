@@ -32,8 +32,10 @@ def about():
     return render_template("about.html")
 
 #SIGNUP
-@app.route("/sign-up")
+@app.route("/sign-up", methods=["GET", "POST"])
 def signup():
+    if request.method == "POST":
+        return redirect(url_for("home"))
     return render_template("sign-up.html")
 
 #LOGIN

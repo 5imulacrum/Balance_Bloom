@@ -16,7 +16,7 @@ body{
 .sign-up-container{
     display: flex;
     align-items: center;
-    width: 900px;
+    width: 950px;
     padding: 20px;
     box-sizing: border-box;
     line-height: 1.4;
@@ -36,11 +36,11 @@ body{
 }
 
 .sign-up-logo{
-    display: block; 
+    display: block;
     margin: 0 auto;
-    width: 250px;
-    max-width: 100%;
-    height: auto;
+    width: auto;
+    height: 100%;
+    max-height: 420px;
 }
 
 .sign-up-title{
@@ -116,5 +116,10 @@ body{
         display: block;
         width: 100%;
         padding: 0;
+    }
+
+    .sign-up-logo{
+        height: auto;
+        width: 175px;
     }
 }
