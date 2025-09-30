@@ -1,3 +1,32 @@
+:root{
+  --bg:white;
+  --text:#ffffff;
+  --card:#ff69b4;
+  --card-border:#9c0c54;
+  --shadow:rgba(0, 0, 0, 0.25);
+  --input-border:#dddddd;
+  --click:#6a0839;
+  --link:#9c0c54;
+}
+
+@media (prefers-color-scheme: dark){
+    :root{
+    --bg:#292929;
+    --text:#ffffff;
+    --card:#9c0c54;
+    --card-border:#ff69b4;
+    --shadow:rgba(255, 255, 255, 0.25);
+    --input-border:#3a4150;
+    --click:#d03382;
+    --link:#ff69b4;
+    }
+
+    .sign-up-logo{
+       filter: brightness(1) invert(1);
+    }
+
+}
+
 html{
     height: 100%;
 }
@@ -10,7 +39,7 @@ body{
     justify-content: center;
     padding: 20px;
     box-sizing: border-box;
-    background-color:white;
+    background-color: var(--bg);
 }
 
 .sign-up-container{
@@ -22,10 +51,10 @@ body{
     padding: 20px;
     box-sizing: border-box;
     line-height: 1.4;
-    color: #ffffff; /*text color*/
-    background: #ff69b4;
-    border-top: 5px solid #9c0c54;
-    box-shadow: 0 0 15px rgba(0, 0, 0, 0.25);
+    color: var(--text); /*text color*/
+    background: var(--card);
+    border-top: 5px solid var(--card-border);
+    box-shadow: 0 0 15px var(--shadow);
 }
 
 .sign-up-container * {
@@ -63,7 +92,7 @@ body{
 }
 
 .sign-up-link{
-    color: #9c0c54;
+    color: var(--link);
 }
 
 .sign-up-errors{
@@ -83,29 +112,29 @@ body{
     box-sizing: border-box;
     font-size: 1em;
     outline: none;
-    border: 2px solid #dddddd;
+    border: 2px solid var(--input-border);
 }
 
 .sign-up-input:focus{
-    border-color: #9c0c54;
+    border-color: var(--card-border);
 }
 
 .sign-up-button{
     display: block;
     margin-left: auto;
     margin-top: 5px;
-    padding: 0.7em 1.4em;
+    padding: 0.3em 1.4em;
     font-weight: bold;
-    font-size: .675em;
-    background: #9c0c54;
-    color: #ffffff;
+    font-size: .975em;
+    background: var(--card-border);
+    color: var(--text);
     cursor: pointer;
     border: none;
     outline: none;
 }
 
 .sign-up-button:active{
-    background: #6a0839;
+    background: var(--click);
 }
 
 @media screen and (max-width: 768px) {
