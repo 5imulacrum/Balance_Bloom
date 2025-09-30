@@ -93,7 +93,7 @@ def cycle():
 #MOOD JOURNAL
 @app.route("/journal")
 def journal():
-    return render_template("mood_journal.html")
+    return render_template("journal_add_entry.html")
 
 #FAQ
 @app.route("/faq")
