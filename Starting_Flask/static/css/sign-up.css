@@ -10,7 +10,7 @@ body{
     justify-content: center;
     padding: 20px;
     box-sizing: border-box;
-    background-color:hotpink;
+    background-color:white;
 }
 
 .sign-up-container{
@@ -19,4 +19,21 @@ body{
     width: 900px;
     padding: 20px;
     line-height: 1.4;
+    color: #ffffff; /*text color*/
+    background: #ff69b4;
+    border-top: 5px solid #9c0c54;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.25);
+}
+
+.sign-up-container * {
+    font-family: sans-serif;
+}
+
+.sign-up-left,
+.sign-up-right{
+    padding: 40px;
+}
+
+.sign-up-logo{
+    width: 250px;
 }
