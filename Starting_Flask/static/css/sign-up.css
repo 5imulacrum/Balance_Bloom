@@ -16,7 +16,9 @@ body{
 .sign-up-container{
     display: flex;
     align-items: center;
-    width: 950px;
+    transform: scale(.7);
+    transform-origin: center;
+    width: calc(800px / .8);
     padding: 20px;
     box-sizing: border-box;
     line-height: 1.4;
@@ -114,6 +116,8 @@ body{
 
     .sign-up-container{
         display: block;
+        transform: scale(1.0);
+        transform-origin: center;
         width: 100%;
         padding: 0;
     }
