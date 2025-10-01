@@ -20,7 +20,7 @@ def home():
 
 @app.route("/sign-up")
 def signup():
-    return ""  # the sign up page send to sign up page
+    return render_template("sign-up.html")  # the sign up page send to sign up page
 
 @app.route("/login")
 def login():
