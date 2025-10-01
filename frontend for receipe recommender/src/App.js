@@ -9,9 +9,6 @@ function RecipeRecommendation() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  // 🔑 API key is stored in environment variables (.env file)
-  const API_KEY = process.env.REACT_APP_SPOONACULAR_KEY;
-
   const handleSearch = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -19,8 +16,8 @@ function RecipeRecommendation() {
     setRecipes([]);
 
     try {
-      // Build Spoonacular API request URL
-      let url = `https://api.spoonacular.com/recipes/complexSearch?number=6&addRecipeInformation=true&addRecipeNutrition=true&apiKey=${API_KEY}`;
+       // 🔗 Call Flask backend instead of Spoonacular directly
+      let url = `http://localhost:5000/api/recipes?`;
       if (diet) url += `&diet=${encodeURIComponent(diet)}`;
       if (time) url += `&maxReadyTime=${encodeURIComponent(time)}`;
       
@@ -29,12 +26,13 @@ function RecipeRecommendation() {
       const response = await fetch(url);
 
       if (!response.ok) {
-        throw new Error("Failed to fetch recipes. Check your API key or quota.");
+        throw new Error("Failed to fetch recipes from backend.");
+
       }
 
       const data = await response.json();
-      console.log(data.results); // ✅ Debug: see what API returns
-      setRecipes(data.results || []);
+      console.log(data); // ✅ Debug: see what API returns
+      setRecipes(data || []);
     } catch (err) {
       setError(err.message);
     } finally {
