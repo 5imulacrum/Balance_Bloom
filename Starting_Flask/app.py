@@ -26,6 +26,9 @@ app = Flask(
 )
 app.secret_key = 'BLOOM' #FOR CSRF if we get to it
 
+CORS(app)
+app.secret_key = 'BLOOM'
+
 #Later add codes for these to other routes.
 
 #Eventually change root to login page?
@@ -124,7 +127,47 @@ def cycle():
 @app.route("/journal")
 def journal():
     return render_template("journal_add_entry.html")
+# Add React build as another static route
+@app.route("/recipe_static/<path:path>")
+def recipe_static(path):
+    react_build_dir = "../frontend/build/static"
+    return send_from_directory(react_build_dir, path)
 
+@app.route("/api/recipes", methods=["GET"])
+def api_recipes():
+    diet = request.args.get("diet", "")
+    time = request.args.get("time", "")
+
+    api_key = os.environ.get("SPOONACULAR_KEY")
+    if not api_key:
+        return jsonify({"error": "Missing API key"}), 500
+
+    url = f"https://api.spoonacular.com/recipes/complexSearch?number=6&addRecipeInformation=true&addRecipeNutrition=true&apiKey={api_key}"
+    if diet:
+        url += f"&diet={diet}"
+    if time:
+        url += f"&maxReadyTime={time}"
+
+    try:
+        r = requests.get(url)
+        r.raise_for_status()
+        data = r.json()
+        return jsonify(data.get("results", []))
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+# -----------------------------
+# Serve React App
+# -----------------------------
+@app.route("/recipe", defaults={"path": ""})
+@app.route("/recipe/<path:path>")
+def serve_react(path):
+    react_build_dir = "../frontend/build"
+    if path != "" and os.path.exists(os.path.join(react_build_dir, path)):
+        return send_from_directory(react_build_dir, path)
+    else:
+        return send_from_directory(react_build_dir, "index.html")
+# ---------------------- Run App ----------------------
 #FAQ
 @app.route("/faq")
 def faq():
