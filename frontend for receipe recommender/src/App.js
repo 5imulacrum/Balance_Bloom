@@ -9,6 +9,7 @@ function RecipeRecommendation() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+  // 🔑 API key is stored in environment variables (.env file)
   const API_KEY = process.env.REACT_APP_SPOONACULAR_KEY;
 
   const handleSearch = async (e) => {
@@ -18,10 +19,13 @@ function RecipeRecommendation() {
     setRecipes([]);
 
     try {
+      // Build Spoonacular API request URL
       let url = `https://api.spoonacular.com/recipes/complexSearch?number=6&addRecipeInformation=true&addRecipeNutrition=true&apiKey=${API_KEY}`;
       if (diet) url += `&diet=${encodeURIComponent(diet)}`;
       if (time) url += `&maxReadyTime=${encodeURIComponent(time)}`;
+      
 
+       // 📡 Connect to Spoonacular API
       const response = await fetch(url);
 
       if (!response.ok) {
