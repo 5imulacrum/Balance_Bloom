@@ -4,7 +4,10 @@ const datetxtEL = document.querySelector('.datetxt');
 const datesEL = document.querySelector('.dates');
 const btnEL = document.querySelectorAll('.calendar_headings .fa-solid');
 const monthYearEL = document.querySelector('.month_year');
-const markBtnEL = document.querySelector('.start_stop');
+const markBtnEL = document.querySelector('.cycleBtn');
+
+const projectionEL = document.querySelector('.projected_date');
+const countdownEL = document.querySelector('.days_countdown');
 
 let dmObj = {
     days: [
@@ -122,17 +125,23 @@ markBtnEL.addEventListener('click', () => {
 
         if(!cycleStart) {
             cycleStart = thisDate;
-            console.log(`Cycle start: ${cycleStart}`);
+            console.log(`Cycle started: ${cycleStart}`);
+            countdownEL.innerHTML = `${periodLength - 1} days left`;
         } else if (!cycleEnd) {
             cycleEnd = thisDate;
-            console.log(`Cycle end: ${cycleEnd}`);
+            console.log(`Cycle ended: ${cycleEnd}`);
+            countdownEL.innerHTML = `# days left`;
 
-            const nextCycle = cyclePrediction(cycleStart);
-            console.log(`Predicted next cycle start: ${nextCycle}`);
+            preidctedStart = cyclePrediction(cycleStart);
+            console.log(`Predicted next cycle start: ${preidctedStart}`);
+            projectionEL.innerHTML = `Projected start date is ${dmObj.months[preidctedStart.getMonth()]} ${preidctedStart.getDate()}`;
+            markPrediction();
         } else {
             cycleStart = thisDate;
             cycleEnd = null;
-            console.log(`New cycle started: ${cycleStart}`);
+            console.log(`Cycle started: ${cycleStart}`);
+            countdownEL.innerHTML = `${periodLength - 1} days left`;
+            projectionEL.innerHTML = `Projected start date is --`;
         }
     }
 
@@ -144,11 +153,26 @@ let cycleLength = 28; // default value
 
 let cycleStart = null;
 let cycleEnd = null;
+let preidctedStart = null;
 
-function cyclePrediction(startDate) {
+function cyclePrediction(startDate) { // cycle prediction algorithm
     let next = new Date(startDate);
     next.setDate(next.getDate() + cycleLength - 1);
     return next;
+}
+
+function markPrediction() {
+    if (!preidctedStart) return;
+
+    if (preidctedStart.getMonth() === month && preidctedStart.getFullYear() === year) {
+        const dayEl = document.querySelectorAll('.real-day');
+        dayEl.forEach(el => {
+            let dayNum = parseInt(el.textContent);
+            if (dayNum === preidctedStart.getDate()) {
+                el.classList.add('predicted');
+            }
+        })
+    }
 }
 
 cyclePrediction();
