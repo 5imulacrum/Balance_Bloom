@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Journal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/journal_add_entry.css') }}">
+</head>
+<body>
+    <header>
+        <h1 class="page_title">Mood Journal</h1>
+    </header>
+    <div class="container">
+        <div class="entry-form">
+            <form id="entry-title">
+                <input type="text" placeholder="Entry title..." id="titleInput" >
+            </form>
+            <textarea id="entry-content" placeholder="Write your entry..."></textarea>
+            <br>
+            <button class ="button" id="cancel-btn">Cancel</button>
+            <button class ="button" id="add-entry-btn">Save Entry</button>
+        </div>
+    </div>
+
+</body>
+</html>
+{% endblock %}
