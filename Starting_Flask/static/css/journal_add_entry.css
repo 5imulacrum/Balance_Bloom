@@ -1,3 +1,4 @@
+
 /* styling for the title textbox*/
 input[type=text] {
     width: 100%;
@@ -5,7 +6,7 @@ input[type=text] {
     margin: 10px 0;
     font-size: 16px;
     box-sizing: border-box;
-    border: 5px solid #ccc;
+    border: 5px solid #f48db4;
     border-radius: 10px;
 }
 /* styling for the textbox*/
@@ -14,7 +15,7 @@ textarea {
     height: 400px;
     padding: 10px;
     box-sizing: border-box;
-    border: 5px solid #ccc;
+    border: 5px solid #f48db4;
     border-radius: 15px;
     background-color: #f8f8f8;
     font-size: 16px;
