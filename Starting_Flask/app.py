@@ -1,8 +1,14 @@
-from pathlib import Path
-from flask import Flask, render_template, request, redirect, send_from_directory, url_for, flash
+from flask import Flask, render_template, request,jsonify, redirect, url_for, flash
+import requests
+from flask_cors import CORS
+import os
+from dotenv import load_dotenv 
+from flask import send_from_directory
 from helpers.user_helpers import create_user, get_user, update_user, delete_user
 #from forms import ContactForm
 #To set up Mongo connection
+
+load_dotenv()
 """
 from pymongo import MongoClient
 
