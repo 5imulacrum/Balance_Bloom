@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/journal_entries.css') }}">
+ 
+
+    <body>
+        <div class="container">
+        <header>
+            <h1>My Journal</h1>
+            <a href="{{url_for('create_new_entry')}}" class="new-entry-button">+ New Entry</a>
+        </header>
+
+        <!--latest entry-->
+        <section class =" latest-entry">
+             <h2> Latest Entry Title <small>(2025-10-02 10:18:00)</small></h2>
+             <p>This is the full content of the latest journal entry shown.</p>
+        </section>
+
+        <!--Previous entries, collapsible-->
+        <div class="collapsible">Previous Entry 1 Title <small>(2025-09-30)</small></div>
+        <div class="content">
+            <p>This is the content of the previous entry 2, hidden by default and can be expanded by a click.</p>
+        </div>
+
+        </div>
+        <script src="{{ url_for('static', filename='script.js') }}"></script>
+    </body>
+</html>
+{% endblock %}
