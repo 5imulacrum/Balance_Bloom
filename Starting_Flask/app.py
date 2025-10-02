@@ -1,7 +1,5 @@
 from pathlib import Path
 from flask import Flask, render_template, request,jsonify, redirect, url_for, flash
-import requests
-from flask_cors import CORS
 import os
 from dotenv import load_dotenv 
 from flask import send_from_directory
@@ -27,7 +25,6 @@ app = Flask(
 )
 app.secret_key = 'BLOOM' #FOR CSRF if we get to it
 
-CORS(app)
 app.secret_key = 'BLOOM'
 
 #Later add codes for these to other routes.
