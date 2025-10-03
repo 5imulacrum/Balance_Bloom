@@ -126,6 +126,11 @@ def cycle():
 #MOOD JOURNAL
 @app.route("/journal")
 def journal():
+    return render_template("journal_entries.html")
+
+#NEW ENTRY FOR MOOD JOURNAL PAGE
+@app.route("/new-entry")
+def create_new_entry():
     return render_template("journal_add_entry.html")
 # Add React build as another static route
 @app.route("/recipe_static/<path:path>")
