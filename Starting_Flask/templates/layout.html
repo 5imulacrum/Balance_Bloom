@@ -3,21 +3,33 @@
   <head>
     <title>Balance Bloom</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/nav.css') }}">
   </head>
   <body>
 
-  <header>
+  <header class="site-header">
     <div class="container">
       <h1 class="logo">Balance Bloom</h1>
       <nav>
         <ul class="menu">
           <li><a href="{{ url_for('home') }}">Home</a></li>
-          <li><a href="{{ url_for('about') }}">About</a></li>
-          <li><a href="{{ url_for('cycle') }}">Cycle Tracker</a></li>
-          <li><a href="{{ url_for('faq') }}">FAQ</a></li>
-          <li><a href="{{ url_for('journal') }}">Mood Journal</a></li>
-          <li><a href="/recipe" class="btn">🍴 Open Recipe App</a></li>
-          <li><a href="{{ url_for('settings') }}">Settings</a></li>
+
+          <button id="moreOptions"
+                class="nav__options"
+                aria-haspopup="true"
+                aria-expanded="false"
+                aria-controls="moreMenu"
+                aria-label="More options">☰</button>
+
+          <div id="moreMenu" class="nav__menu" role="menu">
+          <a role="menuitem" href="{{ url_for('about') }}">About</a>
+          <a role="menuitem" href="{{ url_for('cycle') }}">Cycle Tracker</a>
+          <a role="menuitem" href="{{ url_for('faq') }}">FAQ</a>
+          <a href="{{ url_for('journal') }}">Mood Journal</a>
+          <a href="/recipe" class="btn">🍴 Open Recipe App</a>
+          <a role="menuitem" href="{{ url_for('settings') }}">Settings</a>
+          <a role="menuitem" href="{{ url_for('login') }}">Log In</a>
+          </div>
         </ul>
       </nav>
     </div>
@@ -28,6 +40,7 @@
       {% endblock %}
     </div>
 
+    <script defer src="{{ url_for('static', filename='js/nav.js') }}"></script>
     <script src="{{ url_for('static', filename='js/flower_fall.js') }}"></script> 
 
   </body>
