@@ -15,7 +15,8 @@
           <li><a href="{{ url_for('about') }}">About</a></li>
           <li><a href="{{ url_for('cycle') }}">Cycle Tracker</a></li>
           <li><a href="{{ url_for('faq') }}">FAQ</a></li>
-          <li><a href="{{ url_for('journal') }}">Mood Journal</a></li>
+          <li><a href="{{ url_for('journal') }}">My Mood Journal</a></li>
+          <li><a href="{{ url_for('journal') }}">My Mood Journal</a></li>
           <li><a href="/recipe" class="btn">🍴 Open Recipe App</a></li>
           <li><a href="{{ url_for('settings') }}">Settings</a></li>
         </ul>
@@ -28,7 +29,7 @@
       {% endblock %}
     </div>
 
-    <script src="{{ url_for('static', filename='js/flower_fall.js') }}"></script> 
+    <script src="{{ url_for('static', filename='js/flower_fall_animation.js') }}"></script> 
 
   </body>
 </html>
