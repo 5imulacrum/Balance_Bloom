@@ -13,7 +13,7 @@
     </head>
     <body>
         <div class="outer_container">
-            <h1>Menstrual Cycle Tracker</h1>
+            <h1 class="title">Menstrual Cycle Tracker</h1>
             <div class="inner_container">
                 <div class="calendar">
                     <div class="calendar_inner">
@@ -44,11 +44,22 @@
                         </div>
                     </div>
                 </div>
-                <div class="test">
+                <div class="below">
                     <h3 class="projected_date">Projected start date is --</h3>
                     <h2 class="days_countdown"># days left</h2>
-                    <button class="cycleBtn" id="start">Started</button>
-                    <button class="cycleBtn" id="stop">Stopped</button>
+                    <div class="toggles">
+                        <p>Start</p>
+                        <label class="switch">
+                            <input type="checkbox" id="start">
+                            <span class="slider round"></span>
+                        </label>
+
+                        <p>Stop</p>
+                        <label class="switch">
+                            <input type="checkbox" id="stop">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
                 </div>
             </div>
         </div>

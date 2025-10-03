@@ -1,16 +1,51 @@
 :root {
-	--calendar-bg-color: #262829;
-	--calendar-font-color: #fff;
-	--weekdays-border-botton-color: #404040;
-	--calendar-date-hover-color: #b3b3b3;
-	--calendar-dummy-color: #505050;
-	--calendar-current-date-color: #1b1f21;
+	--calendar-bg-color: #f7dce7;
+	--calendar-font-color: #2c2c2c;
+	--weekdays-border-botton-color: #f8c8dc;
+	--calendar-date-hover-color: #f0bcd0;
+	--calendar-dummy-color: #999;
+	--calendar-current-date-color: #c9356c;
 }
 
 * {
 	padding: 0;
 	margin: 0;
 	box-sizing: border-box;
+}
+
+.title {
+	font-size: 2.5em;
+}
+
+.month_year {
+	margin-top: 1em;
+	margin-bottom: 1em;
+	letter-spacing: normal;
+	color: #e55e99;
+}
+
+.projected_date {
+	font-size: 1.5em;
+	margin-top: 1em;
+	text-align: center;
+	letter-spacing: normal;
+	color: #e55e99;
+	font-weight: normal;
+}
+
+.days_countdown {
+  font-size: 1.5em;
+  margin-top: 0.83em;
+  text-align: center;
+  letter-spacing: normal;
+  color: #e55e99;
+}
+
+.below {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1rem;
 }
 
 .outer_container {
@@ -34,10 +69,10 @@
 .calendar {
 	background-color: var(--calendar-bg-color);
 	color: var(--calendar-font-color);
+	border: 1px solid #c9356c;
 	border-radius: 5px;
 	max-width: 450px;
 	width: 100%;
-	box-shadow: 5px 5px 10px var(--calendar-bg-color);
 }
 
 .calendar_inner {
@@ -68,10 +103,14 @@
 }
 
 .current_datetime .daytxt {
-	background-color: green;
+	background-color: dodgerblue;
 	color: var(--calendar-font-color);
 	border-radius: 5px;
 	padding: 0.5rem 1rem;
+}
+
+.current_datetime .datetxt {
+	font-weight: bold;
 }
 
 .days_date ul {
@@ -113,45 +152,95 @@
 	color: var(--calendar-dummy-color);
 }
 
-.dates .real-day.today {
+.dates .predicted {
+	background: gray;
+}
+
+.dates .today {
 	background: dodgerblue;
 }
 
-.dates .real-day.selected {
-	background: red;
+.dates .selected {
+	background: green;
 	box-shadow: 0 3px white;
 }
 
-.dates .real-day.marked {
-	background: green;
+.dates .marked {
+	background: pink;
 }
 
-.dates .predicted {
-	background: pink;
+.dates .start-marked, .dates .end-marked {
+	background: palevioletred;
 }
 
 .real-day {
 	transition: background-color 0.3s ease;
 }
 
-button {
-	cursor: pointer;
-	padding: 15px 25px;
-	font-size: 24px;
+.switch {
+	position: relative;
+	display: inline-block;
+	width: 60px;
+	height: 34px;
+}
+
+.switch input {
+	opacity: 0;
+	width: 0;
+	height: 0;
 	outline: none;
-	color: white;
-	background-color: palevioletred;
-	border: none;
-	border-radius: 15px;
-	box-shadow: 0 9px lightpink;
 }
 
-button:hover {
-	background-color: #bf4a70;
+.slider {
+	position: absolute;
+	cursor: pointer;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: #ccc;
+	-webkit-transition: .4s;
+	transition: .4s;
 }
 
-button:active {
-	background-color: #bf4a70;
-	box-shadow: 0 5px #ef6f82;
-	transform: translateY(4px);
+.slider:before {
+	position: absolute;
+	content: "";
+	height: 26px;
+	width: 26px;
+	left: 4px;
+	bottom: 4px;
+	background-color: white;
+	-webkit-transition: .4s;
+	transition: .4s;
+}
+
+input:checked + .slider {
+	background-color: mediumvioletred;
+}
+
+input:focus + .slider {
+	box-shadow: 0 0 1px mediumvioletred;
+}
+
+input:checked + .slider:before {
+	-webkit-transform: translateX(26px);
+	-ms-transform: translateX(26px);
+	transform: translateX(26px);
+}
+
+.slider.round {
+	border-radius: 34px;
+}
+
+.slider.round:before {
+	border-radius: 50%;
+}
+
+.toggles {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 10px;
+	margin: 5px 0;
 }
