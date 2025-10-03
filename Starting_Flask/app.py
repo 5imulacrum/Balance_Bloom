@@ -49,8 +49,10 @@ def signup():
     return render_template("sign-up.html")
 
 #LOGIN
-@app.route("/login")
+@app.route("/login", methods=["GET", "POST"])
 def login():
+    if request.method == "POST":
+        return redirect(url_for("home"))
     return render_template("login.html")
 
 @app.route("/img/<path:filename>")
