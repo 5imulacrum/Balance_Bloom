@@ -7,7 +7,7 @@
   </head>
   <body>
 
-  <header class="site-header">
+  <header class="site-header{% if user %} has-avatar{% endif %}">
     <div class="container">
       <h1 class="logo">Balance Bloom</h1>
       <nav>
@@ -32,6 +32,13 @@
           </div>
         </ul>
       </nav>
+
+      {% if user %}
+        <a href="{{ url_for('account') }}" class="header-avatar" aria-label="Account">
+          <img src="{{ url_for('static', filename='img/account-placeholder-image.png') }}" alt="Account">
+        </a>
+      {% endif %}
+
     </div>
   </header>
 

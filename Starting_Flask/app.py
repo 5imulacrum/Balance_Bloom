@@ -1,13 +1,19 @@
+from datetime import datetime, timezone
 from pathlib import Path
-from flask import Flask, render_template, request,jsonify, redirect, url_for, flash
-import os
-from dotenv import load_dotenv 
-from flask import send_from_directory
+from flask import Flask, render_template, request, jsonify, redirect, url_for, flash, session, send_from_directory, abort
+import os, secrets, requests
+from dotenv import load_dotenv
 from helpers.user_helpers import create_user, get_user, update_user, delete_user
+
+from werkzeug.security import generate_password_hash, check_password_hash
+from pymongo import MongoClient, ASCENDING
+from bson.objectid import ObjectId
+
 #from forms import ContactForm
 #To set up Mongo connection
 
-load_dotenv()
+STARTING_FLASK = Path(__file__).resolve().parent
+load_dotenv(STARTING_FLASK / ".env")
 """
 from pymongo import MongoClient
 
@@ -15,17 +21,65 @@ client = MongoClient('mongodb://localhost:27017')  # or your MongoDB Atlas URI
 db = client['my_flask_app']
 users_collection = db['users']
 """
-STARTING_FLASK = Path(__file__).resolve().parent
-
 app = Flask(
     __name__,
     template_folder=str(STARTING_FLASK / "templates"),  # where the html files are
     static_folder=str(STARTING_FLASK / "static"), # where the css files are
     static_url_path="/static",
 )
-app.secret_key = 'BLOOM' #FOR CSRF if we get to it
 
-app.secret_key = 'BLOOM'
+app.secret_key = os.getenv("FLASK_SECRET", "BLOOM")
+
+uri = os.getenv("MONGO_URI")
+if not uri:
+    raise RuntimeError("MONGO_URI is not set. check if it's in .env")
+
+client = MongoClient(uri, tz_aware=True, serverSelectionTimeoutMS=5000)
+
+try:
+    client.admin.command("ping")
+    print("Connected to MongoDB")
+except Exception as err:
+    print("MongoDB connection failed:", err)
+
+db = client["balance_bloom"]
+users = db["users"]
+users.create_index([("email", ASCENDING)], unique=True)
+
+#Account Helpers
+def current_user_id():
+    uid = session.get("user_id")
+    try:
+        return ObjectId(uid) if uid else None
+    except Exception:
+        return None
+
+def get_user_by_id(_id):
+    if not _id:
+        return None
+    return users.find_one({"_id": _id, "deactivated": {"$ne": True}})
+
+def get_user_by_email(email):
+    return users.find_one({"email": email.lower().strip(), "deactivated": {"$ne": True}})
+
+def humanize(dt):
+    if not dt:
+        return "—"
+    return dt.strftime("%b %d, %Y • %I:%M %p")
+
+def get_csrf_token():
+    token = session.get("csrf_token")
+    if not token:
+        token = secrets.token_urlsafe(32)
+        session["csrf_token"] = token
+    return token
+
+def check_csrf():
+    return request.form.get("csrf_token") == session.get("csrf_token")
+
+@app.context_processor
+def inject_user():
+    return {"user": get_user_by_id(current_user_id())}
 
 #Later add codes for these to other routes.
 
@@ -42,6 +96,40 @@ def about():
 @app.route("/sign-up", methods=["GET", "POST"])
 def signup():
     if request.method == "POST":
+        first_name = request.form.get("first_name", "").strip()
+        middle_initial = request.form.get("middle_initial", "").strip()
+        last_name = request.form.get("last_name", "").strip()
+        dob = request.form.get("dob", "").strip()
+        email = request.form.get("email", "").lower().strip()
+        password = request.form.get("password", "")
+        
+        if not (first_name and last_name and dob and email and password):
+            flash("Please fill all required fields.", "error")
+            return redirect(url_for("signup"))
+        
+        if get_user_by_email(email):
+            flash("An account with that email already exists.", "error")
+            return redirect(url_for("signup"))
+        
+        doc = {
+            "first_name": first_name,
+            "middle_initial": middle_initial,
+            "last_name": last_name,
+            "dob": dob,
+            "email": email,
+            "password_hash": generate_password_hash(password),
+            "display_name": first_name,  # default display name
+            "bio": "",
+            "avatar_url": None,
+            "created_at": datetime.now(timezone.utc),
+            "last_login_at": datetime.now(timezone.utc),
+            "deactivated": False,
+        }
+        
+        res = users.insert_one(doc)
+        session["user_id"] = str(res.inserted_id)
+        flash("Welcome to Balance Bloom!", "success")
+
         return redirect(url_for("home"))
     return render_template("sign-up.html")
 
@@ -49,6 +137,18 @@ def signup():
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
+        email = request.form.get("email", "").lower().strip()
+        password = request.form.get("password", "")
+        user = get_user_by_email(email)
+
+        if not user or not check_password_hash(user["password_hash"], password):
+            flash("Invalid email or password.", "error")
+            return redirect(url_for("login"))
+
+        session["user_id"] = str(user["_id"])
+        users.update_one({"_id": user["_id"]}, {"$set": {"last_login_at": datetime.now(timezone.utc)}})
+        flash("Logged in.", "success")
+
         return redirect(url_for("home"))
     return render_template("login.html")
 
@@ -56,6 +156,56 @@ def login():
 def image(filename):
     return send_from_directory(STARTING_FLASK / "img", filename)
 
+@app.route("/account", methods=["GET"])
+def account():
+    uid = current_user_id()
+    if not uid:
+        flash("Please log in first.", "error")
+        return redirect(url_for("login"))
+    user = get_user_by_id(uid)
+    return render_template(
+        "account.html",
+        user=user,
+        member_since=humanize(user.get("created_at")),
+        last_seen=humanize(user.get("last_login_at")),
+        csrf_token=get_csrf_token()
+    )
+
+@app.post("/account/profile")
+def account_update_profile():
+    uid = current_user_id()
+    if not uid:
+        flash("Please log in first.", "error")
+        return redirect(url_for("login"))
+    user = get_user_by_id(uid)
+
+    display_name = (request.form.get("display_name") or "").strip()
+    bio = (request.form.get("bio") or "").strip()
+
+    if not display_name:
+        flash("Display name cannot be empty.", "error")
+        return redirect(url_for("account"))
+
+    users.update_one({"_id": user["_id"]}, {"$set": {"display_name": display_name, "bio": bio}})
+    flash("Profile updated.", "success")
+    return redirect(url_for("account"))
+
+@app.post("/account/logout")
+def account_logout():
+    session.clear()
+    flash("You've been logged out.", "success")
+    return redirect(url_for("home"))
+
+@app.post("/account/deactivate")
+def account_deactivate():
+    uid = current_user_id()
+    if not uid:
+        flash("No account to deactivate.", "error")
+        return redirect(url_for("login"))
+    users.update_one({"_id": uid}, {"$set": {"deactivated": True}})
+    session.clear()
+    flash("Account deactivated. We're sorry to see you go 💔🥺", "success")
+    return redirect(url_for("home"))
 """
 
 @app.route("/contact", methods=["GET", "POST"])
