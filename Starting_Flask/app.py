@@ -1,8 +1,7 @@
 from datetime import datetime, timezone
 from pathlib import Path
 from flask import Flask, render_template, request, jsonify, redirect, url_for, flash, session, send_from_directory, abort
-import secrets
-import os
+import os, secrets, requests
 from dotenv import load_dotenv
 from helpers.user_helpers import create_user, get_user, update_user, delete_user
 
@@ -13,7 +12,8 @@ from bson.objectid import ObjectId
 #from forms import ContactForm
 #To set up Mongo connection
 
-load_dotenv()
+STARTING_FLASK = Path(__file__).resolve().parent
+load_dotenv(STARTING_FLASK / ".env")
 """
 from pymongo import MongoClient
 
@@ -21,8 +21,6 @@ client = MongoClient('mongodb://localhost:27017')  # or your MongoDB Atlas URI
 db = client['my_flask_app']
 users_collection = db['users']
 """
-STARTING_FLASK = Path(__file__).resolve().parent
-
 app = Flask(
     __name__,
     template_folder=str(STARTING_FLASK / "templates"),  # where the html files are
@@ -30,19 +28,23 @@ app = Flask(
     static_url_path="/static",
 )
 
-app.secret_key = 'BLOOM'
 app.secret_key = os.getenv("FLASK_SECRET", "BLOOM")
 
-client = MongoClient(os.getenv("MONGO_URI", "mongodb://localhost:27017"))
-db = client["balance_bloom"]
-users = db["users"]
-users.create_index([("email", ASCENDING)], unique=True)
+uri = os.getenv("MONGO_URI")
+if not uri:
+    raise RuntimeError("MONGO_URI is not set. check if it's in .env")
+
+client = MongoClient(uri, tz_aware=True, serverSelectionTimeoutMS=5000)
 
 try:
     client.admin.command("ping")
     print("Connected to MongoDB")
 except Exception as err:
     print("MongoDB connection failed:", err)
+
+db = client["balance_bloom"]
+users = db["users"]
+users.create_index([("email", ASCENDING)], unique=True)
 
 #Account Helpers
 def current_user_id():
@@ -103,11 +105,11 @@ def signup():
         
         if not (first_name and last_name and dob and email and password):
             flash("Please fill all required fields.", "error")
-            return redirect(url_for("sign-up"))
+            return redirect(url_for("signup"))
         
         if get_user_by_email(email):
             flash("An account with that email already exists.", "error")
-            return redirect(url_for("sign-up"))
+            return redirect(url_for("signup"))
         
         doc = {
             "first_name": first_name,
