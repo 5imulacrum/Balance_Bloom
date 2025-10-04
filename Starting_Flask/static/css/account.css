@@ -2,6 +2,45 @@
     position: relative;
     padding-right: 60px;
 }
+
+.header-avatar{
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+
+    background: #fff;
+    color: #d84a7a;
+    border: 2px solid rgba(255,255,255,.85);
+    font-weight: 800;
+    line-height: 1;
+}
+
+.header-avatar img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+    display: block;
+}
+
+.header-avatar-login{
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-weight: 700;
+    width: auto;
+    height: auto;
+    padding: 0 2px;
+}
+
 .nav__options{
     margin-right: 46px;
 }
