@@ -1,9 +1,14 @@
+from datetime import datetime, timezone
 from pathlib import Path
-from flask import Flask, render_template, request,jsonify, redirect, url_for, flash
+from flask import Flask, render_template, request, jsonify, redirect, url_for, flash, session, send_from_directory
 import os
-from dotenv import load_dotenv 
-from flask import send_from_directory
+from dotenv import load_dotenv
 from helpers.user_helpers import create_user, get_user, update_user, delete_user
+
+from werkzeug.security import generate_password_hash, check_password_hash
+from pymongo import MongoClient, ASCENDING
+from bson.objectid import ObjectId
+
 #from forms import ContactForm
 #To set up Mongo connection
 
@@ -23,9 +28,45 @@ app = Flask(
     static_folder=str(STARTING_FLASK / "static"), # where the css files are
     static_url_path="/static",
 )
-app.secret_key = 'BLOOM' #FOR CSRF if we get to it
 
 app.secret_key = 'BLOOM'
+app.secret_key = os.getenv("FLASK_SECRET", "BLOOM")
+
+client = MongoClient(os.getenv("MONGO_URI", "mongodb://localhost:27017"))
+db = client["balance_bloom"]
+users = db["users"]
+users.create_index([("email", ASCENDING)], unique=True)
+
+try:
+    client.admin.command("ping")
+    print("Connected to MongoDB")
+except Exception as err:
+    print("MongoDB connection failed:", err)
+
+#Account Helpers
+def current_user_id():
+    uid = session.get("user_id")
+    try:
+        return ObjectId(uid) if uid else None
+    except Exception:
+        return None
+
+def get_user_by_id(_id):
+    if not _id:
+        return None
+    return users.find_one({"_id": _id, "deactivated": {"$ne": True}})
+
+def get_user_by_email(email):
+    return users.find_one({"email": email.lower().strip(), "deactivated": {"$ne": True}})
+
+def humanize(dt):
+    if not dt:
+        return "—"
+    return dt.strftime("%b %d, %Y • %I:%M %p")
+
+@app.context_processor
+def inject_user():
+    return {"user": get_user_by_id(current_user_id())}
 
 #Later add codes for these to other routes.
 
@@ -42,6 +83,40 @@ def about():
 @app.route("/sign-up", methods=["GET", "POST"])
 def signup():
     if request.method == "POST":
+        first_name = request.form.get("first_name", "").strip()
+        middle_initial = request.form.get("middle_initial", "").strip()
+        last_name = request.form.get("last_name", "").strip()
+        dob = request.form.get("dob", "").strip()
+        email = request.form.get("email", "").lower().strip()
+        password = request.form.get("password", "")
+        
+        if not (first_name and last_name and dob and email and password):
+            flash("Please fill all required fields.", "error")
+            return redirect(url_for("sign-up"))
+        
+        if get_user_by_email(email):
+            flash("An account with that email already exists.", "error")
+            return redirect(url_for("sign-up"))
+        
+        doc = {
+            "first_name": first_name,
+            "middle_initial": middle_initial,
+            "last_name": last_name,
+            "dob": dob,
+            "email": email,
+            "password_hash": generate_password_hash(password),
+            "display_name": first_name,  # default display name
+            "bio": "",
+            "avatar_url": None,
+            "created_at": datetime.now(timezone.utc),
+            "last_login_at": datetime.now(timezone.utc),
+            "deactivated": False,
+        }
+        
+        res = users.insert_one(doc)
+        session["user_id"] = str(res.inserted_id)
+        flash("Welcome to Balance Bloom!", "success")
+
         return redirect(url_for("home"))
     return render_template("sign-up.html")
 
@@ -49,6 +124,18 @@ def signup():
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
+        email = request.form.get("email", "").lower().strip()
+        password = request.form.get("password", "")
+        user = get_user_by_email(email)
+
+        if not user or not check_password_hash(user["password_hash"], password):
+            flash("Invalid email or password.", "error")
+            return redirect(url_for("login"))
+
+        session["user_id"] = str(user["_id"])
+        users.update_one({"_id": user["_id"]}, {"$set": {"last_login_at": datetime.now(timezone.utc)}})
+        flash("Logged in.", "success")
+
         return redirect(url_for("home"))
     return render_template("login.html")
 
