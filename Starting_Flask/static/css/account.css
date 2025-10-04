@@ -1,0 +1,19 @@
+.site-header .container{
+    position: relative;
+    padding-right: 60px;
+}
+.nav__options{
+    margin-right: 46px;
+}
+
+@media (max-width: 768px){
+    .header-avatar{
+        right: 10px;
+        width: 32px;
+        height: 32px;
+    }
+
+    .nav__options{
+        margin-right: 42px;
+    }
+}
