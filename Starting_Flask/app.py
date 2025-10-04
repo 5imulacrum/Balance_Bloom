@@ -28,7 +28,20 @@ app = Flask(
     static_folder=str(STARTING_FLASK / "static"), # where the css files are
     static_url_path="/static",
 )
+
+app.secret_key = 'BLOOM'
 app.secret_key = os.getenv("FLASK_SECRET", "BLOOM")
+
+client = MongoClient(os.getenv("MONGO_URI", "mongodb://localhost:27017"))
+db = client["balance_bloom"]
+users = db["users"]
+users.create_index([("email", ASCENDING)], unique=True)
+
+try:
+    client.admin.command("ping")
+    print("Connected to MongoDB")
+except Exception as err:
+    print("MongoDB connection failed:", err)
 
 #Later add codes for these to other routes.
 
