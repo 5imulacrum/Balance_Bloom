@@ -43,6 +43,31 @@ try:
 except Exception as err:
     print("MongoDB connection failed:", err)
 
+#Account Helpers
+def current_user_id():
+    uid = session.get("user_id")
+    try:
+        return ObjectId(uid) if uid else None
+    except Exception:
+        return None
+
+def get_user_by_id(_id):
+    if not _id:
+        return None
+    return users.find_one({"_id": _id, "deactivated": {"$ne": True}})
+
+def get_user_by_email(email):
+    return users.find_one({"email": email.lower().strip(), "deactivated": {"$ne": True}})
+
+def humanize(dt):
+    if not dt:
+        return "—"
+    return dt.strftime("%b %d, %Y • %I:%M %p")
+
+@app.context_processor
+def inject_user():
+    return {"user": get_user_by_id(current_user_id())}
+
 #Later add codes for these to other routes.
 
 #Eventually change root to login page?
