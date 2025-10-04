@@ -175,6 +175,23 @@ def account_update_profile():
     users.update_one({"_id": user["_id"]}, {"$set": {"display_name": display_name, "bio": bio}})
     flash("Profile updated.", "success")
     return redirect(url_for("account"))
+
+@app.post("/account/logout")
+def account_logout():
+    session.clear()
+    flash("You've been logged out.", "success")
+    return redirect(url_for("home"))
+
+@app.post("/account/deactivate")
+def account_deactivate():
+    uid = current_user_id()
+    if not uid:
+        flash("No account to deactivate.", "error")
+        return redirect(url_for("login"))
+    users.update_one({"_id": uid}, {"$set": {"deactivated": True}})
+    session.clear()
+    flash("Account deactivated. We're sorry to see you go 💔🥺", "success")
+    return redirect(url_for("home"))
 """
 
 @app.route("/contact", methods=["GET", "POST"])
