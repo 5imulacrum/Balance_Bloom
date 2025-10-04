@@ -1,9 +1,14 @@
+from datetime import datetime
 from pathlib import Path
-from flask import Flask, render_template, request,jsonify, redirect, url_for, flash
+from flask import Flask, render_template, request, jsonify, redirect, url_for, flash, session, send_from_directory
 import os
-from dotenv import load_dotenv 
-from flask import send_from_directory
+from dotenv import load_dotenv
 from helpers.user_helpers import create_user, get_user, update_user, delete_user
+
+from werkzeug.security import generate_password_hash, check_password_hash
+from pymongo import MongoClient, ASCENDING
+from bson.objectid import ObjectId
+
 #from forms import ContactForm
 #To set up Mongo connection
 
@@ -23,9 +28,7 @@ app = Flask(
     static_folder=str(STARTING_FLASK / "static"), # where the css files are
     static_url_path="/static",
 )
-app.secret_key = 'BLOOM' #FOR CSRF if we get to it
-
-app.secret_key = 'BLOOM'
+app.secret_key = os.getenv("FLASK_SECRET", "BLOOM")
 
 #Later add codes for these to other routes.
 
