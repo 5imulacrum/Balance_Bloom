@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from flask import Flask, render_template, request, jsonify, redirect, url_for, flash, session, send_from_directory
 import os
@@ -92,11 +92,11 @@ def signup():
         
         if not (first_name and last_name and dob and email and password):
             flash("Please fill all required fields.", "error")
-            return redirect(url_for("signup"))
+            return redirect(url_for("sign-up"))
         
         if get_user_by_email(email):
             flash("An account with that email already exists.", "error")
-            return redirect(url_for("signup"))
+            return redirect(url_for("sign-up"))
         
         doc = {
             "first_name": first_name,
@@ -108,8 +108,8 @@ def signup():
             "display_name": first_name,  # default display name
             "bio": "",
             "avatar_url": None,
-            "created_at": datetime.utcnow(),
-            "last_login_at": datetime.utcnow(),
+            "created_at": datetime.now(timezone.utc),
+            "last_login_at": datetime.now(timezone.utc),
             "deactivated": False,
         }
         
@@ -124,6 +124,18 @@ def signup():
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
+        email = request.form.get("email", "").lower().strip()
+        password = request.form.get("password", "")
+        user = get_user_by_email(email)
+
+        if not user or not check_password_hash(user["password_hash"], password):
+            flash("Invalid email or password.", "error")
+            return redirect(url_for("login"))
+
+        session["user_id"] = str(user["_id"])
+        users.update_one({"_id": user["_id"]}, {"$set": {"last_login_at": datetime.now(timezone.utc)}})
+        flash("Logged in.", "success")
+
         return redirect(url_for("home"))
     return render_template("login.html")
 
