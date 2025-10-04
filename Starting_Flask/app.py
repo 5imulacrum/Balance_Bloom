@@ -56,6 +56,11 @@ def login():
 def image(filename):
     return send_from_directory(STARTING_FLASK / "img", filename)
 
+@app.route("/account", methods=["GET"])
+def account():
+    return render_template(
+        "account.html",
+    )
 """
 
 @app.route("/contact", methods=["GET", "POST"])
