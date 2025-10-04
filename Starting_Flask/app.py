@@ -156,6 +156,25 @@ def account():
         member_since=humanize(user.get("created_at")),
         last_seen=humanize(user.get("last_login_at")),
     )
+
+@app.post("/account/profile")
+def account_update_profile():
+    uid = current_user_id()
+    if not uid:
+        flash("Please log in first.", "error")
+        return redirect(url_for("login"))
+    user = get_user_by_id(uid)
+
+    display_name = (request.form.get("display_name") or "").strip()
+    bio = (request.form.get("bio") or "").strip()
+
+    if not display_name:
+        flash("Display name cannot be empty.", "error")
+        return redirect(url_for("account"))
+
+    users.update_one({"_id": user["_id"]}, {"$set": {"display_name": display_name, "bio": bio}})
+    flash("Profile updated.", "success")
+    return redirect(url_for("account"))
 """
 
 @app.route("/contact", methods=["GET", "POST"])
