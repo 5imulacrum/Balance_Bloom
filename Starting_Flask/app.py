@@ -145,8 +145,16 @@ def image(filename):
 
 @app.route("/account", methods=["GET"])
 def account():
+    uid = current_user_id()
+    if not uid:
+        flash("Please log in first.", "error")
+        return redirect(url_for("login"))
+    user = get_user_by_id(uid)
     return render_template(
         "account.html",
+        user=user,
+        member_since=humanize(user.get("created_at")),
+        last_seen=humanize(user.get("last_login_at")),
     )
 """
 
