@@ -83,6 +83,40 @@ def about():
 @app.route("/sign-up", methods=["GET", "POST"])
 def signup():
     if request.method == "POST":
+        first_name = request.form.get("first_name", "").strip()
+        middle_initial = request.form.get("middle_initial", "").strip()
+        last_name = request.form.get("last_name", "").strip()
+        dob = request.form.get("dob", "").strip()
+        email = request.form.get("email", "").lower().strip()
+        password = request.form.get("password", "")
+        
+        if not (first_name and last_name and dob and email and password):
+            flash("Please fill all required fields.", "error")
+            return redirect(url_for("signup"))
+        
+        if get_user_by_email(email):
+            flash("An account with that email already exists.", "error")
+            return redirect(url_for("signup"))
+        
+        doc = {
+            "first_name": first_name,
+            "middle_initial": middle_initial,
+            "last_name": last_name,
+            "dob": dob,
+            "email": email,
+            "password_hash": generate_password_hash(password),
+            "display_name": first_name,  # default display name
+            "bio": "",
+            "avatar_url": None,
+            "created_at": datetime.utcnow(),
+            "last_login_at": datetime.utcnow(),
+            "deactivated": False,
+        }
+        
+        res = users.insert_one(doc)
+        session["user_id"] = str(res.inserted_id)
+        flash("Welcome to Balance Bloom!", "success")
+
         return redirect(url_for("home"))
     return render_template("sign-up.html")
 
