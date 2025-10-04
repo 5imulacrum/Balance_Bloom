@@ -1,48 +1,69 @@
 {% extends "layout.html" %}
 
 {% block content %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Balance Bloom | Start your wellness journey</title>
-    <meta name="color-scheme" content="light dark">
-    <link rel="stylesheet" href="/static/css/account.css">
-    <style>
-    @import url('https://fonts.googleapis.com/css2?family=Dosis:wght@200..800&family=Indie+Flower&family=Lobster&family=Ole&family=Outfit:wght@100..900&family=Pacifico&family=Rowdies:wght@300;400;700&family=Signika:wght@300..700&display=swap');
-    </style>
-</head>
-<body>
-    <div class="account-container">
-        <div class="account-top">
+<link rel="stylesheet" href="/static/css/account.css">
 
-        <img class="account-logo" src="/static/img/account-placeholder-image.png" alt="Logo">
-        </div>
-        <div class="account-bottom">
-            <h1 class="account-title">Account</h1>
-            <p class="account-subtitle">
-                <strong> Personal Information </strong>
-                ---------------------------------------
-            </p>
-            <div class="account-summary">
-                <div class="avatar">{{ user.display_name[:1] if user.display_name else "?" }}</div>
-                <div>
-                <div class="name">{{ user.display_name }}</div>
-                <div class="email">{{ user.email }}</div>
-                <div class="meta">Member since {{ member_since }} · Last seen {{ last_seen }}</div>
-                {% if user.bio %}
-                    <div class="bio">{{ user.bio }}</div>
-                {% endif %}
-                </div>
+    <div class="account-container">
+        <h1 class="account-title">Account</h1>
+        <p class="account-subtitle">
+            <strong> Personal Information </strong>
+            ---------------------------------------
+        </p>
+        <div class="account-summary">
+            <div class="avatar">
+            {{ ((user.display_name or user.first_name)[:1])|upper }}
             </div>
-            <p class="logout-button"><a class="account-link" href="./"> Log Out. </a>
-            </p>
-            <p class="deactivate-button"><a class="account-link" href="./"> Deactivate Account. </a>
-            </p>
+            <div>
+            <div class="name">{{ user.display_name or user.first_name }}</div>
+            <div class="meta">Member since {{ member_since }} · Last seen {{ last_seen }}</div>
+            </div>
+        </div>
+
+        <!--READ ONLY INFORMATION-->
+        <div class="account-readonly grid-2">
+            <label>Email
+            <input type="text" value="{{ user.email }}" readonly disabled>
+            </label>
+            <label>Date of Birth
+            <input type="text" value="{{ user.dob }}" readonly disabled>
+            </label>
+            <label>Account Created
+            <input type="text" value="{{ member_since }}" readonly disabled>
+            </label>
+            <label>Last Seen
+            <input type="text" value="{{ last_seen }}" readonly disabled>
+            </label>
+        </div>
+
+        <!--EDITABLE-->
+        <form class="account-form" action="{{ url_for('account_update_profile') }}" method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+            <label>Display Name
+            <input type="text" name="display_name" value="{{ user.display_name or '' }}" required>
+            </label>
+
+            <label>Description / Bio
+            <textarea name="bio" rows="4">{{ user.bio or '' }}</textarea>
+            </label>
+
+            <div class="actions">
+            <button type="submit" class="btn-primary">Save Changes</button>
+            </div>
+        </form>
+
+        <div class="account-actions" style="display:flex; gap:12px; margin-top:12px;">
+            <form action="{{ url_for('account_logout') }}" method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button type="submit" class="btn-secondary">Log Out</button>
+            </form>
+
+            <form action="{{ url_for('account_deactivate') }}" method="post"
+                onsubmit="return confirm('Deactivate your account? This will sign you out.');">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button type="submit" class="btn-danger">Deactivate Account</button>
+            </form>
         </div>
     </div>
-</body>
-</html>
+</link>
 {% endblock %}
