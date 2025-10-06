@@ -80,3 +80,6 @@ As someone tracking mental health, I want to see mood trends over the past month
 
 
 
+
+## Burnup Chart
+![Burnup_Chart](img\burnupOne.png)
