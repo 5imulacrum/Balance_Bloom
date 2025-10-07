@@ -104,11 +104,12 @@ As someone tracking mental health, I want to see mood trends over the past month
 
 ## Next Steps (for Sprint 2)
 
-**Olivia:**
-* Connect page to a database
-* Create continuous predictions (so someone can plan several month in advance for something)
-* Do more bug fixing and testing
-* Fix up CSS on the cycle tracker page
+**Olivia:**    
+
+* Connect page to a database    
+* Create continuous predictions (so someone can plan several month in advance for something)    
+* Do more bug fixing and testing    
+* Fix up CSS on the cycle tracker page    
 
 ## Burnup Chart
 ![Burnup_Chart](./img/burnupOne.png)
