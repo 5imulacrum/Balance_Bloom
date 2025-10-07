@@ -75,6 +75,8 @@ User stories:
 As a user who tried a new recipe, I want to write about it so I remember how it made me feel. 
 
 As someone tracking mental health, I want to see mood trends over the past month.
+
+---
  
 ## Sprint 1 (September 22nd - October 3rd)
 
@@ -126,6 +128,16 @@ As someone tracking mental health, I want to see mood trends over the past month
     * [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-76)
     * [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/10)
     
+**Nina:** Implemented the UI for the journal entry submitions, researched MongoDB and implementation with Python/Flask, and set up the database with MongoDB Atlas.
+
+* `Jira Task - SCRUM-58: Design the Journal Entry UI HTML    
+    * [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-58)
+    * [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/18)    
+    
+* `Jira Task - SCRUM-87: Reaserch how to use mongoDB`    
+    * [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-87)
+    * [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/1)
+    
     
 ## Next Steps (for Sprint 2)
 
@@ -141,5 +153,13 @@ As someone tracking mental health, I want to see mood trends over the past month
 * Connect remaining pages to Mongo.    
 * Ensure hashing exists for all passwords on the application. 
 * Correct issue of menu bar not appearing on all pages.   
-* Help connect APIs to our application. 
+* Help connect APIs to our application.
 
+**Nina:**
+
+* Connect journal entries to MongoDB
+* Add functionallity to viewing past entries
+* Fix bugs with journal entry back button
+* Fix CSS to better blend journal entries with the rest of the web app
+
+---
