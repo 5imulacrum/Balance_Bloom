@@ -76,10 +76,23 @@ As a user who tried a new recipe, I want to write about it so I remember how it 
 
 As someone tracking mental health, I want to see mood trends over the past month.
  
+---
 
+# Sprint 1 (September 22nd, 2025 - October 3rd, 2025)
 
-
-
+## Review and Retrospective
+- Sprint 1 Retrospective : <https://txst-my.sharepoint.com/:p:/g/personal/eqe1_txstate_edu/EaS1GB_HendJqEbtKYF1jn4BTT-1iLLkRQnz2xkOtYC8vQ?e=adSMI6>
 
 ## Burnup Chart
 ![Burnup_Chart](./img/burnupOne.png)
+
+## Contributions
+
+- Nina
+
+## Next Steps (for Sprint 2)
+
+
+---
+
+
