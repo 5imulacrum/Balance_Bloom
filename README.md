@@ -77,6 +77,13 @@ As a user who tried a new recipe, I want to write about it so I remember how it 
 As someone tracking mental health, I want to see mood trends over the past month.
  
 ## Sprint 1 (September 22nd - October 3rd)
+
+## Review and Retrospective
+- Sprint 1 Retrospective : <https://txst-my.sharepoint.com/:p:/g/personal/eqe1_txstate_edu/EaS1GB_HendJqEbtKYF1jn4BTT-1iLLkRQnz2xkOtYC8vQ?e=adSMI6>
+
+## Burnup Chart
+![Burnup_Chart](./img/burnupOne.png)
+
 ### Contributions
 
 **Olivia:** Implemented the HTML page and corresponding CSS for the cycle tracker; added a functional, up-to-date calendar UI that is interactable and currently allows the user to mark their current cycles, along with seeing predicted dates.    
@@ -136,5 +143,3 @@ As someone tracking mental health, I want to see mood trends over the past month
 * Correct issue of menu bar not appearing on all pages.   
 * Help connect APIs to our application. 
 
-## Burnup Chart
-![Burnup_Chart](./img/burnupOne.png)
