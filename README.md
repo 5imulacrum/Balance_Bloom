@@ -130,7 +130,7 @@ As someone tracking mental health, I want to see mood trends over the past month
     
 **Nina:** Implemented the UI for the journal entry submitions, researched MongoDB and implementation with Python/Flask, and set up the database with MongoDB Atlas.
 
-* `Jira Task - SCRUM-58: Design the Journal Entry UI HTML    
+* `Jira Task - SCRUM-58: Design the Journal Entry UI HTML`    
     * [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-58)
     * [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/18)    
     
