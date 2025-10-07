@@ -88,7 +88,6 @@ As someone tracking mental health, I want to see mood trends over the past month
 
 ## Contributions
 
-- Nina
 
 ## Next Steps (for Sprint 2)
 
