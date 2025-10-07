@@ -79,10 +79,11 @@ As someone tracking mental health, I want to see mood trends over the past month
 ## Sprint 1 (September 22nd - October 3rd)
 ### Contributions
 
-**Olivia**: Implemented the HTML page and corresponding CSS for the cycle tracker; added a functional, up-to-date calendar UI that is interactable and currently allows the user to mark their current cycles, along with seeing predicted dates.
+**Olivia**: Implemented the HTML page and corresponding CSS for the cycle tracker; added a functional, up-to-date calendar UI that is interactable and currently allows the user to mark their current cycles, along with seeing predicted dates.    
 * `Jira Task - SCRUM-89: Create an HTML page for the period tracker`
     * [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-89?atlOrigin=eyJpIjoiMmUyMWUxOGFhMWFkNGZlMGJlMGVlOTUyYjc0ZDA2MGYiLCJwIjoiaiJ9)
-    * [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/6)
+    * [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/6)    
+    
 * `Jira Task - SCRUM-15: Design the Calendar UI`    
     * [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-15?atlOrigin=eyJpIjoiMjI5YjUwNDNhM2Q3NDZkZGJjYTBhZmY1OTNmNWUxZTYiLCJwIjoiaiJ9)
     * [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/13)
