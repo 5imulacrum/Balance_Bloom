@@ -101,7 +101,25 @@ As someone tracking mental health, I want to see mood trends over the past month
     * [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-41?atlOrigin=eyJpIjoiYmQzMTVkNzNiNWQ3NDc0NDg0NWY0NzNjNjExNmNkMDEiLCJwIjoiaiJ9)
     * [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/26)
 
+**Jade:** Implemented the fundamentals for Flask and some user functions to begin to implement functionality into the application, as well as research in case Flask was inoperable for our project.  
 
+* `Jira Task - SCRUM-66: Set up Flask project structure`    
+    * [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-66)
+    * [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/2)    
+    
+* `Jira Task - SCRUM-93: Researching deployable application programs`    
+    * [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-93)
+    * [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/4)
+
+* `Jira Task - SCRUM-77: Create settings page with forms`  
+    * [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-77)
+    * [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/7)
+
+* `Jira Task - SCRUM-76: Provide helper function for CRUD (such as create_user(), get_user(), update_user(), delete_user())`   
+    * [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-76)
+    * [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/10)
+    
+    
 ## Next Steps (for Sprint 2)
 
 **Olivia:**    
@@ -110,6 +128,13 @@ As someone tracking mental health, I want to see mood trends over the past month
 * Create continuous predictions (so someone can plan several month in advance for something)    
 * Do more bug fixing and testing    
 * Fix up CSS on the cycle tracker page    
+
+**Jade:**    
+
+* Connect remaining pages to Mongo.    
+* Ensure hashing exists for all passwords on the application. 
+* Correct issue of menu bar not appearing on all pages.   
+* Help connect APIs to our application. 
 
 ## Burnup Chart
 ![Burnup_Chart](./img/burnupOne.png)
