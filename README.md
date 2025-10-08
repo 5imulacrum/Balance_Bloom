@@ -197,10 +197,6 @@ As someone tracking mental health, I want to see mood trends over the past month
     * [Jira link](https://cs3398-jawa-fall.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-97)
     * [Bitbucket pull request](https://bitbucket.org/%7B678c7291-54a8-409f-b443-135c83419f33%7D/%7B0ba2be23-5a93-434a-bb0b-1233d9c911f6%7D/pull-requests/25)
   
-* `Jira Task - SCRUM-97: Fix layout navigation tab
-    * [Jira link](https://cs3398-jawa-fall.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-97)
-    * [Bitbucket pull request](https://bitbucket.org/%7B678c7291-54a8-409f-b443-135c83419f33%7D/%7B0ba2be23-5a93-434a-bb0b-1233d9c911f6%7D/pull-requests/25)
-    
 * `Jira Task - SCRUM-95: Create login page`    
     * [Jira link](https://cs3398-jawa-fall.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-95)
     * [Bitbucket pull request](https://bitbucket.org/%7B678c7291-54a8-409f-b443-135c83419f33%7D/%7B0ba2be23-5a93-434a-bb0b-1233d9c911f6%7D/pull-requests/21)
