@@ -153,7 +153,32 @@ As someone tracking mental health, I want to see mood trends over the past month
 
 * `Jira Task - SCRUM-70: Create an FAQ page`
     * [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-70)
+
+**Gloria** Implemented the items for the sign-up, login, and account page with functionalitity, dark&light mode capability and database saving. As well as the navigation's bar more options button, logout/deactivate account button and the base routes.
     
+* `Jira Task - SCRUM-67: Add base routing (like /home, /login, /settings, etc.)`    
+    * [Jira link](https://cs3398-jawa-fall.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-67)
+    * [Bitbucket pull request](https://bitbucket.org/%7B678c7291-54a8-409f-b443-135c83419f33%7D/%7B0ba2be23-5a93-434a-bb0b-1233d9c911f6%7D/pull-requests/9)
+    
+* `Jira Task - SCRUM-94: Create sign-up page`    
+    * [Jira link](https://cs3398-jawa-fall.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-94)
+    * [Bitbucket pull request](https://bitbucket.org/%7B678c7291-54a8-409f-b443-135c83419f33%7D/%7B0ba2be23-5a93-434a-bb0b-1233d9c911f6%7D/pull-requests/14)
+    
+* `Jira Task - SCRUM-97: Fix layout navigation tab    
+    * [Jira link](https://cs3398-jawa-fall.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-97)
+    * [Bitbucket pull request](https://bitbucket.org/%7B678c7291-54a8-409f-b443-135c83419f33%7D/%7B0ba2be23-5a93-434a-bb0b-1233d9c911f6%7D/pull-requests/25)
+    
+* `Jira Task - SCRUM-95: Create login page`    
+    * [Jira link](https://cs3398-jawa-fall.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-95)
+    * [Bitbucket pull request](https://bitbucket.org/%7B678c7291-54a8-409f-b443-135c83419f33%7D/%7B0ba2be23-5a93-434a-bb0b-1233d9c911f6%7D/pull-requests/21)
+    
+* `Jira Task - SCRUM-98: create account page ui`    
+    * [Jira link](https://cs3398-jawa-fall.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-98)
+    * [Bitbucket pull request](https://bitbucket.org/%7B678c7291-54a8-409f-b443-135c83419f33%7D/%7B0ba2be23-5a93-434a-bb0b-1233d9c911f6%7D/pull-requests/28)
+    
+* `Jira Task - SCRUM-78: Connect account, signup, login, settings page with helper functions`    
+    * [Jira link](https://cs3398-jawa-fall.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-78)
+    * [Bitbucket pull request](https://bitbucket.org/%7B678c7291-54a8-409f-b443-135c83419f33%7D/%7B0ba2be23-5a93-434a-bb0b-1233d9c911f6%7D/pull-requests/27)
     
 ## Next Steps (for Sprint 2)
 
@@ -185,4 +210,10 @@ As someone tracking mental health, I want to see mood trends over the past month
 * Implement unit test for journal entries
 * Create Contact Us page
 
+**Gloria:**    
+   
+* Upgrade the CSS/Design for the account page, and add user allowed pfps.
+* Display any error messages to the users screen when signing up on logging in.
+* Change the login screen to a pop-up within the home screen, and add in a reset password/email pop-up.
+* Implement a favorites tabs for the recipes reccomendator.
 ---
