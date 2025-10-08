@@ -213,10 +213,12 @@ As someone tracking mental health, I want to see mood trends over the past month
 - Implement unit test for journal entries
 - Create Contact Us page
 
----
-
 **Prakriti**
 
 - Add more features and buttons inside the Recipe Recommendation page
 - Fix issues with API communication between the frontend and backend, ensuring Spoonacular API calls work correctly
 - Conduct additional testing and debugging to ensure functionality across components
+
+
+
+---
