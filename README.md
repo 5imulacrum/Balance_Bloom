@@ -138,6 +138,22 @@ As someone tracking mental health, I want to see mood trends over the past month
     * [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-87)
     * [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/1)
     
+**Jackie:** Implemented the UI for our Home Page, FAQ page, and About Us page using HTML and CSS formatting. As well as implemented the UI to display previous journal entries.
+
+* `Jira Task - SCRUM-61: Create UI to display Past Journal Entries`    
+    * [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-61)
+    * [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/22)    
+    
+* `Jira Task - SCRUM-69: Create a Home Page`    
+    * [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-69)
+    * [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/15)
+
+* `Jira Task - SCRUM-71: Create an about page`
+    * [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-71)
+
+* `Jira Task - SCRUM-70: Create an FAQ page`
+    * [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-70)
+    
     
 ## Next Steps (for Sprint 2)
 
@@ -161,5 +177,12 @@ As someone tracking mental health, I want to see mood trends over the past month
 * Add functionallity to viewing past entries
 * Fix bugs with journal entry back button
 * Fix CSS to better blend journal entries with the rest of the web app
+
+**Jackie:**
+
+* Fix up CSS on overall layout of webapp
+* Fix bugs regarding home page cloud image action listeners
+* Implement unit test for journal entries
+* Create Contact Us page
 
 ---
