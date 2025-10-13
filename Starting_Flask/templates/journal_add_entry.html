@@ -20,11 +20,19 @@
             </form>
             <textarea id="entry-content" placeholder="Write your entry..."></textarea>
             <br>
-            <button class ="button" id="cancel-btn">Cancel</button>
+            <button class ="button" id="cancel-btn" onclick="goBack()" >Cancel</button>
             <button class ="button" id="add-entry-btn">Save Entry</button>
         </div>
     </div>
 
 </body>
+<script>
+
+    function goBack() {
+      window.location.href = '/journal';
+      
+    };
+</script>
+
 </html>
 {% endblock %}
