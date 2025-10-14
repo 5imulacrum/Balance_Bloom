@@ -15,13 +15,17 @@
     </header>
     <div class="container">
         <div class="entry-form">
-            <form id="entry-title">
-                <input type="text" placeholder="Entry title..." id="titleInput" >
+            <form action ="./new-entry" method="post">
+                <div id="entry-title">
+                    <input type="text" id="titleInput" name="title" placeholder="Entry title..." >
+                </div>
+                <div id="entry-content" method="POST">
+                    <textarea id="content" name="content" placeholder="Write your entry..."></textarea>
+                </div>
             </form>
-            <textarea id="entry-content" placeholder="Write your entry..."></textarea>
             <br>
             <button class ="button" id="cancel-btn" onclick="goBack()" >Cancel</button>
-            <button class ="button" id="add-entry-btn">Save Entry</button>
+            <button class ="button" id="add-entry-btn"  >Save Entry</button>
         </div>
     </div>
 
