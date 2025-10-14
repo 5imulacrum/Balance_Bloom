@@ -8,6 +8,8 @@ from helpers.user_helpers import create_user, get_user, update_user, delete_user
 from werkzeug.security import generate_password_hash, check_password_hash
 from pymongo import MongoClient, ASCENDING
 from bson.objectid import ObjectId
+from flask_cors import CORS
+
 
 #from forms import ContactForm
 #To set up Mongo connection
