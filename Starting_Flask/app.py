@@ -50,6 +50,9 @@ db = client["balance_bloom"]
 users = db["users"]
 users.create_index([("email", ASCENDING)], unique=True)
 
+dbJOURNAL = client["Mood_Journal"]
+journal_entries = dbJOURNAL["Journal_entry"]
+
 #Account Helpers
 def current_user_id():
     uid = session.get("user_id")
