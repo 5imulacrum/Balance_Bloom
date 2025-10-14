@@ -29,6 +29,8 @@ app = Flask(
     static_folder=str(STARTING_FLASK / "static"), # where the css files are
     static_url_path="/static",
 )
+CORS(app)
+
 
 app.secret_key = os.getenv("FLASK_SECRET", "BLOOM")
 
@@ -294,7 +296,7 @@ def recipe_static(path):
 @app.route("/api/recipes", methods=["GET"])
 def api_recipes():
     diet = request.args.get("diet", "")
-    time = request.args.get("time", "")
+    time = request.args.get("maxReadyTime", "")
 
     api_key = os.environ.get("SPOONACULAR_KEY")
     if not api_key:
