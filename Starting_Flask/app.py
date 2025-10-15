@@ -53,6 +53,9 @@ users.create_index([("email", ASCENDING)], unique=True)
 dbJOURNAL = client["Mood_Journal"]
 journal_entries = dbJOURNAL["Journal_entry"]
 
+dbRECIPES = client["Recipes"]
+recipe_favs = dbRECIPES["Favorites"]
+
 #Account Helpers
 def current_user_id():
     uid = session.get("user_id")
@@ -240,40 +243,54 @@ def login():
 #SETTINGS
 @app.route("/settings", methods=['GET', 'POST'])
 def settings():
-    if request.method == 'POST':
-        #After implementing Mongo.
-        """
-        username = request.form.get('username')
-        email = request.form.get('email')
-        notifications = request.form.get('notifications') == 'on'
-        period_tracking = request.form.get('period') == 'on'
-        current = request.form.get('current_password')
+    uid = current_user_id()
+    if not uid:
+        flash("Please log in first.", "error")
+        return redirect(url_for("login"))
 
-        new = request.form.get('new_password')
-        confirm = request.form.get('confirm_password')
+    user = get_user_by_id(uid)
 
-        # Replace this with your actual password check logic
-        stored_password = "old_password"  # Example only
+    if request.method == "POST":
+        # Get form data
+        username = request.form.get("username", "").strip()
+        email = request.form.get("email", "").strip()
+        current_password = request.form.get("current_password", "")
+        new_password = request.form.get("new_password", "")
+        confirm_password = request.form.get("confirm_password", "")
+        notifications = bool(request.form.get("notifications"))
+        period_tracking = bool(request.form.get("period"))
 
-        if current != stored_password:
-            flash("Current password is incorrect.")
-        elif new != confirm:
-            flash("New passwords do not match.")
+        updates = {}
+
+        # Update username and email
+        if username:
+            updates["display_name"] = username
+        if email and email != user["email"]:
+            if get_user_by_email(email):
+                flash("Email already in use.", "error")
+                return redirect(url_for("settings"))
+            updates["email"] = email
+
+        # Update password
+        if current_password and new_password and confirm_password:
+            if not check_password_hash(user["password_hash"], current_password):
+                flash("Current password is incorrect.", "error")
+                return redirect(url_for("settings"))
+            if new_password != confirm_password:
+                flash("New passwords do not match.", "error")
+                return redirect(url_for("settings"))
+            updates["password_hash"] = generate_password_hash(new_password)
+
+        # Update preferences
+        updates["notifications_enabled"] = notifications
+        updates["track_period_data"] = period_tracking
+
+        if updates:
+            users.update_one({"_id": uid}, {"$set": updates})
+            flash("Settings updated successfully.", "success")
         else:
-            # Save new password to database here
-            # Save to MongoDB
-            update_user(username, {
-            'email': email,
-            'notifications': notifications,
-            'period_tracking': period_tracking,
-            'password': new  # or hashed version if we use hashing
-            })
+            flash("No changes submitted.", "info")
 
-
-            flash("Password changed successfully!")
-            # redirect or reload page
-            return redirect(url_for('settings'))
-        """
     return render_template("settings.html")
 
 @app.route("/cycle")
