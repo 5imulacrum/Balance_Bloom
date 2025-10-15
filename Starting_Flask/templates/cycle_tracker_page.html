@@ -9,6 +9,11 @@
         <title>Cycle Tracker</title>
         <script src="https://kit.fontawesome.com/0e1f7d564f.js" crossorigin="anonymous"></script>
         <script defer src="../static/js/ct_script.js"></script>
+        <script>
+            // API endpoint for the client logging helper
+            window.CYCLE_ENTRY_API = "{{ url_for('api_cycle_entry') }}";
+        </script>
+
         <link rel="stylesheet" href="../static/css/ct_stylesheet.css">
     </head>
     <body>

@@ -203,6 +203,16 @@ function markPrediction() {
                 p++;
             }
         })
+
+        // log prediction update????????
+        sendCycleEntry({
+        event_type: "prediction",
+        predicted_start_iso: preidctedStart ? preidctedStart.toISOString() : null,
+        period_length: periodLength,
+        cycle_length: cycleLength,
+        predicted_dates: predCycleDays.slice(),
+        client_ts: new Date().toISOString()
+        });
     }
 }
 
@@ -300,6 +310,17 @@ function handleToggle(toggleType, checked) {
                 expStartDates.push(dateKey);
                 console.log(`Expected start dates: ${expStartDates}`);
 
+                // log cycle start
+                sendCycleEntry({
+                    event_type: "cycle_start",
+                    start_date_iso: thisDate.toISOString(),
+                    period_length: periodLength,
+                    cycle_length: cycleLength,
+                    marked_dates: expCycleDays.slice(),
+                    predicted_dates: predCycleDays.slice(),
+                    client_ts: new Date().toISOString()
+                });
+
                 const dayCount = (today - cycleStart) / (1000 * 3600 * 24);
                 
                 if (today > cycleStart) {
@@ -340,6 +361,17 @@ function handleToggle(toggleType, checked) {
             
                 expEndDates.push(dateKey);
                 console.log(`Expected end dates: ${expEndDates}`);
+
+                // log cycle end
+                sendCycleEntry({
+                event_type: "cycle_end",
+                end_date_iso: thisDate.toISOString(),
+                period_length: periodLength,
+                cycle_length: cycleLength,
+                marked_dates: expCycleDays.slice(),
+                predicted_dates: predCycleDays.slice(),
+                client_ts: new Date().toISOString()
+                });
             }
             selectedDay.classList.add('end-marked');
         } else {
@@ -349,6 +381,28 @@ function handleToggle(toggleType, checked) {
         }
     }
 }
+
+//To add logging capabilities later.
+async function sendCycleEntry(payload) {
+  try {
+    const url = window.CYCLE_ENTRY_API || "/api/cycle-entry";
+    const res = await fetch(url, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      credentials: "same-origin",
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(()=>({}));
+      console.warn("cycle-entry error", err);
+    }
+    return res.ok;
+  } catch (e) {
+    console.error("sendCycleEntry failed", e);
+    return false;
+  }
+}
+
 
 startEL.addEventListener('change', (e) => {
     handleToggle('start', e.target.checked);
