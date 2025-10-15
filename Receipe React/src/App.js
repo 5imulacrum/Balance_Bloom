@@ -8,6 +8,17 @@ function RecipeRecommendation() {
   const [recipes, setRecipes] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  onst [favorites, setFavorites] = useState([]);
+
+  const toggleFavorite = (recipe) => {
+  if (favorites.find((fav) => fav.id === recipe.id)) {
+    // Remove if already favorited
+    setFavorites(favorites.filter((fav) => fav.id !== recipe.id));
+  } else {
+    // Add to favorites
+    setFavorites([...favorites, recipe]);
+  }
+  };
 
   const handleSearch = async (e) => {
     e.preventDefault();
