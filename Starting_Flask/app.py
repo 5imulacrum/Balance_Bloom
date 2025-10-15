@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import datetime, timezone, time, timedelta
 from pathlib import Path
 from flask import Flask, render_template, request, jsonify, redirect, url_for, flash, session, send_from_directory, abort
 import os, secrets, requests
@@ -273,18 +273,50 @@ def settings():
 def cycle():
     return render_template("cycle_tracker_page.html")
 
-#MOOD JOURNAL
-@app.route("/journal")
-def journal():
-    return render_template("journal_entries.html")
-
-#NEW ENTRY FOR MOOD JOURNAL PAGE
+#connection to the Journal database
 database = client["Mood_Journal"]
 collection = database["Journal_entry"]
 
+# function for checking if there is a journal entry already for the day
+# creates a query from the start of today to the start of tomorrow
+def checking_today():
+    today = datetime.now(timezone.utc).date()
+    start_of_today = datetime.combine(today, time.min, tzinfo=timezone.utc)
+    start_of_tomorrow = start_of_today + timedelta(days=1)
+    query = {
+        'created_at': {
+        '$gte': start_of_today,
+        '$lt': start_of_tomorrow
+        }
+    }
+    return query
+
+#MOOD JOURNAL
+@app.route("/journal" , methods=["GET", "POST"])
+def journal():
+    
+    results = collection.find_one(checking_today())
+    #checks if there is a journal entry for the day
+    if results is not None:
+        # gets the journal entry info from mongodb
+        return render_template(
+        "journal_entries.html",
+        current_title =results.get("title"),
+        current_created_at=results.get("created_at"),
+        current_content =results.get("content")
+        ) 
+        #puts in a place holder if entry is yet to be created
+    return render_template("journal_entries.html",
+        current_title = "No Entry for today",
+        current_created_at= datetime.now(timezone.utc),
+        current_content = " "                   
+        )
+
+
+#NEW ENTRY FOR MOOD JOURNAL PAGE
 @app.route("/new-entry" , methods=["GET", "POST"])
 def create_new_entry():
-
+    # collects info for entry 
     if request.method == 'POST':
         title = request.form.get("title", "").strip()
         content = request.form.get("content", "").strip()
@@ -294,6 +326,17 @@ def create_new_entry():
             "created_at": datetime.now(timezone.utc),
             "last_edit": datetime.now(timezone.utc),
         }
+        # checks if entry is already created
+        checking_for_entry = collection.find_one(checking_today())
+        if checking_for_entry is not None:
+            updating_entry = {
+                "title": title,
+                "content": content,
+                "last_edit": datetime.now(timezone.utc),
+            }
+            collection.find_one_and_update(checking_today(),{'$set': updating_entry })
+            return redirect(url_for("journal"))
+        # creates new entry
         collection.insert_one(entry)
         return redirect(url_for("journal"))
     return render_template("journal_add_entry.html")
