@@ -17,6 +17,7 @@ env/
 
 # Secrets
 .env
+.venv
 
 # Node / builds
 node_modules/
