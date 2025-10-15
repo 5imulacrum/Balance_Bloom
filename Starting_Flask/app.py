@@ -53,8 +53,11 @@ users.create_index([("email", ASCENDING)], unique=True)
 dbJOURNAL = client["Mood_Journal"]
 journal_entries = dbJOURNAL["Journal_entry"]
 
-dbRECIPES = client["Recipes"]
-recipe_favs = dbRECIPES["Favorites"]
+#dbRECIPES = client["Recipes"]
+#recipe_favs = dbRECIPES["Favorites"]
+
+dbCYCLE = client["Cycle_Tracker"]
+cycle_entries = dbCYCLE["Cycle_entry"]
 
 #Account Helpers
 def current_user_id():
@@ -293,9 +296,57 @@ def settings():
 
     return render_template("settings.html")
 
-@app.route("/cycle")
+@app.route("/cycle", methods=["GET"])
 def cycle():
+    uid = current_user_id()
+    if not uid:
+        flash("Please log in first.", "error")
+        return redirect(url_for("login"))
+    # render page only; do not read stored entries (write-only for now)
     return render_template("cycle_tracker_page.html")
+
+@app.route("/api/cycle-entry", methods=["POST"])
+def api_cycle_entry():
+    uid = current_user_id()
+    if not uid:
+        return jsonify({"error": "auth required"}), 401
+
+    data = request.get_json(silent=True) or {}
+    event_type = data.get("event_type")  # "prediction", "cycle_start", "cycle_end"
+    if not event_type:
+        return jsonify({"error": "event_type required"}), 400
+
+    # Accept ISO strings for dates, or Y-M-D; parse to datetime where present
+    def parse_date(s):
+        if not s:
+            return None
+        try:
+            return datetime.fromisoformat(s)
+        except Exception:
+            try:
+                return datetime.strptime(s, "%Y-%m-%d")
+            except Exception:
+                return None
+
+    doc = {
+        "user_id": uid,
+        "event_type": event_type,
+        "predicted_start_iso": data.get("predicted_start_iso"),  # optional ISO string
+        "start_date_iso": data.get("start_date_iso"),
+        "end_date_iso": data.get("end_date_iso"),
+        "period_length": int(data.get("period_length")) if data.get("period_length") else None,
+        "cycle_length": int(data.get("cycle_length")) if data.get("cycle_length") else None,
+        "marked_dates": data.get("marked_dates", []),
+        "predicted_dates": data.get("predicted_dates", []),
+        "client_ts": data.get("client_ts"),
+        "server_ts": datetime.now(timezone.utc)
+    }
+
+    try:
+        cycle_entries.insert_one(doc)
+        return jsonify({"ok": True}), 201
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
 
 #connection to the Journal database
 database = client["Mood_Journal"]
