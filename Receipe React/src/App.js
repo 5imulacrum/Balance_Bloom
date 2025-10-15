@@ -76,7 +76,7 @@ function RecipeRecommendation() {
             <div className="recipe-card" key={recipe.id}>
               <h3>{recipe.title}</h3>
               {recipe.image && <img src={recipe.image} alt={recipe.title} />}
-              <p>⏱ {recipe.readyInMinutes} min</p>
+              <p>⏱ {recipe.readyInMinutes ?? recipe.cookingMinutes ?? "N/A"} min</p>
               <p>🍴 Servings: {recipe.servings}</p>
 
               {recipe.nutrition?.nutrients?.length > 0 && (

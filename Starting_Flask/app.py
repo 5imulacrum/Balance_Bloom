@@ -8,6 +8,8 @@ from helpers.user_helpers import create_user, get_user, update_user, delete_user
 from werkzeug.security import generate_password_hash, check_password_hash
 from pymongo import MongoClient, ASCENDING
 from bson.objectid import ObjectId
+from flask_cors import CORS
+
 
 #from forms import ContactForm
 #To set up Mongo connection
@@ -27,6 +29,8 @@ app = Flask(
     static_folder=str(STARTING_FLASK / "static"), # where the css files are
     static_url_path="/static",
 )
+CORS(app)
+
 
 app.secret_key = os.getenv("FLASK_SECRET", "BLOOM")
 
@@ -350,7 +354,7 @@ def recipe_static(path):
 @app.route("/api/recipes", methods=["GET"])
 def api_recipes():
     diet = request.args.get("diet", "")
-    time = request.args.get("time", "")
+    time = request.args.get("maxReadyTime", "")
 
     api_key = os.environ.get("SPOONACULAR_KEY")
     if not api_key:
