@@ -13,8 +13,8 @@
 
         <!--latest entry-->
         <section class =" latest-entry">
-             <h2> Latest Entry Title <small>(2025-10-02 10:18:00)</small></h2>
-             <p>This is the full content of the latest journal entry shown.</p>
+             <h2> {{ current_title or 'No Entry for today' }}<small>({{ current_created_at or ' ' }})</small></h2>
+             <p>{{ current_content or ' ' }}</p>
         </section>
 
         <!--Previous entries, collapsible-->
