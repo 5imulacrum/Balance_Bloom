@@ -279,8 +279,23 @@ def journal():
     return render_template("journal_entries.html")
 
 #NEW ENTRY FOR MOOD JOURNAL PAGE
-@app.route("/new-entry")
+database = client["Mood_Journal"]
+collection = database["Journal_entry"]
+
+@app.route("/new-entry" , methods=["GET", "POST"])
 def create_new_entry():
+
+    if request.method == 'POST':
+        title = request.form.get("title", "").strip()
+        content = request.form.get("content", "").strip()
+        entry = {
+            "title": title,
+            "content": content,
+            "created_at": datetime.now(timezone.utc),
+            "last_edit": datetime.now(timezone.utc),
+        }
+        collection.insert_one(entry)
+        return redirect(url_for("journal"))
     return render_template("journal_add_entry.html")
 
 # Add React build as another static route
