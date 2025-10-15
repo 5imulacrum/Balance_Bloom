@@ -8,7 +8,7 @@ function RecipeRecommendation() {
   const [recipes, setRecipes] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  onst [favorites, setFavorites] = useState([]);
+  const [favorites, setFavorites] = useState([]);
 
   const toggleFavorite = (recipe) => {
   if (favorites.find((fav) => fav.id === recipe.id)) {
