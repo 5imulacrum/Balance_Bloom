@@ -389,7 +389,7 @@ def journal():
 
 
 #NEW ENTRY FOR MOOD JOURNAL PAGE
-@app.route("/new-entry" , methods=["GET", "POST"])
+@app.route("/journal/new-entry" , methods=["GET", "POST"])
 def create_new_entry():
     # collects info for entry 
     if request.method == 'POST':
@@ -414,7 +414,44 @@ def create_new_entry():
         # creates new entry
         collection.insert_one(entry)
         return redirect(url_for("journal"))
-    return render_template("journal_add_entry.html")
+    return render_template("journal_add_entry.html",
+        entry_title = "Entry title...",
+        entry_content = "Write your entry...",
+        button_name = "Save Entry"        
+    )
+
+
+# EDIT ENTRY FOR MOOD JOURNAL
+@app.route("/journal/edit-entry" , methods=["GET", "POST"])
+def edit_entry():
+    # collects info for entry 
+    checking_for_entry = collection.find_one(checking_today())
+    if request.method == 'POST':
+        title = request.form.get("title", "").strip()
+        content = request.form.get("content", "").strip()
+        entry = {
+            "title": title,
+            "content": content,
+            "created_at": datetime.now(timezone.utc),
+            "last_edit": datetime.now(timezone.utc),
+        }
+        # checks if entry is already created
+        if checking_for_entry is not None:
+            updating_entry = {
+                "title": title,
+                "content": content,
+                "last_edit": datetime.now(timezone.utc),
+            }
+            collection.find_one_and_update(checking_today(),{'$set': updating_entry })
+            return redirect(url_for("journal"))
+        # creates new entry
+        collection.insert_one(entry)
+        return redirect(url_for("journal"))
+    return render_template("journal_add_entry.html",
+        entry_title = (checking_for_entry.get("title")),
+        entry_content = (checking_for_entry.get("content")),
+        button_name = "Edit Entry"                  
+    )
 
 # Add React build as another static route
 @app.route("/recipe_static/<path:path>")

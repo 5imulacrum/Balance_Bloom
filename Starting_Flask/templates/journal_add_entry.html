@@ -17,13 +17,13 @@
         <div class="entry-form">
             <form action ="./new-entry" method="post">
                 <div id="entry-title">
-                    <input type="text" id="titleInput" name="title" placeholder="Entry title..." >
+                    <input type="text" id="titleInput" name="title" placeholder="{{ entry_title }}">
                 </div>
                 <div id="entry-content">
-                    <textarea id="content" name="content" placeholder="Write your entry..."></textarea>
+                    <textarea id="content" name="content" placeholder="Write your entry..."> {{ entry_content }}</textarea>
                 </div>
                 <br>
-                <button type="submit" class ="button" id="add-entry-btn">Save Entry</button>
+                <button type="submit" class ="button" id="add-entry-btn">{{ button_name }}</button>
             </form>
             <button class ="button" id="cancel-btn" onclick="goBack()" >Cancel</button>
         </div>

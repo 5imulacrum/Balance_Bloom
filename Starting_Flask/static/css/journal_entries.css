@@ -29,11 +29,11 @@
 
 .journal-page header h1 {
   font-size: 2rem;
-  margin: 0;
+  margin: 10px;
   color:#000000;
 }
 
-.new-entry-button {
+.button {
   text-decoration: none;
   background-color: #28a745;
   color: white;
@@ -43,7 +43,7 @@
   transition: background-color 0.3s ease;
 }
 
-.new-entry-button:hover {
+.button:hover {
   background-color: #218838;
 }
 
