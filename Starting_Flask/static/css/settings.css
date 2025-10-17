@@ -1,11 +1,10 @@
 /* General page styling */
 body {
     background-color: #fffafc;
-    font-family: 'Comic Sans MS', cursive, sans-serif;
+    font-family: "Pacifico", Helvetica, sans-serif;
     color: #444;
     padding: 2rem;
     text-align: center;
-    line-height: 1.6;
 }
 
 .logo {
