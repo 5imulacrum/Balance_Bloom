@@ -8,14 +8,6 @@ body {
     line-height: 1.6;
 }
 
-/* Header styling */
-header .container {
-    background-color: #ffeef8;
-    padding: 1rem;
-    border-radius: 12px;
-    box-shadow: 0 0 10px rgba(255, 192, 203, 0.3);
-}
-
 .logo {
     font-size: 2rem;
     color: #ff69b4;

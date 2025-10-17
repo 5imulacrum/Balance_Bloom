@@ -1,18 +1,16 @@
+{% extends 'layout.html' %}
 <!DOCTYPE html>
 <html>
   <head>
     <title>🌸 Settings Page 🌸</title>
+    {% block head %}
     <link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}">
+    {% endblock %}
   </head>
-  <body>
-
-        <header>
-            <div class="container">
-            <h1 class="logo">🌸 Settings Page 🌸</h1>
-            </div>
-        </header>
-
+  <body>  
+        {% block content %}
         <main>
+            <h1 class="logo">🌸 Settings Page 🌸</h1>
             <form method="POST">
             <label>👤 Username:</label>
             <input type="text" name="username"><br>
@@ -43,5 +41,6 @@
             <button type="submit">💾 Save Settings (needs database connection)</button>
             </form>
         </main>
+        {% endblock %}
   </body>
 </html>

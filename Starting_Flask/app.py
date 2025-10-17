@@ -16,13 +16,7 @@ from flask_cors import CORS
 
 STARTING_FLASK = Path(__file__).resolve().parent
 load_dotenv(STARTING_FLASK / ".env")
-"""
-from pymongo import MongoClient
 
-client = MongoClient('mongodb://localhost:27017')  # or your MongoDB Atlas URI
-db = client['my_flask_app']
-users_collection = db['users']
-"""
 app = Flask(
     __name__,
     template_folder=str(STARTING_FLASK / "templates"),  # where the html files are
@@ -30,7 +24,6 @@ app = Flask(
     static_url_path="/static",
 )
 CORS(app)
-
 
 app.secret_key = os.getenv("FLASK_SECRET", "BLOOM")
 
