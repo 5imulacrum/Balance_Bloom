@@ -13,8 +13,8 @@
 
         <!--latest entry-->
         <section class =" latest-entry">
-             <h2> {{ current_title or 'No Entry for today' }}<small>({{ current_created_at or ' ' }})</small></h2>
-             <p>{{ current_content or ' ' }}</p>
+            <div> <h2> {{ current_title or 'No Entry for today' }}</div> </h2> <div> <h2> <small>({{ current_created_at or ' ' }})</small> </h2> </div>
+            <div> <p>{{ current_content or ' ' }}</p> </div>
         </section>
 
         <!--Previous entries, collapsible-->

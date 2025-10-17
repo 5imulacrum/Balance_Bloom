@@ -377,13 +377,13 @@ def journal():
         return render_template(
         "journal_entries.html",
         current_title =results.get("title"),
-        current_created_at=results.get("created_at"),
+        current_created_at=humanize(results.get("created_at")),
         current_content =results.get("content")
         ) 
         #puts in a place holder if entry is yet to be created
     return render_template("journal_entries.html",
         current_title = "No Entry for today",
-        current_created_at= datetime.now(timezone.utc),
+        current_created_at = humanize(datetime.now(timezone.utc)),
         current_content = " "                   
         )
 
