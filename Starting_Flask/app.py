@@ -415,8 +415,6 @@ def create_new_entry():
         collection.insert_one(entry)
         return redirect(url_for("journal"))
     return render_template("journal_add_entry.html",
-        entry_title = "Entry title...",
-        entry_content = "Write your entry...",
         button_name = "Save Entry"        
     )
 

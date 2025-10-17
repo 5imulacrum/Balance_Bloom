@@ -17,10 +17,10 @@
         <div class="entry-form">
             <form action ="./new-entry" method="post">
                 <div id="entry-title">
-                    <input type="text" id="titleInput" name="title" placeholder="{{ entry_title }}">
+                    <input type="text" id="titleInput" name="title" placeholder="Entry title..." value = "{{ entry_title }}">
                 </div>
                 <div id="entry-content">
-                    <textarea id="content" name="content" placeholder="Write your entry..."> {{ entry_content }}</textarea>
+                    <textarea id="content" name="content" placeholder="Write your entry..." value = "{{ entry_content }}">{{ entry_content }} </textarea>
                 </div>
                 <br>
                 <button type="submit" class ="button" id="add-entry-btn">{{ button_name }}</button>
