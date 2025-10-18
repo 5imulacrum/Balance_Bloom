@@ -1,47 +1,64 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <title>🌸 Settings Page 🌸</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}">
-  </head>
-  <body>
+{% extends 'layout.html' %}
 
-        <header>
-            <div class="container">
-            <h1 class="logo">🌸 Settings Page 🌸</h1>
-            </div>
-        </header>
+{% block title %}
+  🌸 Settings Page 🌸
+{% endblock %}
 
-        <main>
-            <form method="POST">
-            <label>👤 Username:</label>
-            <input type="text" name="username"><br>
+{% block head %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}">
+  <style>
+    /* push content below the sticky header */
+    .site-header + .container {
+      padding-top: 70px;
+    }
+    /* Make the header span 100% and stick/fix to the viewport */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 10000;
+    }
 
-            <label>📧 Email:</label>
-            <input type="email" name="email"><br>
-            
-            
-            <label>🔒 Current Password:</label>
-            <input type="password" name="current_password"><br>
+    /* Nudge the page content below the fixed header */
+    body {
+      margin: 0;
+      padding-top: 70px; /* match this to your header’s total height */
+    }
+  </style>
+{% endblock %}
 
-            <label>🆕 New Password:</label>
-            <input type="password" name="new_password"><br>
+{% block content %}
+  <main>
+    <h1 class="logo">🌸 Settings Page 🌸</h1>
+    <form method="POST">
+      <label>👤 Username:</label>
+      <input type="text" name="username"><br>
 
-            <label>✅ Confirm New Password:</label>
-            <input type="password" name="confirm_password"><br>
+      <label>📧 Email:</label>
+      <input type="email" name="email"><br>
+      
+      
+      <label>🔒 Current Password:</label>
+      <input type="password" name="current_password"><br>
 
-            <button type="submit">🔁 Change Password</button>
+      <label>🆕 New Password:</label>
+      <input type="password" name="new_password"><br>
+
+      <label>✅ Confirm New Password:</label>
+      <input type="password" name="confirm_password"><br>
+
+      <button type="submit">🔁 Change Password</button>
 
 
-            <label>🔔 Enable Notifications:</label>
-            <input type="checkbox" name="notifications"><br>
-            
-            <!--Later on, this just determines whether or not we save data for the period tracker-->
-            <label>?? Track Period Data?:</label>
-            <input type="checkbox" name="period"><br>
+      <label>🔔 Enable Notifications:</label>
+      <input type="checkbox" name="notifications"><br>
+      
+      <!--Later on, this just determines whether or not we save data for the period tracker-->
+      <label>?? Track Period Data?:</label>
+      <input type="checkbox" name="period"><br>
 
-            <button type="submit">💾 Save Settings (needs database connection)</button>
-            </form>
-        </main>
-  </body>
-</html>
+      <button type="submit">💾 Save Settings (needs database connection)</button>
+    </form>
+  </main>
+{% endblock %}
