@@ -1,69 +1,46 @@
 {% extends "layout.html" %}
-
 {% block content %}
-<link rel="stylesheet" href="/static/css/account.css">
 
-    <div class="account-container">
-        <h1 class="account-title">Account</h1>
-        <p class="account-subtitle">
-            <strong> Personal Information </strong>
-            ---------------------------------------
-        </p>
-        <div class="account-summary">
-            <div class="avatar">
-            {{ ((user.display_name or user.first_name)[:1])|upper }}
-            </div>
-            <div>
-            <div class="name">{{ user.display_name or user.first_name }}</div>
-            <div class="meta">Member since {{ member_since }} · Last seen {{ last_seen }}</div>
-            </div>
-        </div>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/account.css') }}">
 
-        <!--READ ONLY-->
-        <div class="account-readonly grid-2">
-            <label>Email
-            <input type="text" value="{{ user.email }}" readonly disabled>
-            </label>
-            <label>Date of Birth
-            <input type="text" value="{{ user.dob }}" readonly disabled>
-            </label>
-            <label>Account Created
-            <input type="text" value="{{ member_since }}" readonly disabled>
-            </label>
-            <label>Last Seen
-            <input type="text" value="{{ last_seen }}" readonly disabled>
-            </label>
-        </div>
+<main class="account-page">
 
-        <!--EDITABLE-->
-        <form class="account-form" action="{{ url_for('account_update_profile') }}" method="post">
-            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <h1 class="account-title">Account</h1>
 
-            <label>Display Name
-            <input type="text" name="display_name" value="{{ user.display_name or '' }}" required>
-            </label>
-
-            <label>Description / Bio
-            <textarea name="bio" rows="4">{{ user.bio or '' }}</textarea>
-            </label>
-
-            <div class="actions">
-            <button type="submit" class="btn-primary">Save Changes</button>
-            </div>
-        </form>
-
-        <div class="account-actions" style="display:flex; gap:12px; margin-top:12px;">
-            <form action="{{ url_for('account_logout') }}" method="post">
-            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-            <button type="submit" class="btn-secondary">Log Out</button>
-            </form>
-
-            <form action="{{ url_for('account_deactivate') }}" method="post"
-                onsubmit="return confirm('Deactivate your account? This will sign you out.');">
-            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-            <button type="submit" class="btn-danger">Deactivate Account</button>
-            </form>
-        </div>
+  <section class="account-profile">
+    <div class="avatar avatar--xl">
+      <img
+        src="{{ user.avatar_url or url_for('static', filename='img/account-placeholder-image.png') }}"
+        alt="Profile picture">
     </div>
-</link>
+
+    <h2 class="display-name">{{ user.display_name or user.first_name }}</h2>
+  </section>
+
+  <nav class="account-actions">
+    <button class="action-btn" data-open="modalProfile" type="button">Personal info</button>
+    <button class="action-btn" data-open="modalSecurity" type="button">Security</button>
+  </nav>
+
+  <div class="secondary-actions">
+    <form action="{{ url_for('account_logout') }}" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button type="submit" class="btn-plain">Log out</button>
+    </form>
+
+    <form action="{{ url_for('account_deactivate') }}" method="post"
+          onsubmit="return confirm('Deactivate your account? This will sign you out.');">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button type="submit" class="btn-danger">Deactivate account</button>
+    </form>
+  </div>
+
+  <footer class="account-bottomline account-meta --footer">
+    <span>Member since {{ member_since }}</span>
+    <span class="dot">•</span>
+    <span>Last seen {{ last_seen }}</span>
+  </footer>
+
+</main>
+
 {% endblock %}
