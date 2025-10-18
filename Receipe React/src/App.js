@@ -86,18 +86,6 @@ function RecipeRecommendation() {
           return (
             <div className="recipe-card" key={recipe.id}>
               <h3>{recipe.title}</h3>
-              <button
-              onClick={() => toggleFavorite(recipe)}
-              className="favorite-btn"
-              style={{
-                border: "none",
-                background: "none",
-                cursor: "pointer",
-                fontSize: "22px",
-              }}
-              >
-              {favorites.find((fav) => fav.id === recipe.id) ? "💖" : "🤍"}
-              </button>
 
               {recipe.image && <img src={recipe.image} alt={recipe.title} />}
               <p>⏱ {recipe.readyInMinutes ?? recipe.cookingMinutes ?? "N/A"} min</p>
@@ -111,6 +99,18 @@ function RecipeRecommendation() {
                   <p>🧈 Fat: {recipe.nutrition.nutrients.find(n => n.name === "Fat")?.amount} g</p>
                 </div>
               )}
+              <button
+                onClick={() => toggleFavorite(recipe)}
+                className="favorite-btn"
+                style={{
+                border: "none",
+                background: "none",
+                cursor: "pointer",
+                fontSize: "22px",
+              }}
+              >
+                {favorites.find((fav) => fav.id === recipe.id) ? "💖" : "🤍"}
+              </button>
 
               <a href={link} target="_blank" rel="noopener noreferrer">
                 View Recipe →
