@@ -83,3 +83,34 @@ body{
     margin: 0;
     color: var(--text);
 }
+
+.btn-plain{
+    border:none;
+    background:transparent;
+    color: var(--otherText);
+    font-weight:700;
+    cursor:pointer;
+}
+
+.btn-danger{
+    background:#c7362e;
+    color:#fff;
+    border:none;
+    padding:10px 16px;
+    border-radius:8px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.account-bottomline{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    color: var(--otherText);
+    font-size: clamp(14px, 1.8vw, 20px);
+}
+
+.account-bottomline .dot{
+    opacity:.6;
+}
