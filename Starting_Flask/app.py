@@ -377,22 +377,31 @@ def journal():
         return render_template(
         "journal_entries.html",
         current_title =results.get("title"),
-        current_created_at=results.get("created_at"),
+        current_created_at=humanize(results.get("created_at")),
         current_content =results.get("content")
         ) 
         #puts in a place holder if entry is yet to be created
     return render_template("journal_entries.html",
         current_title = "No Entry for today",
-        current_created_at= datetime.now(timezone.utc),
+        current_created_at = humanize(datetime.now(timezone.utc)),
         current_content = " "                   
         )
 
 
 #NEW ENTRY FOR MOOD JOURNAL PAGE
-@app.route("/new-entry" , methods=["GET", "POST"])
+@app.route("/journal/new-entry" , methods=["GET", "POST"])
 def create_new_entry():
+    existing_entry = collection.find_one(checking_today())
+    if existing_entry is not None:
+        flash("Entry for today already exists. You can't create another.")
+        return redirect(url_for("journal"))
+    
     # collects info for entry 
     if request.method == 'POST':
+        action = request.form.get("action")
+        if action == "cancel":
+            # If cancel was clicked, do not update, just redirect
+            return redirect(url_for("journal"))
         title = request.form.get("title", "").strip()
         content = request.form.get("content", "").strip()
         entry = {
@@ -401,20 +410,51 @@ def create_new_entry():
             "created_at": datetime.now(timezone.utc),
             "last_edit": datetime.now(timezone.utc),
         }
-        # checks if entry is already created
-        checking_for_entry = collection.find_one(checking_today())
-        if checking_for_entry is not None:
-            updating_entry = {
-                "title": title,
-                "content": content,
-                "last_edit": datetime.now(timezone.utc),
-            }
-            collection.find_one_and_update(checking_today(),{'$set': updating_entry })
-            return redirect(url_for("journal"))
         # creates new entry
         collection.insert_one(entry)
+        flash("New entry created.")
         return redirect(url_for("journal"))
     return render_template("journal_add_entry.html")
+
+
+# EDIT ENTRY FOR MOOD JOURNAL
+@app.route("/journal/edit-entry" , methods=["GET", "POST"])
+def edit_entry():
+    checking_for_entry = collection.find_one(checking_today())
+    if checking_for_entry is None:
+        flash("No entry exists for today to edit. Please create one first.")
+        return redirect(url_for("journal"))
+    
+    if request.method == 'POST':
+        action = request.form.get("action")
+        if action == "cancel":
+            # If cancel was clicked, do not update, just redirect
+            return redirect(url_for("journal"))
+        title = request.form.get("title", "").strip()
+        content = request.form.get("content", "").strip()
+        
+        updating_entry = {
+            "title": title,
+            "content": content,
+            "last_edit": datetime.now(timezone.utc),
+        }
+        collection.find_one_and_update(checking_today(),{'$set': updating_entry })
+        return redirect(url_for("journal"))
+    return render_template("journal_add_entry.html",
+        entry_title = (checking_for_entry.get("title")),
+        entry_content = (checking_for_entry.get("content")))
+
+# DELETE ENTRY
+@app.route('/journal/delete', methods=['POST'])
+def delete_entry():
+    entry = collection.find_one(checking_today())
+    if entry is None:
+        flash("No entry found to delete.")
+        return redirect(url_for("journal"))
+
+    collection.delete_one({'_id': entry['_id']})
+    flash("Entry deleted successfully.")
+    return redirect(url_for("journal"))
 
 # Add React build as another static route
 @app.route("/recipe_static/<path:path>")
