@@ -45,10 +45,10 @@ let month = dateObj.getMonth(); // month
 let year = dateObj.getFullYear(); // year
 let date = dateObj.getDate(); // date
 
-let expStartDates = [];
-let expEndDates = [];
-let expCycleDays = [];
-let predCycleDays = [];
+let expStartDates = []; // might want on mongodb
+let expEndDates = []; // might want on mongodb
+let expCycleDays = []; // might want on mongodb
+let predCycleDays = []; // will keep locally
 
 let cycleStart = null;
 let cycleEnd = null;
@@ -154,20 +154,33 @@ const displayCalendar = () => {
 displayCalendar();
 
 function cyclePrediction(expStartDate) { // cycle prediction algorithm
-    let next = new Date(expStartDate);
-    next.setDate(next.getDate() + cycleLength - 1);
-    return next;
+    let current = new Date(expStartDate);
+    let nextStart;
+
+    // generate future cycles for several years ahead
+    for (let i = 0; i < 12; i++) { // 12 months for now
+        const next = new Date(current);
+        next.setDate(next.getDate() + cycleLength - 1);
+        const dateKey = `${next.getMonth() + 1}-${next.getDate()}-${next.getFullYear()}`;
+        if (i == 0) {
+            nextStart = next;
+        }
+        predCycleDays.push(dateKey);
+        current = next;
+    }
+    return nextStart;
 }
 
 function markExpected() {
     if (!cycleStart) return;
 
     if (cycleStart.getMonth() === month && cycleStart.getFullYear() === year) {
-        const dayEl = document.querySelectorAll('.real-day');
         let p = 0;
-        dayEl.forEach(el => {
-            let dayNum = parseInt(el.textContent);
+
+        document.querySelectorAll('.real-day').forEach(el => {
+            const dayNum = parseInt(el.textContent);
             const dateKey = `${month + 1}-${dayNum}-${year}`;
+
             if ((dayNum === (cycleStart.getDate() + p)) && (p < periodLength)) {
                 expCycleDays.push(dateKey);
                 el.classList.add('marked');
@@ -175,6 +188,7 @@ function markExpected() {
             }
         })
     }
+    
     console.log(`Marked expected days: ${expCycleDays}`);
 }
 
@@ -182,17 +196,19 @@ function deleteExpected() {
     if (!cycleStart) return;
 
     if (cycleStart.getMonth() === month && cycleStart.getFullYear() === year) {
-        const dayEl = document.querySelectorAll('.real-day');
         let p = 0;
-        dayEl.forEach(el => {
-            let dayNum = parseInt(el.textContent);
+
+        document.querySelectorAll('.real-day').forEach(el => {
+            const dayNum = parseInt(el.textContent);
             const dateKey = `${month + 1}-${dayNum}-${year}`;
+
             if ((dayNum === (cycleStart.getDate() + p)) && (p < periodLength)) {
-                expCycleDays = expCycleDays.filter(d => d !== dateKey)
+                expCycleDays = expCycleDays.filter(d => d !== dateKey);
                 el.classList.remove('marked');
                 p++;
             }
         })
+
         console.log(`Deleted expected days: ${expCycleDays}`);
         cycleStart = null;
     }
@@ -201,18 +217,26 @@ function deleteExpected() {
 function markPrediction() {
     if (!predictedStart) return;
 
-    let currentDate = new Date(predictedStart);
-    for (let i = 0; i < periodLength; i++) {
-        const dateKey = `${currentDate.getMonth() + 1}-${currentDate.getDate()}-${currentDate.getFullYear()}`;
-        if (!predCycleDays.includes(dateKey)) {
-            predCycleDays.push(dateKey);
+    predCycleDays = [];
+
+    for (let cycle = 0; cycle < 12; cycle++) { // 12 months for now
+        // compute start date for this cycle
+        const cycleStart = new Date(predictedStart);
+        cycleStart.setDate(cycleStart.getDate() + cycle * cycleLength);
+
+        // generate all period days for this cycle
+        for (let p = 0; p < periodLength; p++) {
+            const day = new Date(cycleStart);
+            day.setDate(day.getDate() + p); // consecutive days
+            const dateKey = `${day.getMonth() + 1}-${day.getDate()}-${day.getFullYear()}`;
+            if (!predCycleDays.includes(dateKey)) {
+                predCycleDays.push(dateKey);
+            }
         }
-        currentDate.setDate(currentDate.getDate() + 1);
     }
 
-    const dayEl = document.querySelectorAll('.real-day');
-    dayEl.forEach(el => {
-        let dayNum = parseInt(el.textContent);
+    document.querySelectorAll('.real-day').forEach(el => {
+        const dayNum = parseInt(el.textContent);
         const dateKey = `${month + 1}-${dayNum}-${year}`;
         if (predCycleDays.includes(dateKey)) {
             el.classList.add('predicted');
@@ -225,7 +249,7 @@ function markPrediction() {
 function deletePrediction() {
     if (!predictedStart) return;
 
-    if (predictedStart.getMonth() === month && predictedStart.getFullYear() === year) {
+    /*if (predictedStart.getMonth() === month && predictedStart.getFullYear() === year) {
         const dayEl = document.querySelectorAll('.real-day');
         let p = 0;
         dayEl.forEach(el => {
@@ -238,51 +262,18 @@ function deletePrediction() {
             }
         })
         predictedStart = null;
+    }*/
+
+    if (predictedStart.getMonth() === month && predictedStart.getFullYear() === year) {
+
+        document.querySelectorAll('.real-day').forEach(el => el.classList.remove('predicted'));
+
+        predCycleDays = [];
+        predictedStart = null;
     }
+
     console.log(`Predicted dates: ${predCycleDays}`);
 }
-
-// previous and next month
-btnEL.forEach((btns) => {
-    btns.addEventListener('click', ()=> {
-        month = btns.id === "prev" ? month - 1 : month + 1;
-
-        if (month < 0 || month > 11) {
-            date = new Date(year, month, new Date().getDate());
-            year = date.getFullYear();
-            month = date.getMonth();
-        } else {
-            date = new Date();
-        }
-
-        startEL.checked = false;
-        stopEL.checked = false;
-        displayCalendar();
-    })
-})
-
-datesEL.addEventListener('click', (e) => {
-    const day = e.target.closest('.real-day');
-    if (!day || !datesEL.contains(day)) return;
-
-    const allSelected = datesEL.querySelectorAll('.selected');
-    allSelected.forEach(d => d.classList.remove('selected'))
-
-    day.classList.add('selected');
-})
-
-const daysEL = datesEL.querySelectorAll('.real-day');
-
-daysEL.forEach(dayEL => {
-    dayEL.addEventListener('click', () => {
-        document.querySelectorAll('.dates li.selected').forEach(el => {
-            el.classList.remove('selected');
-        })
-
-        dayEL.classList.add('selected');
-        onDaySelected(dayEL);
-    })
-})
 
 function onDaySelected(selectedEL) {
     const dayNum = parseInt(selectedEL.textContent);
@@ -311,6 +302,7 @@ function handleToggle(toggleType, checked) {
         if (checked) {
             if (!expStartDates.includes(dateKey)) {
                 cycleStart = thisDate;
+                predCycleDays = predCycleDays.filter(d => new Date(d) < cycleStart);
                 predictedStart = cyclePrediction(cycleStart);
 
                 expStartDates.push(dateKey);
@@ -407,6 +399,48 @@ async function sendCycleEntry(payload) {
   }
 }
 
+
+// previous and next month
+btnEL.forEach((btns) => {
+    btns.addEventListener('click', ()=> {
+        month = btns.id === "prev" ? month - 1 : month + 1;
+
+        if (month < 0 || month > 11) {
+            date = new Date(year, month, new Date().getDate());
+            year = date.getFullYear();
+            month = date.getMonth();
+        } else {
+            date = new Date();
+        }
+
+        startEL.checked = false;
+        stopEL.checked = false;
+        displayCalendar();
+    })
+})
+
+datesEL.addEventListener('click', (e) => {
+    const day = e.target.closest('.real-day');
+    if (!day || !datesEL.contains(day)) return;
+
+    const allSelected = datesEL.querySelectorAll('.selected');
+    allSelected.forEach(d => d.classList.remove('selected'))
+
+    day.classList.add('selected');
+})
+
+const daysEL = datesEL.querySelectorAll('.real-day');
+
+daysEL.forEach(dayEL => {
+    dayEL.addEventListener('click', () => {
+        document.querySelectorAll('.dates li.selected').forEach(el => {
+            el.classList.remove('selected');
+        })
+
+        dayEL.classList.add('selected');
+        onDaySelected(dayEL);
+    })
+})
 
 startEL.addEventListener('change', (e) => {
     handleToggle('start', e.target.checked);
