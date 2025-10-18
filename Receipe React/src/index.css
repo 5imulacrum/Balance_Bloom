@@ -151,3 +151,28 @@ body {
   text-align: center;
   width: 140px;
 }
+
+/* Favorite Button */
+.favorite-btn {
+  display: inline-block;
+  width: 100%;
+  background: #ffe4ec;
+  border: none;
+  color: #444;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.favorite-btn:hover {
+  background: #ffbfd0;
+}
+
+.favorite-btn.active {
+  background: #ffb6c1;
+  color: white;
+}
