@@ -233,6 +233,16 @@ function markPrediction() {
                 predCycleDays.push(dateKey);
             }
         }
+
+        // log prediction update????????
+        /*sendCycleEntry({
+        event_type: "prediction",
+        predicted_start_iso: preidctedStart ? preidctedStart.toISOString() : null,
+        period_length: periodLength,
+        cycle_length: cycleLength,
+        predicted_dates: predCycleDays.slice(),
+        client_ts: new Date().toISOString()
+        });*/
     }
 
     document.querySelectorAll('.real-day').forEach(el => {
@@ -309,7 +319,7 @@ function handleToggle(toggleType, checked) {
                 console.log(`Expected start dates: ${expStartDates}`);
 
                 // log cycle start
-                sendCycleEntry({
+                /*sendCycleEntry({
                     event_type: "cycle_start",
                     start_date_iso: thisDate.toISOString(),
                     period_length: periodLength,
@@ -317,7 +327,7 @@ function handleToggle(toggleType, checked) {
                     marked_dates: expCycleDays.slice(),
                     predicted_dates: predCycleDays.slice(),
                     client_ts: new Date().toISOString()
-                });
+                });*/
 
                 const dayCount = (today - cycleStart) / (1000 * 3600 * 24);
                 
@@ -359,7 +369,7 @@ function handleToggle(toggleType, checked) {
                 console.log(`Expected end dates: ${expEndDates}`);
 
                 // log cycle end
-                sendCycleEntry({
+                /*sendCycleEntry({
                 event_type: "cycle_end",
                 end_date_iso: thisDate.toISOString(),
                 period_length: periodLength,
@@ -367,7 +377,7 @@ function handleToggle(toggleType, checked) {
                 marked_dates: expCycleDays.slice(),
                 predicted_dates: predCycleDays.slice(),
                 client_ts: new Date().toISOString()
-                });
+                });*/
             }
             selectedDay.classList.add('end-marked');
         } else {
@@ -379,7 +389,7 @@ function handleToggle(toggleType, checked) {
 }
 
 //To add logging capabilities later.
-async function sendCycleEntry(payload) {
+/*async function sendCycleEntry(payload) {
   try {
     const url = window.CYCLE_ENTRY_API || "/api/cycle-entry";
     const res = await fetch(url, {
@@ -397,8 +407,7 @@ async function sendCycleEntry(payload) {
     console.error("sendCycleEntry failed", e);
     return false;
   }
-}
-
+}*/
 
 // previous and next month
 btnEL.forEach((btns) => {
@@ -427,19 +436,7 @@ datesEL.addEventListener('click', (e) => {
     allSelected.forEach(d => d.classList.remove('selected'))
 
     day.classList.add('selected');
-})
-
-const daysEL = datesEL.querySelectorAll('.real-day');
-
-daysEL.forEach(dayEL => {
-    dayEL.addEventListener('click', () => {
-        document.querySelectorAll('.dates li.selected').forEach(el => {
-            el.classList.remove('selected');
-        })
-
-        dayEL.classList.add('selected');
-        onDaySelected(dayEL);
-    })
+    onDaySelected(day);
 })
 
 startEL.addEventListener('change', (e) => {
