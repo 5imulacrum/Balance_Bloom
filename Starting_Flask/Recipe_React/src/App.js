@@ -8,6 +8,17 @@ function RecipeRecommendation() {
   const [recipes, setRecipes] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [favorites, setFavorites] = useState([]);
+
+  const toggleFavorite = (recipe) => {
+  if (favorites.find((fav) => fav.id === recipe.id)) {
+    // Remove if already favorited
+    setFavorites(favorites.filter((fav) => fav.id !== recipe.id));
+  } else {
+    // Add to favorites
+    setFavorites([...favorites, recipe]);
+  }
+  };
 
   const handleSearch = async (e) => {
     e.preventDefault();
@@ -75,6 +86,7 @@ function RecipeRecommendation() {
           return (
             <div className="recipe-card" key={recipe.id}>
               <h3>{recipe.title}</h3>
+
               {recipe.image && <img src={recipe.image} alt={recipe.title} />}
               <p>⏱ {recipe.readyInMinutes ?? recipe.cookingMinutes ?? "N/A"} min</p>
               <p>🍴 Servings: {recipe.servings}</p>
@@ -87,6 +99,18 @@ function RecipeRecommendation() {
                   <p>🧈 Fat: {recipe.nutrition.nutrients.find(n => n.name === "Fat")?.amount} g</p>
                 </div>
               )}
+              <button
+                onClick={() => toggleFavorite(recipe)}
+                className="favorite-btn"
+                style={{
+                border: "none",
+                background: "none",
+                cursor: "pointer",
+                fontSize: "22px",
+              }}
+              >
+                {favorites.find((fav) => fav.id === recipe.id) ? "💖" : "🤍"}
+              </button>
 
               <a href={link} target="_blank" rel="noopener noreferrer">
                 View Recipe →
@@ -94,6 +118,27 @@ function RecipeRecommendation() {
             </div>
           );
         })}
+      </div>
+      <div className="favorites-section" style={{ marginTop: "40px" }}>
+        <h2>My Favorite Recipes</h2>
+        {favorites.length === 0 ? (
+          <p>No favorites yet ❤️</p>
+        ) : (
+          <div className="favorites-grid">
+            {favorites.map((fav) => (
+              <div key={fav.id} className="favorite-card">
+                <h4>{fav.title}</h4>
+                {fav.image && (
+                  <img
+                    src={fav.image}
+                    alt={fav.title}
+                    style={{ width: "120px", borderRadius: "10px" }}
+                  />
+                )}
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );
