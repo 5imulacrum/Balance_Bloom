@@ -1,26 +1,37 @@
-.site-header .container{
-    position: relative;
-    padding-right: 60px;
+:root{
+  --bg:white;
+  --text:#000000;
+  --otherText:#555555;
+  --card:#ff69b4;
+  --card-border:#9c0c54;
+  --shadow:rgba(0, 0, 0, 0.25);
+  --input-border:#dddddd;
+  --click:#6a0839;
+  --link:#9c0c54;
 }
 
-.header-avatar{
-    position: absolute;
-    right: 16px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 36px;
-    height: 36px;
-    border-radius: 999px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
+@media (prefers-color-scheme: dark){
+    :root{
+    --bg:#292929;
+    --text:#ffffff;
+    --otherText:#b7b6b6;
+    --card:#9c0c54;
+    --card-border:#ff69b4;
+    --shadow:rgba(255, 255, 255, 0.25);
+    --input-border:#3a4150;
+    --click:#d03382;
+    --link:#ff69b4;
+    }
 
-    background: #fff;
-    color: #d84a7a;
-    border: 2px solid rgba(255,255,255,.85);
-    font-weight: 800;
-    line-height: 1;
+    .sign-up-logo{
+       filter: brightness(1) invert(1);
+    }
+}
+
+body{
+    background-color: var(--bg);
+}
+
 .account-page{
     max-width: 980px;
     margin: 0 auto;
@@ -44,10 +55,19 @@
     margin-bottom: 18px;
 }
 
+.avatar{
+    border-radius:999px;
+    display:grid;
+    place-items:center;
+    background:#fff;
+    border:4px solid var(--card-border);
+    box-shadow: 0 0 15px var(--shadow);
+    overflow:hidden;
 }
 
-.nav__options{
-    margin-right: 46px;
+.avatar--xl{
+    width:140px;
+    height:140px;
 }
 
 .avatar img{
