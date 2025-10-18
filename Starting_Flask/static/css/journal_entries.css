@@ -47,6 +47,11 @@
   background-color: #218838;
 }
 
+.btns {
+  display: flex; 
+  justify-content: flex-end;
+  gap: 20px;
+}
 /* Latest Entry Styling */
 .latest-entry {
   background-color: white;

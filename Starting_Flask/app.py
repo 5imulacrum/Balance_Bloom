@@ -418,9 +418,7 @@ def create_new_entry():
         # creates new entry
         collection.insert_one(entry)
         return redirect(url_for("journal"))
-    return render_template("journal_add_entry.html",
-        button_name = "Save Entry"        
-    )
+    return render_template("journal_add_entry.html")
 
 
 # EDIT ENTRY FOR MOOD JOURNAL
@@ -455,9 +453,19 @@ def edit_entry():
         return redirect(url_for("journal"))
     return render_template("journal_add_entry.html",
         entry_title = (checking_for_entry.get("title")),
-        entry_content = (checking_for_entry.get("content")),
-        button_name = "Edit Entry"                  
-    )
+        entry_content = (checking_for_entry.get("content")))
+
+# DELETE ENTRY
+@app.route('/journal/delete', methods=['POST'])
+def delete_entry():
+    entry = collection.find_one(checking_today())
+    if entry is None:
+        flash("No entry found to delete.")
+        return redirect(url_for("journal"))
+
+    collection.delete_one({'_id': entry['_id']})
+    flash("Entry deleted successfully.")
+    return redirect(url_for("journal"))
 
 # Add React build as another static route
 @app.route("/recipe_static/<path:path>")

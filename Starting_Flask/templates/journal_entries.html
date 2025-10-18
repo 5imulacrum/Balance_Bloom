@@ -8,8 +8,14 @@
         <div class="journal-page">
         <header>
             <h1>My Journal</h1>
-            <a href="{{url_for('edit_entry')}}" class="button">+ Edit</a>
-            <a href="{{url_for('create_new_entry')}}" class="button">+ New Entry</a>
+            <div class="btns">
+                <form action="{{ url_for('delete_entry') }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this entry?');">
+                    <button type="submit" class="button">- Delete</button>
+                </form> 
+                <a href="{{url_for('edit_entry')}}" class="button" id="edit_btn">+ Edit</a>
+                <a href="{{url_for('create_new_entry')}}" class="button">+ New Entry</a>
+            </div>
+            
         </header>
 
         <!--latest entry-->
