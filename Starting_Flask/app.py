@@ -393,6 +393,10 @@ def journal():
 def create_new_entry():
     # collects info for entry 
     if request.method == 'POST':
+        action = request.form.get("action")
+        if action == "cancel":
+            # If cancel was clicked, do not update, just redirect
+            return redirect(url_for("journal"))
         title = request.form.get("title", "").strip()
         content = request.form.get("content", "").strip()
         entry = {
@@ -425,6 +429,10 @@ def edit_entry():
     # collects info for entry 
     checking_for_entry = collection.find_one(checking_today())
     if request.method == 'POST':
+        action = request.form.get("action")
+        if action == "cancel":
+            # If cancel was clicked, do not update, just redirect
+            return redirect(url_for("journal"))
         title = request.form.get("title", "").strip()
         content = request.form.get("content", "").strip()
         entry = {
