@@ -391,6 +391,11 @@ def journal():
 #NEW ENTRY FOR MOOD JOURNAL PAGE
 @app.route("/journal/new-entry" , methods=["GET", "POST"])
 def create_new_entry():
+    existing_entry = collection.find_one(checking_today())
+    if existing_entry is not None:
+        flash("Entry for today already exists. You can't create another.")
+        return redirect(url_for("journal"))
+    
     # collects info for entry 
     if request.method == 'POST':
         action = request.form.get("action")
@@ -405,18 +410,9 @@ def create_new_entry():
             "created_at": datetime.now(timezone.utc),
             "last_edit": datetime.now(timezone.utc),
         }
-        # checks if entry is already created
-        checking_for_entry = collection.find_one(checking_today())
-        if checking_for_entry is not None:
-            updating_entry = {
-                "title": title,
-                "content": content,
-                "last_edit": datetime.now(timezone.utc),
-            }
-            collection.find_one_and_update(checking_today(),{'$set': updating_entry })
-            return redirect(url_for("journal"))
         # creates new entry
         collection.insert_one(entry)
+        flash("New entry created.")
         return redirect(url_for("journal"))
     return render_template("journal_add_entry.html")
 
@@ -424,8 +420,11 @@ def create_new_entry():
 # EDIT ENTRY FOR MOOD JOURNAL
 @app.route("/journal/edit-entry" , methods=["GET", "POST"])
 def edit_entry():
-    # collects info for entry 
     checking_for_entry = collection.find_one(checking_today())
+    if checking_for_entry is None:
+        flash("No entry exists for today to edit. Please create one first.")
+        return redirect(url_for("journal"))
+    
     if request.method == 'POST':
         action = request.form.get("action")
         if action == "cancel":
@@ -433,23 +432,13 @@ def edit_entry():
             return redirect(url_for("journal"))
         title = request.form.get("title", "").strip()
         content = request.form.get("content", "").strip()
-        entry = {
+        
+        updating_entry = {
             "title": title,
             "content": content,
-            "created_at": datetime.now(timezone.utc),
             "last_edit": datetime.now(timezone.utc),
         }
-        # checks if entry is already created
-        if checking_for_entry is not None:
-            updating_entry = {
-                "title": title,
-                "content": content,
-                "last_edit": datetime.now(timezone.utc),
-            }
-            collection.find_one_and_update(checking_today(),{'$set': updating_entry })
-            return redirect(url_for("journal"))
-        # creates new entry
-        collection.insert_one(entry)
+        collection.find_one_and_update(checking_today(),{'$set': updating_entry })
         return redirect(url_for("journal"))
     return render_template("journal_add_entry.html",
         entry_title = (checking_for_entry.get("title")),
