@@ -296,6 +296,7 @@ def settings():
 
     return render_template("settings.html")
 
+#CYCLE TRACKER
 @app.route("/cycle", methods=["GET"])
 def cycle():
     uid = current_user_id()
@@ -305,16 +306,13 @@ def cycle():
     # render page only; do not read stored entries (write-only for now)
     return render_template("cycle_tracker_page.html")
 
-@app.route("/api/cycle-entry", methods=["POST"])
-def api_cycle_entry():
+@app.route("/cycle_entry", methods=["POST"])
+def cycle_entry():
     uid = current_user_id()
     if not uid:
         return jsonify({"error": "auth required"}), 401
 
     data = request.get_json(silent=True) or {}
-    event_type = data.get("event_type")  # "prediction", "cycle_start", "cycle_end"
-    if not event_type:
-        return jsonify({"error": "event_type required"}), 400
 
     # Accept ISO strings for dates, or Y-M-D; parse to datetime where present
     def parse_date(s):
@@ -330,23 +328,52 @@ def api_cycle_entry():
 
     doc = {
         "user_id": uid,
-        "event_type": event_type,
-        "predicted_start_iso": data.get("predicted_start_iso"),  # optional ISO string
-        "start_date_iso": data.get("start_date_iso"),
-        "end_date_iso": data.get("end_date_iso"),
+        "start_dates": data.get("start_dates", []),
+        "end_dates": data.get("end_dates", []),
         "period_length": int(data.get("period_length")) if data.get("period_length") else None,
         "cycle_length": int(data.get("cycle_length")) if data.get("cycle_length") else None,
         "marked_dates": data.get("marked_dates", []),
-        "predicted_dates": data.get("predicted_dates", []),
         "client_ts": data.get("client_ts"),
         "server_ts": datetime.now(timezone.utc)
     }
 
     try:
-        cycle_entries.insert_one(doc)
+        user_id = doc.get("user_id")
+
+        cycle_entries.update_one(   # updates one entry instead of creating multiple
+            {"user_id": user_id},
+            {
+                "$addToSet": {  # adds values to array, ignoring duplicate values
+                    "start_dates": {"$each": data.get("start_dates", [])},
+                    "end_dates": {"$each": data.get("end_dates", [])},
+                    "marked_dates": {"$each": data.get("marked_dates", [])}
+                },
+                "$set": { # updates single elements
+                    "period_length": int(data.get("period_length")) if data.get("period_length") else None,
+                    "cycle_length": int(data.get("cycle_length")) if data.get("cycle_length") else None,
+                    "client_ts": data.get("client_ts"),
+                    "server_ts": datetime.now(timezone.utc)
+                }
+            },
+            upsert=True     # if no entry already exists, create one
+        )
         return jsonify({"ok": True}), 201
     except Exception as e:
         return jsonify({"error": str(e)}), 500
+
+@app.route("/cycle_delete", methods=["PUT"]) # still working on
+def cycle_delete():
+    uid = current_user_id()
+
+@app.route("/get_cycle", methods=["GET"])
+def get_cycle():
+    uid = current_user_id()
+    doc = cycle_entries.find_one({"user_id": ObjectId(uid)}, {"_id": 0})
+    if doc:
+        doc["user_id"] = str(doc["user_id"])
+        return jsonify(doc), 200
+    else:
+        return jsonify({"error": "No data found"}), 404
 
 #connection to the Journal database
 database = client["Mood_Journal"]

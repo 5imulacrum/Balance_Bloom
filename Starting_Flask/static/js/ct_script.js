@@ -148,10 +148,74 @@ const displayCalendar = () => {
 
     // display current month & year
     monthYearEL.innerHTML = `${dmObj.months[month]}, ${year}`;
-    markPrediction();
+    //markPrediction();
 }
 
-displayCalendar();
+window.addEventListener("DOMContentLoaded", async () => {
+    displayCalendar(); // always render calendar first
+  
+    try {
+        const res = await fetch("/get_cycle");
+        if (!res.ok) throw new Error("No data found");
+
+        const data = await res.json();
+    
+        // only update local arrays if data exists
+        if (data.start_dates) expStartDates = data.start_dates;
+        if (data.end_dates) expEndDates = data.end_dates;
+        if (data.marked_dates) expCycleDays = data.marked_dates;
+
+        if (expStartDates.length > 0) {
+            expStartDates = sortDates(expStartDates);
+            expEndDates = sortDates(expEndDates);
+
+            const lastStart = expStartDates[expStartDates.length - 1];
+            const [m, d, y] = lastStart.split("-").map(Number);
+            predictedStart = new Date(y, m - 1, d);
+        }
+
+        // re-renders the calendar with fetched data
+        displayCalendar();
+        updateSummary();
+
+    } catch (err) {
+        console.log("No existing data or fetch failed:", err.message);
+    }
+});
+
+function sortDates(arr) {
+  return arr.sort((a, b) => {
+    const [am, ad, ay] = a.split("-").map(Number);
+    const [bm, bd, by] = b.split("-").map(Number);
+    const da = new Date(ay, am - 1, ad);
+    const db = new Date(by, bm - 1, bd);
+    return da - db;
+  });
+}
+
+function updateSummary() {
+    if (!expStartDates.length || !cycleLength) return;
+
+    const today = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+    const lastStart = expStartDates[expStartDates.length - 1];
+    const [m, d, y] = lastStart.split("-").map(Number);
+    const lastStartDate = new Date(y, m - 1, d);
+
+    // Predicted next start
+    const nextStart = new Date(lastStartDate);
+    nextStart.setDate(lastStartDate.getDate() + cycleLength - 1);
+
+    // Days left until next start
+    const daysDiff = (nextStart - lastStartDate) / (1000 * 3600 * 24);
+    const todayOffset = (today - lastStartDate) / (1000 * 3600 * 24);
+    const daysLeft = Math.floor(daysDiff - todayOffset);
+
+    projectionEL.innerHTML = `Projected start date is ${dmObj.months[nextStart.getMonth()]} ${nextStart.getDate()}`;
+    countdownEL.innerHTML = `${daysLeft} days left`;
+
+    predictedStart = lastStartDate;
+    markPrediction();
+}
 
 function cyclePrediction(expStartDate) { // cycle prediction algorithm
     let current = new Date(expStartDate);
@@ -174,7 +238,18 @@ function cyclePrediction(expStartDate) { // cycle prediction algorithm
 function markExpected() {
     if (!cycleStart) return;
 
-    if (cycleStart.getMonth() === month && cycleStart.getFullYear() === year) {
+    for (let i = 0; i < periodLength; i++) {
+        const day = new Date(cycleStart);
+        day.setDate(day.getDate() + i); // handles month/year rollover automatically
+        const dateKey = `${day.getMonth() + 1}-${day.getDate()}-${day.getFullYear()}`;
+        if (!expCycleDays.includes(dateKey)) {
+            expCycleDays.push(dateKey);
+        }
+    }
+
+    displayCalendar();
+    
+    /*if (cycleStart.getMonth() === month && cycleStart.getFullYear() === year) {
         let p = 0;
 
         document.querySelectorAll('.real-day').forEach(el => {
@@ -187,7 +262,7 @@ function markExpected() {
                 p++;
             }
         })
-    }
+    }*/
     
     console.log(`Marked expected days: ${expCycleDays}`);
 }
@@ -233,16 +308,6 @@ function markPrediction() {
                 predCycleDays.push(dateKey);
             }
         }
-
-        // log prediction update????????
-        /*sendCycleEntry({
-        event_type: "prediction",
-        predicted_start_iso: preidctedStart ? preidctedStart.toISOString() : null,
-        period_length: periodLength,
-        cycle_length: cycleLength,
-        predicted_dates: predCycleDays.slice(),
-        client_ts: new Date().toISOString()
-        });*/
     }
 
     document.querySelectorAll('.real-day').forEach(el => {
@@ -319,15 +384,13 @@ function handleToggle(toggleType, checked) {
                 console.log(`Expected start dates: ${expStartDates}`);
 
                 // log cycle start
-                /*sendCycleEntry({
-                    event_type: "cycle_start",
-                    start_date_iso: thisDate.toISOString(),
+                sendCycleEntry({
+                    start_dates: expStartDates.slice(),
                     period_length: periodLength,
                     cycle_length: cycleLength,
                     marked_dates: expCycleDays.slice(),
-                    predicted_dates: predCycleDays.slice(),
                     client_ts: new Date().toISOString()
-                });*/
+                });
 
                 const dayCount = (today - cycleStart) / (1000 * 3600 * 24);
                 
@@ -344,6 +407,16 @@ function handleToggle(toggleType, checked) {
             markPrediction();
         } else {
             expStartDates = expStartDates.filter(d => d !== dateKey);
+
+            // remove cycle start
+            deleteCycleEntry({
+                start_dates: expEndDates.slice(),
+                period_length: periodLength,
+                cycle_length: cycleLength,
+                marked_dates: expCycleDays.slice(),
+                client_ts: new Date().toISOString()
+            });
+
             console.log(`Removed start date: ${expStartDates}`)
 
             selectedDay.classList.remove('start-marked');
@@ -369,19 +442,27 @@ function handleToggle(toggleType, checked) {
                 console.log(`Expected end dates: ${expEndDates}`);
 
                 // log cycle end
-                /*sendCycleEntry({
-                event_type: "cycle_end",
-                end_date_iso: thisDate.toISOString(),
-                period_length: periodLength,
-                cycle_length: cycleLength,
-                marked_dates: expCycleDays.slice(),
-                predicted_dates: predCycleDays.slice(),
-                client_ts: new Date().toISOString()
-                });*/
+                sendCycleEntry({
+                    end_dates: expEndDates.slice(),
+                    period_length: periodLength,
+                    cycle_length: cycleLength,
+                    marked_dates: expCycleDays.slice(),
+                    client_ts: new Date().toISOString()
+                });
             }
             selectedDay.classList.add('end-marked');
         } else {
             expEndDates = expEndDates.filter(d => d !== dateKey);
+
+            // remove cycle end
+            deleteCycleEntry({
+                end_dates: expEndDates.slice(),
+                period_length: periodLength,
+                cycle_length: cycleLength,
+                marked_dates: expCycleDays.slice(),
+                client_ts: new Date().toISOString()
+            });
+
             console.log(`Removed end date: ${expEndDates}`)
             selectedDay.classList.remove('end-marked');
         }
@@ -389,25 +470,45 @@ function handleToggle(toggleType, checked) {
 }
 
 //To add logging capabilities later.
-/*async function sendCycleEntry(payload) {
-  try {
-    const url = window.CYCLE_ENTRY_API || "/api/cycle-entry";
-    const res = await fetch(url, {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      credentials: "same-origin",
-      body: JSON.stringify(payload)
-    });
-    if (!res.ok) {
-      const err = await res.json().catch(()=>({}));
-      console.warn("cycle-entry error", err);
+async function sendCycleEntry(payload) {
+    try {
+        const url = window.CYCLE_ENTRY_API || "/cycle_entry";
+        const res = await fetch(url, {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            credentials: "same-origin",
+            body: JSON.stringify(payload)
+        });
+        if (!res.ok) {
+            const err = await res.json().catch(()=>({}));
+            console.warn("cycle-entry error", err);
+        }
+        return res.ok;
+    } catch (e) {
+        console.error("sendCycleEntry failed", e);
+        return false;
     }
-    return res.ok;
-  } catch (e) {
-    console.error("sendCycleEntry failed", e);
-    return false;
-  }
-}*/
+}
+
+async function deleteCycleEntry(payload) {
+    try {
+        const url = window.CYCLE_ENTRY_API || "/cycle_delete";
+        const res = await fetch(url, {
+            method: "PUT",
+            headers: {"Content-Type": "application/json"},
+            credentials: "same-origin",
+            body: JSON.stringify(payload)
+        });
+        if (!res.ok) {
+            const err = await res.json().catch(()=>({}));
+            console.warn("cycle-delete error", err);
+        }
+        return res.ok;
+    } catch (e) {
+        console.error("deleteCycleEntry failed", e);
+        return false;
+    }
+}
 
 // previous and next month
 btnEL.forEach((btns) => {
