@@ -49,6 +49,7 @@ body{
     align-items:center;
     gap: 12px;
     margin-bottom: 18px;
+    position: relative;
 }
 
 .avatar{
@@ -71,6 +72,42 @@ body{
     height:100%;
     object-fit:cover;
     display:block;
+}
+
+.avatar-action{
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    left: 526px;
+    bottom: 64px;
+    border-radius: 999px;
+    border: 2px solid var(--card-border);
+    background: var(--card);
+    opacity: 0.85;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px var(--shadow);
+}
+
+.avatar-action .icon{
+    width: 18px; 
+    height: 18px;
+    fill: var(--text);
+}
+
+.avatar-action:hover{
+    filter: brightness(1.05);
+}
+
+.avatar-action:active{
+    transform: scale(0.98);
+}
+
+.avatar-action:focus-visible{
+    outline: 3px solid var(--click);
+    outline-offset: 2px;
 }
 
 .display-name{
