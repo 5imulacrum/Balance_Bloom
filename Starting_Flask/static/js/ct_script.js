@@ -410,7 +410,7 @@ function handleToggle(toggleType, checked) {
 
             // remove cycle start
             deleteCycleEntry({
-                start_dates: expEndDates.slice(),
+                start_dates: dateKey,
                 period_length: periodLength,
                 cycle_length: cycleLength,
                 marked_dates: expCycleDays.slice(),
@@ -456,7 +456,7 @@ function handleToggle(toggleType, checked) {
 
             // remove cycle end
             deleteCycleEntry({
-                end_dates: expEndDates.slice(),
+                end_dates: dateKey,
                 period_length: periodLength,
                 cycle_length: cycleLength,
                 marked_dates: expCycleDays.slice(),
@@ -474,7 +474,7 @@ async function sendCycleEntry(payload) {
     try {
         const url = window.CYCLE_ENTRY_API || "/cycle_entry";
         const res = await fetch(url, {
-            method: "POST",
+            method: "PUT",
             headers: {"Content-Type": "application/json"},
             credentials: "same-origin",
             body: JSON.stringify(payload)
@@ -492,9 +492,9 @@ async function sendCycleEntry(payload) {
 
 async function deleteCycleEntry(payload) {
     try {
-        const url = window.CYCLE_ENTRY_API || "/cycle_delete";
+        const url = window.CYCLE_DELETE || "/cycle_delete";
         const res = await fetch(url, {
-            method: "PUT",
+            method: "POST",
             headers: {"Content-Type": "application/json"},
             credentials: "same-origin",
             body: JSON.stringify(payload)
