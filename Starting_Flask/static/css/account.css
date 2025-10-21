@@ -153,3 +153,11 @@ body{
 .account-bottomline .dot{
     opacity:.6;
 }
+
+@media (min-width: 2000px){
+
+    .popup .popup-content{
+        --design-w: 960;
+    }
+    
+}

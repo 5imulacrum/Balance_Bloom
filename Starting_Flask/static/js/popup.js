@@ -5,6 +5,18 @@ function createPopup(id){
     const overlay = popupNode.querySelector(".overlay");
     const cancelBtn = popupNode.querySelector(".cancel-btn");
 
+    function fitPopup(){
+        if (!content) return;
+        const designW = parseFloat(getComputedStyle(content).getPropertyValue('--design-w')) || 640;
+        
+        const vw = Math.min(window.innerWidth, document.documentElement.clientWidth);
+        const margin = vw * 0.08;
+        const avail = Math.max(200, vw - margin);
+        
+        const scale = Math.min(avail / designW, 1);
+        content.style.setProperty('--popup-scale', scale.toString());
+    }
+
     function openPopup(){
         popupNode.classList.add("active");
         document.body.style.overflow = "hidden";
