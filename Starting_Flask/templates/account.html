@@ -1,69 +1,108 @@
 {% extends "layout.html" %}
-
 {% block content %}
-<link rel="stylesheet" href="/static/css/account.css">
 
-    <div class="account-container">
-        <h1 class="account-title">Account</h1>
-        <p class="account-subtitle">
-            <strong> Personal Information </strong>
-            ---------------------------------------
-        </p>
-        <div class="account-summary">
-            <div class="avatar">
-            {{ ((user.display_name or user.first_name)[:1])|upper }}
-            </div>
-            <div>
-            <div class="name">{{ user.display_name or user.first_name }}</div>
-            <div class="meta">Member since {{ member_since }} · Last seen {{ last_seen }}</div>
-            </div>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/account.css') }}">
+
+<main class="account-page">
+
+    <h1 class="account-title">Account</h1>
+
+    <section class="account-profile">
+        <div class="avatar avatar--xl">
+        <img
+            src="{{ user.avatar_url or url_for('static', filename='img/account-placeholder-image.png') }}"
+            alt="Profile picture">
         </div>
 
-        <!--READ ONLY-->
-        <div class="account-readonly grid-2">
-            <label>Email
-            <input type="text" value="{{ user.email }}" readonly disabled>
-            </label>
-            <label>Date of Birth
-            <input type="text" value="{{ user.dob }}" readonly disabled>
-            </label>
-            <label>Account Created
-            <input type="text" value="{{ member_since }}" readonly disabled>
-            </label>
-            <label>Last Seen
-            <input type="text" value="{{ last_seen }}" readonly disabled>
-            </label>
-        </div>
+        <h2 class="display-name">{{ user.display_name or user.first_name }}</h2>
+    </section>
 
-        <!--EDITABLE-->
-        <form class="account-form" action="{{ url_for('account_update_profile') }}" method="post">
-            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <nav class="account-actions">
+        <button class="action-btn" data-open="modalProfile" type="button">Personal info</button>
+        <button class="action-btn" data-open="modalSecurity" type="button">Security</button>
+    </nav>
 
-            <label>Display Name
-            <input type="text" name="display_name" value="{{ user.display_name or '' }}" required>
-            </label>
-
-            <label>Description / Bio
-            <textarea name="bio" rows="4">{{ user.bio or '' }}</textarea>
-            </label>
-
-            <div class="actions">
-            <button type="submit" class="btn-primary">Save Changes</button>
-            </div>
+    <div class="secondary-actions">
+        <form action="{{ url_for('account_logout') }}" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit" class="btn-plain">Log out</button>
         </form>
 
-        <div class="account-actions" style="display:flex; gap:12px; margin-top:12px;">
-            <form action="{{ url_for('account_logout') }}" method="post">
-            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-            <button type="submit" class="btn-secondary">Log Out</button>
-            </form>
-
-            <form action="{{ url_for('account_deactivate') }}" method="post"
-                onsubmit="return confirm('Deactivate your account? This will sign you out.');">
-            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-            <button type="submit" class="btn-danger">Deactivate Account</button>
-            </form>
-        </div>
+        <form action="{{ url_for('account_deactivate') }}" method="post"
+            onsubmit="return confirm('Deactivate your account? This will sign you out.');">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit" class="btn-danger">Deactivate account</button>
+        </form>
     </div>
-</link>
+
+    <footer class="account-bottomline account-meta --footer">
+        <span>Member since {{ member_since }}</span>
+        <span class="dot">•</span>
+        <span>Last seen {{ last_seen }}</span>
+    </footer>
+
+</main>
+
+<div class="popup" id="modalProfile" aria-hidden="true">
+    <div class="overlay"></div>
+    <div class="popup-content">
+        <h2>Personal info</h2>
+        <form action="{{ url_for('account_update_profile') }}" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        
+        <div class="field">
+            <label for="display_name_profile">Display name</label>
+            <input id="display_name_profile" name="display_name" type="text"
+                value="{{ user.display_name or '' }}" required>
+        </div>
+        
+        <div class="field">
+            <label for="bio_profile">Bio</label>
+            <input id="bio_profile" name="bio" type="text" value="{{ user.bio or '' }}">
+        </div>
+        
+        <div class="controls">
+            <button type="button" class="cancel-btn">Cancel</button>
+            <button type="submit" class="save-btn">Save</button>
+        </div>
+        </form>
+    </div>
+</div>
+
+<div class="popup" id="modalSecurity" aria-hidden="true">
+    <div class="overlay"></div>
+    <div class="popup-content">
+        <h2>Security</h2>
+        <form action="{{ url_for('account_update_password') }}" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        
+        <div class="field">
+            <label for="current_password">Current password</label>
+            <input id="current_password" name="current_password" type="password"
+                autocomplete="current-password" required>
+        </div>
+
+        <div class="field">
+            <label for="new_password">New password</label>
+            <input id="new_password" name="new_password" type="password"
+                autocomplete="new-password" required>
+        </div>
+
+        <div class="field">
+            <label for="confirm_password">Confirm new password</label>
+            <input id="confirm_password" name="confirm_password" type="password"
+                autocomplete="new-password" required>
+        </div>
+
+        <div class="controls">
+            <button type="button" class="cancel-btn">Cancel</button>
+            <button type="submit" class="save-btn">Update</button>
+        </div>
+        </form>
+    </div>
+</div>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/popup.css') }}">
+<script defer src="{{ url_for('static', filename='js/popup.js') }}"></script>
+
 {% endblock %}

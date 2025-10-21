@@ -1,58 +1,163 @@
-.site-header .container{
-    position: relative;
-    padding-right: 60px;
+:root{
+  --bg:white;
+  --text:#000000;
+  --otherText:#555555;
+  --card:#ff69b4;
+  --card-border:#9c0c54;
+  --shadow:rgba(0, 0, 0, 0.25);
+  --input-border:#dddddd;
+  --click:#6a0839;
+  --link:#9c0c54;
 }
 
-.header-avatar{
-    position: absolute;
-    right: 16px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 36px;
-    height: 36px;
-    border-radius: 999px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-
-    background: #fff;
-    color: #d84a7a;
-    border: 2px solid rgba(255,255,255,.85);
-    font-weight: 800;
-    line-height: 1;
-}
-
-.header-avatar img{
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: inherit;
-    display: block;
-}
-
-.header-avatar-login{
-    background: transparent;
-    border: none;
-    color: #fff;
-    font-weight: 700;
-    width: auto;
-    height: auto;
-    padding: 0 2px;
-}
-
-.nav__options{
-    margin-right: 46px;
-}
-
-@media (max-width: 768px){
-    .header-avatar{
-        right: 10px;
-        width: 32px;
-        height: 32px;
+@media (prefers-color-scheme: dark){
+    :root{
+    --bg:#292929;
+    --text:#ffffff;
+    --otherText:#b7b6b6;
+    --card:#9c0c54;
+    --card-border:#ff69b4;
+    --shadow:rgba(255, 255, 255, 0.25);
+    --input-border:#3a4150;
+    --click:#d03382;
+    --link:#ff69b4;
     }
+}
 
-    .nav__options{
-        margin-right: 42px;
+body{
+    background-color: var(--bg);
+}
+
+.account-page{
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 28px 16px 64px;
+}
+
+.account-title{
+    text-align:center;
+    font-family: "Pacifico", cursive;
+    font-weight: 400;
+    font-size: clamp(28px, 4vw, 44px);
+    margin: 8px 0 18px;
+    color: var(--text);
+}
+
+.account-profile{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.avatar{
+    border-radius:999px;
+    display:grid;
+    place-items:center;
+    background:#fff;
+    border:4px solid var(--card-border);
+    box-shadow: 0 0 15px var(--shadow);
+    overflow:hidden;
+}
+
+.avatar--xl{
+    width:140px;
+    height:140px;
+}
+
+.avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+.display-name{
+    font-family: "Indie Flower", cursive;
+    font-size: clamp(22px, 3.2vw, 36px);
+    margin: 0;
+    color: var(--text);
+}
+
+.account-actions{
+    display:flex;
+    justify-content:center;
+    gap:16px;
+    margin: 10px 0 22px;
+}
+
+.action-btn{
+    border:2px solid var(--card-border);
+    background:transparent;
+    color:var(--card-border);
+    padding:10px 16px;
+    font-weight:700;
+    border-radius:20px;
+    cursor:pointer;
+    transition: all .15s ease, color .15s ease, transform .05s ease;
+}
+
+.action-btn:hover{
+    background:var(--card);
+    color:var(--text);
+}
+
+.action-btn:active{
+    transform: translateY(1px);
+}
+
+.secondary-actions{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    margin: 6px 0 28px;
+}
+
+.btn-plain{
+    border:none;
+    background:transparent;
+    color: var(--otherText);
+    font-weight:700;
+    cursor:pointer;
+}
+
+.btn-plain:hover{
+    text-decoration:underline;
+}
+
+.btn-danger{
+    background:#c7362e;
+    color:#fff;
+    border:none;
+    padding:10px 16px;
+    border-radius:8px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.btn-danger:hover{
+    filter: brightness(0.95);
+    background:rgb(158, 12, 4);
+}
+
+.account-bottomline{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    color: var(--otherText);
+    font-size: clamp(14px, 1.8vw, 20px);
+}
+
+.account-bottomline .dot{
+    opacity:.6;
+}
+
+@media (min-width: 2000px){
+
+    .popup .popup-content{
+        --design-w: 960;
     }
+    
 }
