@@ -43,4 +43,55 @@
 
 </main>
 
+<div class="popup" id="modalProfile" aria-hidden="true">
+  <div class="overlay"></div>
+  <div class="popup-content">
+    <h2>Personal info</h2>
+    <form action="{{ url_for('account_update_profile') }}" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label>
+        Display name
+        <input type="text" name="display_name" value="{{ user.display_name or '' }}" required>
+      </label>
+      <label>
+        Bio
+        <input type="text" name="bio" value="{{ user.bio or '' }}">
+      </label>
+      <div class="controls">
+        <button type="button" class="cancel-btn">Cancel</button>
+        <button type="submit" class="save-btn">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="popup" id="modalSecurity" aria-hidden="true">
+  <div class="overlay"></div>
+  <div class="popup-content">
+    <h2>Security</h2>
+    <form action="{{ url_for('account_update_password') }}" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label>
+        Current password
+        <input type="password" name="current_password" autocomplete="current-password" required>
+      </label>
+      <label>
+        New password
+        <input type="password" name="new_password" autocomplete="new-password" required>
+      </label>
+      <label>
+        Confirm new password
+        <input type="password" name="confirm_password" autocomplete="new-password" required>
+      </label>
+      <div class="controls">
+        <button type="button" class="cancel-btn">Cancel</button>
+        <button type="submit" class="save-btn">Update</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/popup.css') }}">
+<script defer src="{{ url_for('static', filename='js/popup.js') }}"></script>
+
 {% endblock %}

@@ -196,6 +196,41 @@ def account_update_profile():
     flash("Profile updated.", "success")
     return redirect(url_for("account"))
 
+@app.post("/account/password", endpoint="account_update_password")
+def account_update_password():
+    uid = current_user_id()
+    if not uid:
+        flash("Please log in first.", "error")
+        return redirect(url_for("login"))
+
+    user = get_user_by_id(uid)
+
+    # CSRF check
+    if not check_csrf():
+        abort(400)
+
+    current_password = (request.form.get("current_password") or "").strip()
+    new_password     = (request.form.get("new_password") or "").strip()
+    confirm_password = (request.form.get("confirm_password") or "").strip()
+
+    if not current_password or not new_password:
+        flash("Please fill out all password fields.", "error")
+        return redirect(url_for("account"))
+
+    if new_password != confirm_password:
+        flash("New passwords do not match.", "error")
+        return redirect(url_for("account"))
+
+    if not check_password_hash(user["password_hash"], current_password):
+        flash("Current password is incorrect.", "error")
+        return redirect(url_for("account"))
+
+    users.update_one({"_id": user["_id"]}, {"$set": {
+        "password_hash": generate_password_hash(new_password)
+    }})
+    flash("Password updated.", "success")
+    return redirect(url_for("account"))
+
 @app.post("/account/logout")
 def account_logout():
     session.clear()
