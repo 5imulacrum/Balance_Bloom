@@ -22,10 +22,6 @@
     --click:#d03382;
     --link:#ff69b4;
     }
-
-    .sign-up-logo{
-       filter: brightness(1) invert(1);
-    }
 }
 
 body{
