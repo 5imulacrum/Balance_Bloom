@@ -16,6 +16,7 @@ from flask_cors import CORS
 
 STARTING_FLASK = Path(__file__).resolve().parent
 load_dotenv(STARTING_FLASK / ".env")
+REACT_BUILD_DIR = "/Users/prakritigautam/Desktop/CS3398/balance_bloom/Starting_Flask/Recipe_React/build"
 
 app = Flask(
     __name__,
@@ -508,25 +509,7 @@ def api_recipes():
 # -----------------------------
 # Serve React App
 # -----------------------------
-@app.route("/recipe", defaults={"path": ""})
-@app.route("/recipe/<path:path>")
-def serve_react(path):
-    # 1) Absolute path to Recipe React/frontend/build
-    build_dir = os.path.join(
-        os.path.dirname(__file__),
-        "Recipe_React",
-        "frontend",
-        "build"
-    )
 
-    # 2) If request is for a real file under build/assets, serve it
-    if path.startswith("assets/"):
-        static_file = os.path.join(build_dir, path)
-        if os.path.exists(static_file):
-            return send_from_directory(build_dir, path)
-
-    # 3) Otherwise render the Jinja wrapper
-    return render_template("recipes.html")
 # ---------------------- Run App ----------------------
 #FAQ
 @app.route("/faq")
