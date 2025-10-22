@@ -27,23 +27,21 @@ function RecipeRecommendation() {
     setRecipes([]);
 
     try {
-       // 🔗 Call Flask backend instead of Spoonacular directly
-      let url = `http://localhost:5000/api/recipes?`;
+      // 🌐 Direct call to Spoonacular API
+      const apiKey = "153ab9d222694430af3cbb674c104bb7"; // ⬅️ Replace with your real key
+      let url = `https://api.spoonacular.com/recipes/complexSearch?apiKey=${apiKey}&addRecipeNutrition=true`;
+
       if (diet) url += `&diet=${encodeURIComponent(diet)}`;
       if (time) url += `&maxReadyTime=${encodeURIComponent(time)}`;
-      
+      url += "&number=10"; // limit results
 
-       // 📡 Connect to Spoonacular API
+      // ⚡ Fetch directly
       const response = await fetch(url);
-
-      if (!response.ok) {
-        throw new Error("Failed to fetch recipes from backend.");
-
-      }
+      if (!response.ok) throw new Error("Failed to fetch recipes from Spoonacular");
 
       const data = await response.json();
-      console.log(data); // ✅ Debug: see what API returns
-      setRecipes(data || []);
+      console.log("Spoonacular API response:", data);
+      setRecipes(data.results || []);
     } catch (err) {
       setError(err.message);
     } finally {
