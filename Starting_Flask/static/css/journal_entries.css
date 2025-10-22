@@ -61,7 +61,8 @@
   box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 
-.latest-entry h2 small {
+.latest-entry h4 {
+  text-align: center;
   color: #666;
   font-weight: normal;
 }
