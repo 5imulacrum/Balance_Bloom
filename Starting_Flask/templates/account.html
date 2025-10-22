@@ -24,29 +24,30 @@
     </section>
 
     <div class="popup" id="modalAvatar" aria-hidden="true">
-  <div class="overlay"></div>
-  <div class="popup-content">
+    <div class="overlay"></div>
+    <div class="popup-content">
     <h2>Upload profile image</h2>
 
-    <form action="{{ url_for('account_update_avatar') }}" method="post" enctype="multipart/form-data">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <form action="{{ url_for('account_update_avatar') }}" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
 
-      <div class="avatar-upload">
-        <div class="avatar-preview" id="avatarPreview">
-          <img id="avatarPreviewImg" class="hidden" alt="">
-        </div>
+            <div class="avatar-upload">
+            <div class="avatar-preview" id="avatarPreview">
+                <img id="avatarPreviewImg" class="hidden" alt="">
+            </div>
 
-        <label for="avatarFile" class="custom-file-label">Choose image</label>
-        <input id="avatarFile" name="avatar" type="file" accept="image/*" hidden>
-      </div>
+            <label for="avatarFile" class="custom-file-label">Choose image</label>
+            <input id="avatarFile" name="avatar" type="file" accept="image/*" hidden>
+            
+            </div>
 
-      <div class="controls">
-        <button type="button" class="cancel-btn">Cancel</button>
-        <button type="submit" class="save-btn">Save</button>
-      </div>
-    </form>
-  </div>
-</div>
+            <div class="controls">
+                <button type="button" class="cancel-btn">Cancel</button>
+                <button type="submit" class="save-btn">Save</button>
+            </div>
+        </form>
+    </div>
+    </div>
 
     <nav class="account-actions">
         <button class="action-btn" data-open="modalProfile" type="button">Personal info</button>

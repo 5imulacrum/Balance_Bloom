@@ -202,7 +202,6 @@ def account_update_profile():
     flash("Profile updated.", "success")
     return redirect(url_for("account"))
 
-
 @app.post("/account/avatar", endpoint="account_update_avatar")
 def account_update_avatar():
     uid = current_user_id()
@@ -222,17 +221,19 @@ def account_update_avatar():
         flash("Unsupported file type.", "error")
         return redirect(url_for("account"))
 
-    ext = os.path.splitext(file.filename)[1].lower()
+    ext = Path(file.filename).suffix.lower()
     filename = f"{uid}_{uuid.uuid4().hex}{ext}"
-    rel_path = os.path.join("uploads", "avatars", secure_filename(filename))
-    abs_path = os.path.join(app.static_folder, rel_path)
-    os.makedirs(os.path.dirname(abs_path), exist_ok=True)
 
-    file.save(abs_path)
+    rel_posix = Path("uploads") / "avatars" / secure_filename(filename)
+
+    abs_path = Path(app.static_folder) / rel_posix
+    abs_path.parent.mkdir(parents=True, exist_ok=True)
+
+    file.save(str(abs_path))
 
     users.update_one(
         {"_id": uid},
-        {"$set": {"avatar_url": url_for("static", filename=rel_path)}}
+        {"$set": {"avatar_url": url_for("static", filename=rel_posix.as_posix())}}
     )
 
     flash("Profile image updated!", "success")
