@@ -28,6 +28,7 @@ function RecipeRecommendation() {
 
     try {
       // 🌐 Direct call to Spoonacular API
+<<<<<<< HEAD
       const url = `http://localhost:5000/api/recipes?addRecipeNutrition=true${
       diet ? `&diet=${encodeURIComponent(diet)}` : ""
       }${time ? `&maxReadyTime=${encodeURIComponent(time)}` : ""}`;
@@ -48,6 +49,30 @@ function RecipeRecommendation() {
     };
 
     return (
+=======
+      const apiKey = "SPOONACULAR_KEY"; // ⬅️ Replace with your real key
+      let url = `https://api.spoonacular.com/recipes/complexSearch?apiKey=${apiKey}&addRecipeNutrition=true`;
+
+      if (diet) url += `&diet=${encodeURIComponent(diet)}`;
+      if (time) url += `&maxReadyTime=${encodeURIComponent(time)}`;
+      url += "&number=10"; // limit results
+
+      // ⚡ Fetch directly
+      const response = await fetch(url);
+      if (!response.ok) throw new Error("Failed to fetch recipes from Spoonacular");
+
+      const data = await response.json();
+      console.log("Spoonacular API response:", data);
+      setRecipes(data.results || []);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+>>>>>>> origin/feature/SCRUM-119-implement-favorites-api-endpoi
     <div className="recipe-feature">
       <h2>🔎 Recipe Recommendation</h2>
 
