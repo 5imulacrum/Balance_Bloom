@@ -37,7 +37,11 @@
 
       {% if user %}
         <a href="{{ url_for('account') }}" class="header-avatar" aria-label="Account">
-          <img src="{{ url_for('static', filename='img/account-placeholder-image.png') }}" alt="Account">
+          <img src="{{ avatar_url_header }}"
+           data-fallback="{{ url_for('static', filename='img/account-placeholder-image.png') }}"
+           alt="Account"
+           onerror="this.onerror=null; this.src=this.dataset.fallback;"
+           width="36" height="36" loading="lazy">
         </a>
       {% endif %}
 
