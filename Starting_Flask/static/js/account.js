@@ -15,4 +15,15 @@ document.addEventListener('DOMContentLoaded', () => {
             reader.readAsDataURL(file);
         });
     }
+
+    const avatarImg = document.getElementById('avatarImg');
+        if (avatarImg) {
+            const fallback = avatarImg.dataset.fallback;
+            avatarImg.addEventListener('error', () => {
+            if (fallback && avatarImg.src !== fallback) {
+                avatarImg.src = fallback;
+            }
+        });
+    }
+
 });

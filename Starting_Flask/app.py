@@ -233,7 +233,8 @@ def account_update_avatar():
 
     users.update_one(
         {"_id": uid},
-        {"$set": {"avatar_url": url_for("static", filename=rel_posix.as_posix())}}
+        {"$set": {"avatar_url": url_for("static", filename=rel_posix.as_posix())},
+         "$inc": {"avatar_version": 1}}
     )
 
     flash("Profile image updated!", "success")
