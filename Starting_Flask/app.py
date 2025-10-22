@@ -469,7 +469,7 @@ def create_new_entry():
         collection.insert_one(entry)
         flash("New entry created.")
         return redirect(url_for("journal"))
-    return render_template("journal_add_entry.html")
+    return render_template("journal_add_entry.html", show_button=False)
 
 
 # EDIT ENTRY FOR MOOD JOURNAL
@@ -497,7 +497,8 @@ def edit_entry():
         return redirect(url_for("journal"))
     return render_template("journal_add_entry.html",
         entry_title = (checking_for_entry.get("title")),
-        entry_content = (checking_for_entry.get("content")))
+        entry_content = (checking_for_entry.get("content")),
+        show_button=True)
 
 # DELETE ENTRY
 @app.route('/journal/delete', methods=['POST'])

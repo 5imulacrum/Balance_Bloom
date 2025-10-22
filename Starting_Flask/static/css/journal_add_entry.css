@@ -6,6 +6,10 @@
     border: 5px solid #f48db4;
     border-radius: 10px;
 }
+.button-container{
+    display: flex;
+    gap: 10px;
+}
 /* styling for the title textbox*/
 input[type=text] {
     width: 100%;
