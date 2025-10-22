@@ -17,9 +17,22 @@
         <div class="entry-form">
             <form method="POST">
                 <div id="entry-title">
-                    <input type="text" id="titleInput" name="title" placeholder="Entry title..." value = "{{ entry_title }}">
+                    <label for="title">Title:</label>
+                    <input type="text" id="title" name="title" placeholder="Entry title..." value = "{{ entry_title }}">
+                </div>
+                <div id="entry-mood">
+                    <label for="emotions">Select Your Mood:</label>
+                    <div class="emotions" id="emotions">
+                        <img class="mood-selection" src="/static/img/emotion1.png" alt="Great" style="width: 128px;height: 128px;">
+                        <img class="mood-selection" src="/static/img/emotion2.png" alt="Alright" style="width: 128px;height: 128px;">
+                        <img class="mood-selection" src="/static/img/emotion3.png" alt="OK" style="width: 128px;height: 128px;">
+                        <img class="mood-selection" src="/static/img/emotion4.png" alt="Not Great" style="width: 128px;height: 128px;">
+                        <img class="mood-selection" src="/static/img/emotion5.png" alt="Bad" style="width: 128px;height: 128px;">
+                    </div>
+                    
                 </div>
                 <div id="entry-content">
+                    <label for="content">Entry:</label>
                     <textarea id="content" name="content" placeholder="Write your entry..." value = "{{ entry_content }}">{{ entry_content }} </textarea>
                 </div>
                 <br>

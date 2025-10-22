@@ -1,4 +1,11 @@
-
+.entry-form{
+    width: 100%;
+    height: 100%;
+    border: 5px solid #f48db4;
+    background-color: #f48db4;
+    border: 5px solid #f48db4;
+    border-radius: 10px;
+}
 /* styling for the title textbox*/
 input[type=text] {
     width: 100%;
@@ -28,3 +35,6 @@ textarea {
     padding: 15px 20px; 
     font-size: 16px;
 }
+.mood-selection:hover {
+    background-color: #c87394;
+  }
