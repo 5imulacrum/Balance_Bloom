@@ -13,7 +13,8 @@
             id="avatarImg"
             src="{{ (user.avatar_url or url_for('static', filename='img/account-placeholder-image.png')) }}?v={{ user.get('avatar_version', 0) }}"
             data-fallback="{{ url_for('static', filename='img/account-placeholder-image.png') }}"
-            alt="Profile picture">
+            alt="Profile picture"
+            onerror="this.onerror=null; this.src=this.dataset.fallback;">
         </div>
 
         <button class="avatar-action" type="button" aria-label="Edit" data-open="modalAvatar">

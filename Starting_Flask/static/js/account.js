@@ -19,6 +19,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const avatarImg = document.getElementById('avatarImg');
         if (avatarImg) {
             const fallback = avatarImg.dataset.fallback;
+
+            if (avatarImg.complete && avatarImg.naturalWidth === 0 && fallback) {
+                avatarImg.src = fallback;
+            }
+
             avatarImg.addEventListener('error', () => {
             if (fallback && avatarImg.src !== fallback) {
                 avatarImg.src = fallback;
