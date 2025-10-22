@@ -383,15 +383,6 @@ function handleToggle(toggleType, checked) {
                 expStartDates.push(dateKey);
                 console.log(`Expected start dates: ${expStartDates}`);
 
-                // log cycle start
-                sendCycleEntry({
-                    start_dates: expStartDates.slice(),
-                    period_length: periodLength,
-                    cycle_length: cycleLength,
-                    marked_dates: expCycleDays.slice(),
-                    client_ts: new Date().toISOString()
-                });
-
                 const dayCount = (today - cycleStart) / (1000 * 3600 * 24);
                 
                 if (today > cycleStart) {
@@ -405,8 +396,24 @@ function handleToggle(toggleType, checked) {
             selectedDay.classList.add('start-marked');
             markExpected();
             markPrediction();
+
+            // log cycle start
+            sendCycleEntry({
+                start_dates: expStartDates.slice(),
+                period_length: periodLength,
+                cycle_length: cycleLength,
+                marked_dates: expCycleDays.slice(),
+                client_ts: new Date().toISOString()
+            });
         } else {
             expStartDates = expStartDates.filter(d => d !== dateKey);
+
+            console.log(`Marked dates: ${expCycleDays}`);
+            console.log(`Removed start date: ${expStartDates}`)
+
+            selectedDay.classList.remove('start-marked');
+            deleteExpected();
+            deletePrediction();
 
             // remove cycle start
             deleteCycleEntry({
@@ -416,12 +423,6 @@ function handleToggle(toggleType, checked) {
                 marked_dates: expCycleDays.slice(),
                 client_ts: new Date().toISOString()
             });
-
-            console.log(`Removed start date: ${expStartDates}`)
-
-            selectedDay.classList.remove('start-marked');
-            deleteExpected();
-            deletePrediction();
         }
     }
 

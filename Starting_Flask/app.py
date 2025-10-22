@@ -478,6 +478,7 @@ def cycle_delete():
 
     try:
         user_id = doc.get("user_id")
+        dates = data.get("marked_dates", [])
 
         cycle_entries.update_one(   # updates one entry instead of creating multiple
             {"user_id": user_id},
@@ -485,9 +486,10 @@ def cycle_delete():
                 "$pull": {  # deletes values to array
                     "start_dates": data.get("start_dates", []),
                     "end_dates": data.get("end_dates", []),
-                    "marked_dates": {"$in": data.get("marked_dates", [])} # takes multiple values in data
+                    #"marked_dates": {"$in": data.get("marked_dates", [])} # takes multiple values in data
                 },
                 "$set": { # updates single elements
+                    "marked_dates": dates, # takes multiple values in data
                     "period_length": int(data.get("period_length")) if data.get("period_length") else None,
                     "cycle_length": int(data.get("cycle_length")) if data.get("cycle_length") else None,
                     "client_ts": data.get("client_ts"),
