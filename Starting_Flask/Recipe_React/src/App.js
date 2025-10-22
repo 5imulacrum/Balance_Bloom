@@ -28,7 +28,7 @@ function RecipeRecommendation() {
 
     try {
       // 🌐 Direct call to Spoonacular API
-      const apiKey = "153ab9d222694430af3cbb674c104bb7"; // ⬅️ Replace with your real key
+      const apiKey = "SPOONACULAR_KEY"; // ⬅️ Replace with your real key
       let url = `https://api.spoonacular.com/recipes/complexSearch?apiKey=${apiKey}&addRecipeNutrition=true`;
 
       if (diet) url += `&diet=${encodeURIComponent(diet)}`;
