@@ -28,28 +28,26 @@ function RecipeRecommendation() {
 
     try {
       // 🌐 Direct call to Spoonacular API
-      const apiKey = "SPOONACULAR_KEY"; // ⬅️ Replace with your real key
-      let url = `https://api.spoonacular.com/recipes/complexSearch?apiKey=${apiKey}&addRecipeNutrition=true`;
+      const url = `http://localhost:5000/api/recipes?addRecipeNutrition=true${
+      diet ? `&diet=${encodeURIComponent(diet)}` : ""
+      }${time ? `&maxReadyTime=${encodeURIComponent(time)}` : ""}`;
 
-      if (diet) url += `&diet=${encodeURIComponent(diet)}`;
-      if (time) url += `&maxReadyTime=${encodeURIComponent(time)}`;
-      url += "&number=10"; // limit results
+        // ⚡ Fetch directly
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("Failed to fetch recipes from Spoonacular");
 
-      // ⚡ Fetch directly
-      const response = await fetch(url);
-      if (!response.ok) throw new Error("Failed to fetch recipes from Spoonacular");
+        const data = await response.json();
+        console.log("API response:", data); // data is already an array
+        setRecipes(data); // use data directly, not data.results
 
-      const data = await response.json();
-      console.log("Spoonacular API response:", data);
-      setRecipes(data.results || []);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    };
 
-  return (
+    return (
     <div className="recipe-feature">
       <h2>🔎 Recipe Recommendation</h2>
 
