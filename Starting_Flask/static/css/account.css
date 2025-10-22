@@ -56,7 +56,7 @@ body{
     border-radius:999px;
     display:grid;
     place-items:center;
-    background:#fff;
+    background:#ffffff;
     border:4px solid var(--card-border);
     box-shadow: 0 0 15px var(--shadow);
     overflow:hidden;
@@ -81,8 +81,8 @@ body{
     left: 526px;
     bottom: 64px;
     border-radius: 999px;
-    border: 2px solid var(--card-border);
-    background: var(--card);
+    border: 2px solid #00000092;
+    background: var(--card-border);
     opacity: 0.85;
     display: inline-flex;
     align-items: center;
@@ -103,6 +103,12 @@ body{
 
 .avatar-action:active{
     transform: scale(0.98);
+}
+
+.avatar-action svg path {
+    fill: #ffffff;
+    stroke: #000000;
+    stroke-width: 0.8;
 }
 
 .avatar-action:focus-visible{
