@@ -49,13 +49,14 @@ body{
     align-items:center;
     gap: 12px;
     margin-bottom: 18px;
+    position: relative;
 }
 
 .avatar{
     border-radius:999px;
     display:grid;
     place-items:center;
-    background:#fff;
+    background:#ffffff;
     border:4px solid var(--card-border);
     box-shadow: 0 0 15px var(--shadow);
     overflow:hidden;
@@ -71,6 +72,93 @@ body{
     height:100%;
     object-fit:cover;
     display:block;
+}
+
+.avatar-upload{
+    text-align:center;
+    margin-bottom: 12px;
+}
+
+.avatar-preview{
+    width: 150px;
+    height: 150px;
+    border-radius: 999px;
+    margin: 0 auto 12px;
+    border: 2px dashed var(--card-border);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0f0f0;
+    box-shadow: 0 2px 8px var(--shadow);
+}
+
+.avatar-preview img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.custom-file-label{
+    display:inline-block;
+    padding:10px 16px;
+    background: var(--card);
+    color: var(--text);
+    border:2px solid var(--card-border);
+    border-radius:10px;
+    font-weight:700;
+    cursor:pointer;
+    transition: filter .15s ease;
+}
+
+.custom-file-label:hover{
+    filter: brightness(1.05);
+}
+
+.hidden{
+    display:none;
+}
+
+.avatar-action{
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    left: 526px;
+    bottom: 64px;
+    border-radius: 999px;
+    border: 2px solid #00000092;
+    background: var(--card-border);
+    opacity: 0.85;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px var(--shadow);
+}
+
+.avatar-action .icon{
+    width: 18px; 
+    height: 18px;
+    fill: var(--text);
+}
+
+.avatar-action:hover{
+    filter: brightness(1.05);
+}
+
+.avatar-action:active{
+    transform: scale(0.98);
+}
+
+.avatar-action svg path {
+    fill: #ffffff;
+    stroke: #000000;
+    stroke-width: 0.8;
+}
+
+.avatar-action:focus-visible{
+    outline: 3px solid var(--click);
+    outline-offset: 2px;
 }
 
 .display-name{
