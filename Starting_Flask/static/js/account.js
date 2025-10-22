@@ -1,8 +1,18 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const btn = document.querySelector('.avatar-action');
-  if (btn) {
-    btn.addEventListener('click', () => {
-      console.log('Avatar button clicked');
-    });
-  }
+    const fileInput = document.getElementById('avatarFile');
+    const previewImg = document.getElementById('avatarPreviewImg');
+
+    if (fileInput && previewImg) {
+        fileInput.addEventListener('change', () => {
+            const file = fileInput.files?.[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = e => {
+                previewImg.src = e.target.result;
+                previewImg.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        });
+    }
 });

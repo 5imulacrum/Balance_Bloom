@@ -5,7 +5,9 @@ import os, secrets, requests
 from dotenv import load_dotenv
 from helpers.user_helpers import create_user, get_user, update_user, delete_user
 
+import uuid
 from werkzeug.security import generate_password_hash, check_password_hash
+from werkzeug.utils import secure_filename
 from pymongo import MongoClient, ASCENDING
 from bson.objectid import ObjectId
 from flask_cors import CORS
@@ -88,7 +90,11 @@ def inject_user():
     return {"user": get_user_by_id(current_user_id())}
 
 #Later add codes for these to other routes.
+ALLOWED_EXTS = {".png", ".jpg", ".jpeg", ".gif"}
 
+def allowed(filename: str) -> bool:
+    _, ext = os.path.splitext(filename.lower())
+    return ext in ALLOWED_EXTS
 #Eventually change root to login page?
 @app.route("/")
 def home():
@@ -194,6 +200,42 @@ def account_update_profile():
 
     users.update_one({"_id": user["_id"]}, {"$set": {"display_name": display_name, "bio": bio}})
     flash("Profile updated.", "success")
+    return redirect(url_for("account"))
+
+
+@app.post("/account/avatar", endpoint="account_update_avatar")
+def account_update_avatar():
+    uid = current_user_id()
+    if not uid:
+        flash("Please log in first.", "error")
+        return redirect(url_for("login"))
+
+    if not check_csrf():
+        abort(400)
+
+    file = request.files.get("avatar")
+    if not file or file.filename == "":
+        flash("Please choose an image.", "error")
+        return redirect(url_for("account"))
+
+    if not allowed(file.filename):
+        flash("Unsupported file type.", "error")
+        return redirect(url_for("account"))
+
+    ext = os.path.splitext(file.filename)[1].lower()
+    filename = f"{uid}_{uuid.uuid4().hex}{ext}"
+    rel_path = os.path.join("uploads", "avatars", secure_filename(filename))
+    abs_path = os.path.join(app.static_folder, rel_path)
+    os.makedirs(os.path.dirname(abs_path), exist_ok=True)
+
+    file.save(abs_path)
+
+    users.update_one(
+        {"_id": uid},
+        {"$set": {"avatar_url": url_for("static", filename=rel_path)}}
+    )
+
+    flash("Profile image updated!", "success")
     return redirect(url_for("account"))
 
 @app.post("/account/password", endpoint="account_update_password")

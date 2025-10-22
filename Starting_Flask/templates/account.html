@@ -14,7 +14,7 @@
             alt="Profile picture">
         </div>
 
-        <button class="avatar-action" type="button" aria-label="Edit">
+        <button class="avatar-action" type="button" aria-label="Edit" data-open="modalAvatar">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zm2.92 2.33H5v-.92l9.06-9.06.92.92-9.06 9.06zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0L15.13 4.7l3.75 3.75 1.83-1.41z"/>
             </svg>
@@ -22,6 +22,31 @@
 
         <h2 class="display-name">{{ user.display_name or user.first_name }}</h2>
     </section>
+
+    <div class="popup" id="modalAvatar" aria-hidden="true">
+  <div class="overlay"></div>
+  <div class="popup-content">
+    <h2>Upload profile image</h2>
+
+    <form action="{{ url_for('account_update_avatar') }}" method="post" enctype="multipart/form-data">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+      <div class="avatar-upload">
+        <div class="avatar-preview" id="avatarPreview">
+          <img id="avatarPreviewImg" class="hidden" alt="">
+        </div>
+
+        <label for="avatarFile" class="custom-file-label">Choose image</label>
+        <input id="avatarFile" name="avatar" type="file" accept="image/*" hidden>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="cancel-btn">Cancel</button>
+        <button type="submit" class="save-btn">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
 
     <nav class="account-actions">
         <button class="action-btn" data-open="modalProfile" type="button">Personal info</button>
