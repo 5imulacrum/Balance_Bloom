@@ -477,11 +477,31 @@ def delete_entry():
     flash("Entry deleted successfully.")
     return redirect(url_for("journal"))
 
-# Add React build as another static route
-@app.route("/recipe_static/<path:path>")
-def recipe_static(path):
-    react_build_dir = "../frontend/build/static"
-    return send_from_directory(react_build_dir, path)
+# Serve React static files under /recipe/static
+@app.route("/recipe/static/<path:path>")
+def react_static(path):
+    return send_from_directory(f"{REACT_BUILD_DIR}/static", path)
+
+# Serve manifest, favicon, logo
+@app.route("/manifest.json")
+def manifest():
+    return send_from_directory(REACT_BUILD_DIR, "manifest.json")
+
+@app.route("/favicon.ico")
+def favicon():
+    return send_from_directory(REACT_BUILD_DIR, "favicon.ico")
+
+@app.route("/logo192.png")
+def logo192():
+    return send_from_directory(REACT_BUILD_DIR, "logo192.png")
+
+# Catch-all React SPA route
+@app.route("/recipe", defaults={"path": ""})
+@app.route("/recipe/<path:path>")
+def serve_react(path):
+    return send_from_directory(REACT_BUILD_DIR, "index.html")
+
+
 
 @app.route("/api/recipes", methods=["GET"])
 def api_recipes():
