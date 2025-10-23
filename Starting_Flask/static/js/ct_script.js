@@ -238,6 +238,8 @@ function cyclePrediction(expStartDate) { // cycle prediction algorithm
 function markExpected() {
     if (!cycleStart) return;
 
+    document.querySelectorAll('.real-day').forEach(el => el.classList.remove('marked'));
+
     for (let i = 0; i < periodLength; i++) {
         const day = new Date(cycleStart);
         day.setDate(day.getDate() + i); // handles month/year rollover automatically
@@ -246,8 +248,18 @@ function markExpected() {
             expCycleDays.push(dateKey);
         }
     }
+
+    // update the DOM immediately
+    document.querySelectorAll('.real-day').forEach(el => {
+        const dayNum = parseInt(el.textContent);
+        const elKey = `${month + 1}-${dayNum}-${year}`;
+        if (expCycleDays.includes(elKey)) {
+            el.classList.add('marked');
+        }
+    });
+
     console.log(`Marked expected days: ${expCycleDays}`);
-    
+
     updateSummary();
 }
 
