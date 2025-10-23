@@ -517,6 +517,14 @@ def get_cycle():
 database = client["Mood_Journal"]
 collection = database["Journal_entry"]
 
+mood_to_file = {
+    "great": "emotion1.png",
+    "alright": "emotion2.png",
+    "ok": "emotion3.png",
+    "not_great": "emotion4.png",
+    "bad": "emotion5.png"
+}
+
 # function for checking if there is a journal entry already for the day
 # creates a query from the start of today to the start of tomorrow
 def checking_today():
@@ -534,28 +542,46 @@ def checking_today():
 #MOOD JOURNAL
 @app.route("/journal" , methods=["GET", "POST"])
 def journal():
-    
+    uid = current_user_id()
+    if not uid:
+        flash("Please log in first.", "error")
+        return redirect(url_for("login"))
+
+    user = get_user_by_id(uid)
     results = collection.find_one(checking_today())
-    #checks if there is a journal entry for the day
+
     if results is not None:
-        # gets the journal entry info from mongodb
+        current_mood = results.get("mood", "") or ""
+        mood_filename = mood_to_file.get(current_mood, "emotion1.png")
+        
         return render_template(
-        "journal_entries.html",
-        current_title =results.get("title"),
-        current_created_at=humanize(results.get("created_at")),
-        current_content =results.get("content")
-        ) 
-        #puts in a place holder if entry is yet to be created
-    return render_template("journal_entries.html",
-        current_title = "No Entry for today",
-        current_created_at = humanize(datetime.now(timezone.utc)),
-        current_content = " "                   
+            "journal_entries.html",
+            current_title=results.get("title"),
+            current_created_at=humanize(datetime.now(timezone.utc)),
+            current_content=results.get("content"),
+            current_mood=current_mood,
+            mood_filename=mood_filename
         )
+
+    # no entry for today
+    return render_template(
+        "journal_entries.html",
+        current_title="No Entry for today",
+        current_created_at=humanize(datetime.now(timezone.utc)),
+        current_content="",
+        current_mood="",
+        mood_filename="emotion1.png"
+    )
 
 
 #NEW ENTRY FOR MOOD JOURNAL PAGE
 @app.route("/journal/new-entry" , methods=["GET", "POST"])
 def create_new_entry():
+    uid = current_user_id()
+    if not uid:
+        flash("Please log in first.", "error")
+        return redirect(url_for("login"))
+    
     existing_entry = collection.find_one(checking_today())
     if existing_entry is not None:
         flash("Entry for today already exists. You can't create another.")
@@ -571,6 +597,7 @@ def create_new_entry():
         content = request.form.get("content", "").strip()
         mood = request.form.get("mood", "").strip()
         entry = {
+            "user_id": uid,
             "title": title,
             "content": content,
             "created_at": datetime.now(timezone.utc),

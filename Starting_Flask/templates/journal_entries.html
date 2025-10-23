@@ -1,39 +1,40 @@
 {% extends "layout.html" %}
-{% block content %}
-<!DOCTYPE html>
-<html>
-    <head>
-        <link rel="stylesheet" href="{{ url_for('static', filename='css/journal_entries.css') }}">
-        <script src="{{ url_for('static', filename='js/prev_journal_entry.js') }}"></script>
-    </head>
-    <body>
-        <div class="journal-page">
-            <header>
-                <h1>My Journal</h1>
-                <div class="btns"> 
-                    <a href="{{url_for('edit_entry')}}" class="button" id="edit_btn">+ Edit</a>
-                    <a href="{{url_for('create_new_entry')}}" class="button">+ New Entry</a>
-                </div>
-                
-            </header>
-    
-            <!--latest entry-->
-            <section class =" latest-entry">
-                <div class="selected-mood"><img class="entry-mood" src="/static/img/emotion1.png" style="width: 128px;height: 128px;float: right;"></div>
-                <div> <h2> {{ current_title or 'No Entry for today' }}</div> </h2> 
-                <div> <h4> ({{ current_created_at or ' ' }}) </h4> </div>
-                <div> <p>{{ current_content or ' ' }}</p> </div>
-            </section>
-    
-            <!--Previous entries, collapsible-->
-            <div class="collapsible">Previous Entry 1 Title <small>(2025-09-30)</small></div>
-            <div class="content">
-                <p>This is the content of the previous entry 2, hidden by default and can be expanded by a click.</p>
-            </div>
-    
-        </div>
-    </body>
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/journal_entries.css') }}">
+    <script src="{{ url_for('static', filename='js/prev_journal_entry.js') }}"></script>
+{% endblock %}
 
-</html>       
+{% block content %}
+
+<div class="journal-page">
+    <header>
+        <h1>My Journal</h1>
+        <div class="btns"> 
+            <a href="{{url_for('edit_entry')}}" class="button" id="edit_btn">+ Edit</a>
+            <a href="{{url_for('create_new_entry')}}" class="button">+ New Entry</a>
+        </div>
+        
+    </header>
+
+    <!--latest entry-->
+    <section class =" latest-entry">
+        <div class="selected-mood">
+            <img class="entry-mood"
+                src="{{ url_for('static', filename='img/' + (mood_filename or 'emotion1.png')) }}"
+                alt="{{ current_mood or 'mood' }}"
+                width="128" height="128" style="float:right;">
+        </div>
+        <div> <h2> {{ current_title or 'No Entry for today' }}</div> </h2> 
+        <div> <h4> ({{ current_created_at or ' ' }}) </h4> </div>
+        <div> <p>{{ current_content or ' ' }}</p> </div>
+    </section>
+
+    <!--Previous entries, collapsible-->
+    <div class="collapsible">Previous Entry 1 Title <small>(2025-09-30)</small></div>
+    <div class="content">
+        <p>This is the content of the previous entry 2, hidden by default and can be expanded by a click.</p>
+    </div>
+
+</div>  
     
 {% endblock %}
