@@ -646,11 +646,13 @@ def edit_entry():
             return redirect(url_for("journal"))
         title = request.form.get("title", "").strip()
         content = request.form.get("content", "").strip()
+        mood = request.form.get("mood", "").strip()
         
         updating_entry = {
             "title": title,
             "content": content,
             "last_edit": datetime.now(timezone.utc),
+            "mood": mood,
         }
         collection.find_one_and_update(checking_today(uid),{'$set': updating_entry })
         return redirect(url_for("journal"))
