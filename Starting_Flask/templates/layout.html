@@ -71,30 +71,34 @@
           </p>
         </div>
 
-        <form class="login-form" action="{{ url_for('login') }}" method="post" novalidate>
-          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="login-body">
+          <form class="login-form" action="{{ url_for('login') }}" method="post" novalidate>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
 
-          <div class="field">
-            <label for="popupEmail">Email</label>
-            <input id="popupEmail" type="email" name="email" required autocomplete="email">
-          </div>
+            <div class="field">
+              <label for="popupEmail" class="login-label">Email Address</label>
+              <input id="popupEmail" type="email" name="email" class="login-input" required>
+            </div>
 
-          <div class="field">
-            <label for="popupPassword">Password</label>
-            <input id="popupPassword" type="password" name="password" required autocomplete="current-password">
-          </div>
+            <div class="field">
+              <label for="popupPassword" class="login-label">Password</label>
+              <input id="popupPassword" type="password" name="password" class="login-input" required>
+            </div>
 
-          <div class="controls">
-            <button type="button" class="cancel-btn" data-close>Cancel</button>
-            <button type="submit" class="save-btn">Log in</button>
-          </div>
+            <div class="controls">
+              <button type="button" class="cancel-btn" data-close>Cancel</button>
+              <button type="submit" class="save-btn">Log in</button>
+            </div>
 
-          <div class="login-links" style="margin-top:10px; text-align:center;">
-            <a href="{{ url_for('signup') }}">Create account</a>
-            <span>•</span>
-            <a href="#">Forgot password?</a>
-          </div>
-        </form>
+            <div class="login-links">
+              <a class="login-link" href="{{ url_for('signup') }}">Create account</a>
+              <span>•</span>
+              <a class="login-link" href="#">Forgot password?</a>
+              <span>•</span>
+              <a class="login-link" href="#">Forgot email?</a>
+            </div>
+          </form>
+        </div>
       </div>
     </div>
 
