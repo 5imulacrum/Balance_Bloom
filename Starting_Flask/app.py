@@ -347,8 +347,12 @@ def settings():
         confirm_password = request.form.get("confirm_password", "")
         notifications = bool(request.form.get("notifications"))
         period_tracking = bool(request.form.get("period"))
+        
+        cycle_length = int(request.form.get("cycle_length"))
+        period_length = int(request.form.get("period_length"))
 
         updates = {}
+        period_var = {}
 
         # Update username and email
         if username:
@@ -372,6 +376,19 @@ def settings():
         # Update preferences
         updates["notifications_enabled"] = notifications
         updates["track_period_data"] = period_tracking
+
+        # Update period related info
+        period_var["cycle_length"] = cycle_length
+        period_var["period_length"] = period_length
+
+        if period_var:
+            cycle_entries.update_one(
+                {"user_id": uid}, {"$set": period_var},
+                upsert=True     # if no entry already exists, create one
+            )
+            #flash("Settings updated successfully.", "success")
+        #else:
+            #flash("No changes submitted.", "info")
 
         if updates:
             users.update_one({"_id": uid}, {"$set": updates})
