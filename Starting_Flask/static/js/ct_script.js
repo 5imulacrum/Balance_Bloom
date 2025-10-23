@@ -174,6 +174,9 @@ window.addEventListener("DOMContentLoaded", async () => {
             predictedStart = new Date(y, m - 1, d);
         }
 
+        periodLength = data.period_length;
+        cycleLength = data.cycle_length;
+
         // re-renders the calendar with fetched data
         displayCalendar();
         updateSummary();
@@ -211,7 +214,19 @@ function updateSummary() {
     const daysLeft = Math.floor(daysDiff - todayOffset);
 
     projectionEL.innerHTML = `Projected start date is ${dmObj.months[nextStart.getMonth()]} ${nextStart.getDate()}`;
-    countdownEL.innerHTML = `${daysLeft} days left`;
+    if (daysLeft < 0) {
+        if (daysLeft == -1) {
+            countdownEL.innerHTML = `1 day late`; // accounts for negative numbers and late starts
+        } else {
+            countdownEL.innerHTML = `${Math.abs(daysLeft)} days late`;
+        }
+    } else {
+        if (daysLeft == 1) {
+            countdownEL.innerHTML = `1 day left`;
+        } else {
+            countdownEL.innerHTML = `${daysLeft} days left`;
+        }
+    }
 
     predictedStart = nextStart;
     markPrediction();
