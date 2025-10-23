@@ -58,8 +58,18 @@
     <div id="loginPopup" class="popup" aria-hidden="true">
       <div class="overlay" data-close></div>
 
-      <div class="popup-content" role="dialog" aria-labelledby="loginPopupTitle" aria-modal="true">
-        <h2 id="loginPopupTitle">Log in</h2>
+      <div class="popup-content login-card" role="dialog" aria-labelledby="loginPopupTitle" aria-modal="true">
+        
+        <div class="login-brand">
+          <img
+            src="{{ url_for('static', filename='img/login-logo.png') }}"
+            alt="Balance Bloom"
+            class="login-brand_logo">
+          <h2 id="loginPopupTitle" class="login-brand_title">Welcome back Bloomer!</h2>
+          <p class="login-brand_subtitle">
+            Log In and continue your <strong>WELLNESS</strong> journey!
+          </p>
+        </div>
 
         <form class="login-form" action="{{ url_for('login') }}" method="post" novalidate>
           <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
