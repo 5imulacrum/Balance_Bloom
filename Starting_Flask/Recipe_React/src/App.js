@@ -27,31 +27,27 @@ function RecipeRecommendation() {
     setRecipes([]);
 
     try {
-       // 🔗 Call Flask backend instead of Spoonacular directly
-      let url = `http://localhost:5000/api/recipes?`;
-      if (diet) url += `&diet=${encodeURIComponent(diet)}`;
-      if (time) url += `&maxReadyTime=${encodeURIComponent(time)}`;
-      
+      // 🌐 Direct call to Spoonacular API
+      const url = `http://localhost:5000/api/recipes?addRecipeNutrition=true${
+      diet ? `&diet=${encodeURIComponent(diet)}` : ""
+      }${time ? `&maxReadyTime=${encodeURIComponent(time)}` : ""}`;
 
-       // 📡 Connect to Spoonacular API
-      const response = await fetch(url);
+        // ⚡ Fetch directly
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("Failed to fetch recipes from Spoonacular");
 
-      if (!response.ok) {
-        throw new Error("Failed to fetch recipes from backend.");
+        const data = await response.json();
+        console.log("API response:", data); // data is already an array
+        setRecipes(data); // use data directly, not data.results
 
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
       }
+    };
 
-      const data = await response.json();
-      console.log(data); // ✅ Debug: see what API returns
-      setRecipes(data || []);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  return (
+    return (
     <div className="recipe-feature">
       <h2>🔎 Recipe Recommendation</h2>
 
