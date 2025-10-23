@@ -213,7 +213,7 @@ function updateSummary() {
     projectionEL.innerHTML = `Projected start date is ${dmObj.months[nextStart.getMonth()]} ${nextStart.getDate()}`;
     countdownEL.innerHTML = `${daysLeft} days left`;
 
-    predictedStart = lastStartDate;
+    predictedStart = nextStart;
     markPrediction();
 }
 
@@ -246,47 +246,51 @@ function markExpected() {
             expCycleDays.push(dateKey);
         }
     }
-
-    displayCalendar();
-    
-    /*if (cycleStart.getMonth() === month && cycleStart.getFullYear() === year) {
-        let p = 0;
-
-        document.querySelectorAll('.real-day').forEach(el => {
-            const dayNum = parseInt(el.textContent);
-            const dateKey = `${month + 1}-${dayNum}-${year}`;
-
-            if ((dayNum === (cycleStart.getDate() + p)) && (p < periodLength)) {
-                expCycleDays.push(dateKey);
-                el.classList.add('marked');
-                p++;
-            }
-        })
-    }*/
-    
     console.log(`Marked expected days: ${expCycleDays}`);
+    
+    updateSummary();
 }
 
-function deleteExpected() {
-    if (!cycleStart) return;
-
-    if (cycleStart.getMonth() === month && cycleStart.getFullYear() === year) {
-        let p = 0;
-
-        document.querySelectorAll('.real-day').forEach(el => {
-            const dayNum = parseInt(el.textContent);
-            const dateKey = `${month + 1}-${dayNum}-${year}`;
-
-            if ((dayNum === (cycleStart.getDate() + p)) && (p < periodLength)) {
-                expCycleDays = expCycleDays.filter(d => d !== dateKey);
-                el.classList.remove('marked');
-                p++;
-            }
-        })
-
-        console.log(`Deleted expected days: ${expCycleDays}`);
-        cycleStart = null;
+function deleteExpected(clickedDay = null) {
+    // remove start and end from arrays
+    let startKey;
+    if (clickedDay) {
+        const dayNum = parseInt(clickedDay.textContent);
+        startKey = `${month + 1}-${dayNum}-${year}`;
+    } else if (cycleStart) {
+        startKey = `${cycleStart.getMonth() + 1}-${cycleStart.getDate()}-${cycleStart.getFullYear()}`;
+    } else {
+        return; // nothing selected
     }
+
+    // find the index of the start date
+    const index = expStartDates.indexOf(startKey);
+    if (index === -1) return; // not found
+
+    // remove start and corresponding end
+    const endKey = expEndDates[index];
+    expStartDates.splice(index, 1);
+    expEndDates.splice(index, 1);
+
+    // rebuild expCycleDays from remaining start/end arrays
+    const newMarked = [];
+    for (let i = 0; i < expStartDates.length; i++) {
+        const [sM, sD, sY] = expStartDates[i].split('-').map(Number);
+        const [eM, eD, eY] = expEndDates[i].split('-').map(Number);
+        let temp = new Date(sY, sM - 1, sD);
+        const end = new Date(eY, eM - 1, eD);
+        while (temp <= end) {
+            const key = `${temp.getMonth() + 1}-${temp.getDate()}-${temp.getFullYear()}`;
+            newMarked.push(key);
+            temp.setDate(temp.getDate() + 1);
+        }
+    }
+    expCycleDays = newMarked;
+
+    console.log(`Updated expected days: ${expCycleDays}`);
+
+    cycleStart = null; // clear current selection
+    updateSummary();   // re-render calendar immediately
 }
 
 function markPrediction() {
@@ -406,23 +410,23 @@ function handleToggle(toggleType, checked) {
                 client_ts: new Date().toISOString()
             });
         } else {
-            expStartDates = expStartDates.filter(d => d !== dateKey);
-
-            console.log(`Marked dates: ${expCycleDays}`);
-            console.log(`Removed start date: ${expStartDates}`)
+            // Remove start/end and rebuild marked dates immediately
+            deleteExpected(selectedDay); // pass the clicked day
 
             selectedDay.classList.remove('start-marked');
-            deleteExpected();
-            deletePrediction();
+            deletePrediction(); // remove predicted highlights if needed
 
             // remove cycle start
             deleteCycleEntry({
-                start_dates: dateKey,
+                start_dates: `${month + 1}-${parseInt(selectedDay.textContent)}-${year}`,
                 period_length: periodLength,
                 cycle_length: cycleLength,
                 marked_dates: expCycleDays.slice(),
                 client_ts: new Date().toISOString()
             });
+
+            console.log(`Updated start dates: ${expStartDates}`);
+            console.log(`Updated marked dates: ${expCycleDays}`);
         }
     }
 
