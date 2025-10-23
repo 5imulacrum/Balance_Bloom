@@ -517,16 +517,39 @@ def get_cycle():
 database = client["Mood_Journal"]
 collection = database["Journal_entry"]
 
+mood_to_file = {
+    "great": "emotion1.png",
+    "alright": "emotion2.png",
+    "ok": "emotion3.png",
+    "not_great": "emotion4.png",
+    "bad": "emotion5.png"
+}
+
 # function for checking if there is a journal entry already for the day
 # creates a query from the start of today to the start of tomorrow
-def checking_today():
+def checking_today(user_id):
+    """
+    Return a MongoDB filter that matches documents created today for the given user_id.
+    `user_id` may be an ObjectId or a 24-hex string; it will be converted when possible.
+    """
+    # normalize user_id to ObjectId when appropriate
+    if ObjectId.is_valid(user_id):
+        try:
+            user_filter_id = ObjectId(user_id)
+        except Exception:
+            user_filter_id = user_id
+    else:
+        user_filter_id = user_id
+
     today = datetime.now(timezone.utc).date()
     start_of_today = datetime.combine(today, time.min, tzinfo=timezone.utc)
     start_of_tomorrow = start_of_today + timedelta(days=1)
+
     query = {
-        'created_at': {
-        '$gte': start_of_today,
-        '$lt': start_of_tomorrow
+        "user_id": user_filter_id,
+        "created_at": {
+            "$gte": start_of_today,
+            "$lt": start_of_tomorrow
         }
     }
     return query
@@ -534,29 +557,46 @@ def checking_today():
 #MOOD JOURNAL
 @app.route("/journal" , methods=["GET", "POST"])
 def journal():
-    
-    results = collection.find_one(checking_today())
-    #checks if there is a journal entry for the day
+    uid = current_user_id()
+    if not uid:
+        flash("Please log in first.", "error")
+        return redirect(url_for("login"))
+
+    results = collection.find_one(checking_today(uid))
+
     if results is not None:
-        # gets the journal entry info from mongodb
+        current_mood = results.get("mood", "") or ""
+        mood_filename = mood_to_file.get(current_mood, "emotion1.png")
+        
         return render_template(
-        "journal_entries.html",
-        current_title =results.get("title"),
-        current_created_at=humanize(results.get("created_at")),
-        current_content =results.get("content")
-        ) 
-        #puts in a place holder if entry is yet to be created
-    return render_template("journal_entries.html",
-        current_title = "No Entry for today",
-        current_created_at = humanize(datetime.now(timezone.utc)),
-        current_content = " "                   
+            "journal_entries.html",
+            current_title=results.get("title"),
+            current_created_at=humanize(datetime.now(timezone.utc)),
+            current_content=results.get("content"),
+            current_mood=current_mood,
+            mood_filename=mood_filename
         )
+
+    # no entry for today
+    return render_template(
+        "journal_entries.html",
+        current_title="No Entry for today",
+        current_created_at=humanize(datetime.now(timezone.utc)),
+        current_content="",
+        current_mood="",
+        mood_filename="emotion1.png"
+    )
 
 
 #NEW ENTRY FOR MOOD JOURNAL PAGE
 @app.route("/journal/new-entry" , methods=["GET", "POST"])
 def create_new_entry():
-    existing_entry = collection.find_one(checking_today())
+    uid = current_user_id()
+    if not uid:
+        flash("Please log in first.", "error")
+        return redirect(url_for("login"))
+    
+    existing_entry = collection.find_one(checking_today(uid))
     if existing_entry is not None:
         flash("Entry for today already exists. You can't create another.")
         return redirect(url_for("journal"))
@@ -569,11 +609,15 @@ def create_new_entry():
             return redirect(url_for("journal"))
         title = request.form.get("title", "").strip()
         content = request.form.get("content", "").strip()
+        mood = request.form.get("mood", "").strip()
         entry = {
+            "user_id": uid,
             "title": title,
             "content": content,
             "created_at": datetime.now(timezone.utc),
             "last_edit": datetime.now(timezone.utc),
+            #MOOD DATA
+            "mood": mood,
         }
         # creates new entry
         collection.insert_one(entry)
@@ -585,7 +629,12 @@ def create_new_entry():
 # EDIT ENTRY FOR MOOD JOURNAL
 @app.route("/journal/edit-entry" , methods=["GET", "POST"])
 def edit_entry():
-    checking_for_entry = collection.find_one(checking_today())
+    uid = current_user_id()
+    if not uid:
+        flash("Please log in first.", "error")
+        return redirect(url_for("login"))
+    
+    checking_for_entry = collection.find_one(checking_today(uid))
     if checking_for_entry is None:
         flash("No entry exists for today to edit. Please create one first.")
         return redirect(url_for("journal"))
@@ -603,7 +652,7 @@ def edit_entry():
             "content": content,
             "last_edit": datetime.now(timezone.utc),
         }
-        collection.find_one_and_update(checking_today(),{'$set': updating_entry })
+        collection.find_one_and_update(checking_today(uid),{'$set': updating_entry })
         return redirect(url_for("journal"))
     return render_template("journal_add_entry.html",
         entry_title = (checking_for_entry.get("title")),
@@ -613,7 +662,12 @@ def edit_entry():
 # DELETE ENTRY
 @app.route('/journal/delete', methods=['POST'])
 def delete_entry():
-    entry = collection.find_one(checking_today())
+    uid = current_user_id()
+    if not uid:
+        flash("Please log in first.", "error")
+        return redirect(url_for("login"))
+    
+    entry = collection.find_one(checking_today(uid))
     if entry is None:
         flash("No entry found to delete.")
         return redirect(url_for("journal"))
