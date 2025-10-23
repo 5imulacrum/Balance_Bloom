@@ -527,14 +527,29 @@ mood_to_file = {
 
 # function for checking if there is a journal entry already for the day
 # creates a query from the start of today to the start of tomorrow
-def checking_today():
+def checking_today(user_id):
+    """
+    Return a MongoDB filter that matches documents created today for the given user_id.
+    `user_id` may be an ObjectId or a 24-hex string; it will be converted when possible.
+    """
+    # normalize user_id to ObjectId when appropriate
+    if ObjectId.is_valid(user_id):
+        try:
+            user_filter_id = ObjectId(user_id)
+        except Exception:
+            user_filter_id = user_id
+    else:
+        user_filter_id = user_id
+
     today = datetime.now(timezone.utc).date()
     start_of_today = datetime.combine(today, time.min, tzinfo=timezone.utc)
     start_of_tomorrow = start_of_today + timedelta(days=1)
+
     query = {
-        'created_at': {
-        '$gte': start_of_today,
-        '$lt': start_of_tomorrow
+        "user_id": user_filter_id,
+        "created_at": {
+            "$gte": start_of_today,
+            "$lt": start_of_tomorrow
         }
     }
     return query
@@ -547,8 +562,7 @@ def journal():
         flash("Please log in first.", "error")
         return redirect(url_for("login"))
 
-    user = get_user_by_id(uid)
-    results = collection.find_one(checking_today())
+    results = collection.find_one(checking_today(uid))
 
     if results is not None:
         current_mood = results.get("mood", "") or ""
@@ -582,7 +596,7 @@ def create_new_entry():
         flash("Please log in first.", "error")
         return redirect(url_for("login"))
     
-    existing_entry = collection.find_one(checking_today())
+    existing_entry = collection.find_one(checking_today(uid))
     if existing_entry is not None:
         flash("Entry for today already exists. You can't create another.")
         return redirect(url_for("journal"))
@@ -615,7 +629,12 @@ def create_new_entry():
 # EDIT ENTRY FOR MOOD JOURNAL
 @app.route("/journal/edit-entry" , methods=["GET", "POST"])
 def edit_entry():
-    checking_for_entry = collection.find_one(checking_today())
+    uid = current_user_id()
+    if not uid:
+        flash("Please log in first.", "error")
+        return redirect(url_for("login"))
+    
+    checking_for_entry = collection.find_one(checking_today(uid))
     if checking_for_entry is None:
         flash("No entry exists for today to edit. Please create one first.")
         return redirect(url_for("journal"))
@@ -633,7 +652,7 @@ def edit_entry():
             "content": content,
             "last_edit": datetime.now(timezone.utc),
         }
-        collection.find_one_and_update(checking_today(),{'$set': updating_entry })
+        collection.find_one_and_update(checking_today(uid),{'$set': updating_entry })
         return redirect(url_for("journal"))
     return render_template("journal_add_entry.html",
         entry_title = (checking_for_entry.get("title")),
@@ -643,7 +662,12 @@ def edit_entry():
 # DELETE ENTRY
 @app.route('/journal/delete', methods=['POST'])
 def delete_entry():
-    entry = collection.find_one(checking_today())
+    uid = current_user_id()
+    if not uid:
+        flash("Please log in first.", "error")
+        return redirect(url_for("login"))
+    
+    entry = collection.find_one(checking_today(uid))
     if entry is None:
         flash("No entry found to delete.")
         return redirect(url_for("journal"))
