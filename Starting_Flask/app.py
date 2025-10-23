@@ -569,12 +569,14 @@ def create_new_entry():
             return redirect(url_for("journal"))
         title = request.form.get("title", "").strip()
         content = request.form.get("content", "").strip()
+        mood = request.form.get("mood", "").strip()
         entry = {
             "title": title,
             "content": content,
             "created_at": datetime.now(timezone.utc),
             "last_edit": datetime.now(timezone.utc),
             #MOOD DATA
+            "mood": mood,
         }
         # creates new entry
         collection.insert_one(entry)

@@ -1,56 +1,61 @@
 {% extends "layout.html" %}
-{% block content %}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
+{% block title %}Mood Journal{% endblock %}
+{% block head %}
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mood Journal</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/journal_add_entry.css') }}">
-</head>
-<body>
-    <header>
-        <h1 class="page_title">Mood Journal</h1>
-    </header>
-    <div class="container">
-        <div class="entry-form">
-            <form method="POST">
-                <div id="entry-title">
-                    <label for="title">Title:</label>
-                    <input type="text" id="title" name="title" placeholder="Entry title..." value = "{{ entry_title }}">
+    <script defer src="{{ url_for('static', filename='js/mood_entry.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+<header>
+    <h1 class="page_title">Mood Journal</h1>
+</header>
+<div class="container">
+    <div class="entry-form">
+        <form method="POST">
+            <div id="entry-title">
+                <label for="title">Title:</label>
+                <input type="text" id="title" name="title" placeholder="Entry title..." value = "{{ entry_title }}">
+            </div>
+
+            <div id="entry-mood">
+                <label for="emotions">Select Your Mood:</label>
+                <input type="hidden" name="mood" id="mood-input" value="">
+                <div class="emotions" id="emotions">
+                    <button type="button" class="mood-selection" data-mood="great">
+                        <img src="/static/img/emotion1.png" alt="Great" style="width: 128px;height: 128px;">
+                    </button>
+                    <button type="button" class="mood-selection" data-mood="alright">
+                        <img src="/static/img/emotion2.png" alt="Alright" style="width: 128px;height: 128px;">
+                    </button>
+                    <button type="button" class="mood-selection" data-mood="ok">
+                        <img src="/static/img/emotion3.png" alt="OK" style="width: 128px;height: 128px;">
+                    </button>
+                    <button type="button" class="mood-selection" data-mood="not_great">
+                        <img src="/static/img/emotion4.png" alt="Not Great" style="width: 128px;height: 128px;">
+                    </button>
+                    <button type="button" class="mood-selection" data-mood="bad">
+                        <img src="/static/img/emotion5.png" alt="Bad" style="width: 128px;height: 128px;">
+                    </button>
                 </div>
-                <div id="entry-mood">
-                    <label for="emotions">Select Your Mood:</label>
-                    <div class="emotions" id="emotions">
-                        <img class="mood-selection" src="/static/img/emotion1.png" alt="Great" data-mood="great" style="width: 128px;height: 128px;">
-                        <img class="mood-selection" src="/static/img/emotion2.png" alt="Alright" data-mood="alright" style="width: 128px;height: 128px;">
-                        <img class="mood-selection" src="/static/img/emotion3.png" alt="OK" data-mood="ok" style="width: 128px;height: 128px;">
-                        <img class="mood-selection" src="/static/img/emotion4.png" alt="Not Great" data-mood="not_great" style="width: 128px;height: 128px;">
-                        <img class="mood-selection" src="/static/img/emotion5.png" alt="Bad" data-mood="bad" style="width: 128px;height: 128px;">
-                    </div>
-                    
-                </div>
-                <div id="entry-content">
-                    <label for="content">Entry:</label>
-                    <textarea id="content" name="content" placeholder="Write your entry..." value = "{{ entry_content }}">{{ entry_content }} </textarea>
-                </div>
-                <br>
+            </div>
+
+            <div id="entry-content">
+                <label for="content">Entry:</label>
+                <textarea id="content" name="content" placeholder="Write your entry..." value = "{{ entry_content }}">{{ entry_content }} </textarea>
+            </div>
+
             <div class ="button-container">
                 <button type="submit" class ="button" id="add-entry-btn">Save</button> 
                 <button class ="button" id="cancel-btn" name="action" value="cancel">Cancel</button>
-            </form>
-            {% if show_button %}
-                <form action="{{ url_for('delete_entry') }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this entry?');">
-                    <button type="submit" class="button" id="delete">Delete</button>
-                </form>
-            {% endif %}
-            
             </div>
-                
-        </div>
+        </form>
+        {% if show_button %}
+            <form action="{{ url_for('delete_entry') }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this entry?');">
+                <button type="submit" class="button" id="delete">Delete</button>
+            </form>
+        {% endif %}
     </div>
-</body>
-
-</html>
+</div>
 {% endblock %}
