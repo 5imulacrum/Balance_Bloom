@@ -285,6 +285,8 @@ def settings():
         # Get form data
         username = request.form.get("username", "").strip()
         email = request.form.get("email", "").strip()
+        new_email = request.form.get("new_email", "")
+        confirm_email = request.form.get("confirm_email", "")
         current_password = request.form.get("current_password", "")
         new_password = request.form.get("new_password", "")
         confirm_password = request.form.get("confirm_password", "")
@@ -301,6 +303,13 @@ def settings():
                 flash("Email already in use.", "error")
                 return redirect(url_for("settings"))
             updates["email"] = email
+
+        # Update Email if new one is sent
+        if email and new_email and confirm_email:
+            if new_email != confirm_email:
+                flash("New emails do not match.", "error")
+                return redirect(url_for("settings"))
+            updates["email"] = new_email
 
         # Update password
         if current_password and new_password and confirm_password:
