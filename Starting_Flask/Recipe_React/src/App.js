@@ -128,6 +128,28 @@ function RecipeRecommendation() {
         <button type="submit">Search</button>
       </form>
 
+      <h2>⭐ Popular & Recommended Recipes</h2>
+      <div className="recipes-grid">
+        {RecommendedRecipes.map((recipe) => (
+          <div className="recipe-card" key={recipe.id}>
+            <h3>{recipe.title}</h3>
+            {recipe.image && <img src={recipe.image} alt={recipe.title} />}
+            <p>⏱ {recipe.readyInMinutes} min</p>
+            <p>🍴 Servings: {recipe.servings}</p>
+            <button
+              onClick={() => toggleFavorite(recipe)}
+              className={`favorite-btn ${favorites.find((fav) => fav.id === recipe.id) ? "active" : ""}`}
+            >
+              {favorites.find((fav) => fav.id === recipe.id) ? "💖" : "🤍"}
+            </button>
+            <a href={recipe.link} target="_blank" rel="noopener noreferrer">
+              View Recipe →
+            </a>
+          </div>
+       ))}
+      </div>
+
+
       {loading && <p>⏳ Loading recipes...</p>}
       {error && <p style={{ color: "red" }}>⚠️ {error}</p>}
       {!loading && recipes.length === 0 && !error && <p>No recipes yet. Try searching!</p>}
