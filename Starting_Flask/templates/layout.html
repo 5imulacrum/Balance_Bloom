@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/nav.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/popup.css') }}">
   </head>
   <body>
 
@@ -30,7 +31,8 @@
           <a href="{{ url_for('journal') }}">Mood Journal</a>
           <a href="/recipe" class="btn">🍴 Open Recipe App</a>
           <a role="menuitem" href="{{ url_for('settings') }}">Settings</a>
-          <a role="menuitem" href="{{ url_for('login') }}">Log In</a>
+          <a role="menuitem" href="{{ url_for('login') }}"
+             data-open="loginPopup">Log In</a>
           </div>
         </ul>
       </nav>
@@ -53,7 +55,41 @@
       {% endblock %}
     </div>
 
+    <div id="loginPopup" class="popup" aria-hidden="true">
+      <div class="overlay" data-close></div>
+
+      <div class="popup-content" role="dialog" aria-labelledby="loginPopupTitle" aria-modal="true">
+        <h2 id="loginPopupTitle">Log in</h2>
+
+        <form class="login-form" action="{{ url_for('login') }}" method="post" novalidate>
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+          <div class="field">
+            <label for="popupEmail">Email</label>
+            <input id="popupEmail" type="email" name="email" required autocomplete="email">
+          </div>
+
+          <div class="field">
+            <label for="popupPassword">Password</label>
+            <input id="popupPassword" type="password" name="password" required autocomplete="current-password">
+          </div>
+
+          <div class="controls">
+            <button type="button" class="cancel-btn" data-close>Cancel</button>
+            <button type="submit" class="save-btn">Log in</button>
+          </div>
+
+          <div class="login-links" style="margin-top:10px; text-align:center;">
+            <a href="{{ url_for('signup') }}">Create account</a>
+            <span>•</span>
+            <a href="#">Forgot password?</a>
+          </div>
+        </form>
+      </div>
+    </div>
+
     <script defer src="{{ url_for('static', filename='js/nav.js') }}"></script>
+    <script defer src="{{ url_for('static', filename='js/login.js') }}"></script>
     <script src="{{ url_for('static', filename='js/flower_fall.js') }}"></script> 
     {% block scripts %}{% endblock %}
   </body>
