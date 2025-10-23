@@ -574,6 +574,7 @@ def create_new_entry():
             "content": content,
             "created_at": datetime.now(timezone.utc),
             "last_edit": datetime.now(timezone.utc),
+            #MOOD DATA
         }
         # creates new entry
         collection.insert_one(entry)
