@@ -26,8 +26,9 @@ form {
 
 /* Input fields */
 input[type="text"],
-input[type="email"] {
-    width: 100%;
+input[type="email"],
+input[type= "password"]{
+    width: 95%;
     padding: 0.6rem;
     margin-bottom: 1rem;
     border: 1px solid #ffb6c1;
@@ -58,6 +59,7 @@ button {
     cursor: pointer;
     font-weight: bold;
     transition: background-color 0.3s ease;
+    margin-bottom: 2rem;
 }
 
 button:hover {
