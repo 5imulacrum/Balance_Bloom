@@ -391,7 +391,7 @@ def cycle():
     # render page only; do not read stored entries (write-only for now)
     return render_template("cycle_tracker_page.html")
 
-@app.route("/cycle_entry", methods=["POST"])
+@app.route("/cycle_entry", methods=["PUT"])
 def cycle_entry():
     uid = current_user_id()
     if not uid:
@@ -446,14 +446,67 @@ def cycle_entry():
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
-@app.route("/cycle_delete", methods=["PUT"]) # still working on
+@app.route("/cycle_delete", methods=["POST"]) # still working on
 def cycle_delete():
     uid = current_user_id()
+    if not uid:
+        return jsonify({"error": "auth required"}), 401
+
+    data = request.get_json(silent=True) or {}
+
+    # Accept ISO strings for dates, or Y-M-D; parse to datetime where present
+    def parse_date(s):
+        if not s:
+            return None
+        try:
+            return datetime.fromisoformat(s)
+        except Exception:
+            try:
+                return datetime.strptime(s, "%Y-%m-%d")
+            except Exception:
+                return None
+
+    doc = {
+        "user_id": uid,
+        "start_dates": data.get("start_dates", []),
+        "end_dates": data.get("end_dates", []),
+        "period_length": int(data.get("period_length")) if data.get("period_length") else None,
+        "cycle_length": int(data.get("cycle_length")) if data.get("cycle_length") else None,
+        "marked_dates": data.get("marked_dates", []),
+        "client_ts": data.get("client_ts"),
+        "server_ts": datetime.now(timezone.utc)
+    }
+
+    try:
+        user_id = doc.get("user_id")
+        dates = data.get("marked_dates", [])
+
+        cycle_entries.update_one(   # updates one entry instead of creating multiple
+            {"user_id": user_id},
+            {
+                "$pull": {  # deletes values to array
+                    "start_dates": data.get("start_dates", []),
+                    "end_dates": data.get("end_dates", []),
+                    #"marked_dates": {"$in": data.get("marked_dates", [])} # takes multiple values in data
+                },
+                "$set": { # updates single elements
+                    "marked_dates": dates, # takes multiple values in data
+                    "period_length": int(data.get("period_length")) if data.get("period_length") else None,
+                    "cycle_length": int(data.get("cycle_length")) if data.get("cycle_length") else None,
+                    "client_ts": data.get("client_ts"),
+                    "server_ts": datetime.now(timezone.utc)
+                }
+            },
+            upsert=False     # if no entry already exists, don't create one
+        )
+        return jsonify({"ok": True}), 201
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
 
 @app.route("/get_cycle", methods=["GET"])
 def get_cycle():
     uid = current_user_id()
-    doc = cycle_entries.find_one({"user_id": ObjectId(uid)}, {"_id": 0})
+    doc = cycle_entries.find_one({"user_id": ObjectId(uid)}, {"_id": 0}) # retrieves doc that corresponds to the logged in user
     if doc:
         doc["user_id"] = str(doc["user_id"])
         return jsonify(doc), 200
