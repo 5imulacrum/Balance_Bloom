@@ -36,20 +36,22 @@
       <input type="text" name="username" value="{{ user.display_name }}" readonly><br>
 
       <label>📧 Email:</label>
-      <input type="email" name="email"><br>
+      <input type="email" name="email" value="{{ user.email }}" readonly><br>
+      <label>🆕 New Email:</label>
+      <input type="email" name="new_email"><br>
+      <label>✅ Confirm New Email:</label>
+      <input type="email" name="confirm_email"><br>
+      <button type="submit">🔁 Change Email</button>
       
       <label>🔒 Current Password:</label>
       <input type="password" name="current_password"><br>
-
       <label>🆕 New Password:</label>
       <input type="password" name="new_password"><br>
-
       <label>✅ Confirm New Password:</label>
       <input type="password" name="confirm_password"><br>
-
       <button type="submit">🔁 Change Password</button>
 
-      <label>🔔 Enable Notifications:</label>
+      <label>🔔 Enable Notifications?:</label>
       <input type="checkbox" name="notifications"><br>
       
       <!--Later on, this just determines whether or not we save data for the period tracker-->
