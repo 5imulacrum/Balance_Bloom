@@ -6,6 +6,7 @@ from dotenv import load_dotenv
 from helpers.user_helpers import create_user, get_user, update_user, delete_user
 
 import uuid
+import hashlib, base64
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
 from pymongo import MongoClient, ASCENDING
@@ -90,6 +91,17 @@ def get_csrf_token():
 
 def check_csrf():
     return request.form.get("csrf_token") == session.get("csrf_token")
+
+def _hash_token(raw: str) -> str:
+    return hashlib.sha256(raw.encode('utf-8')).hexdigest()
+
+def _make_reset_token() -> str:
+    return secrets.token_urlsafe(32)
+
+def _now_utc():
+    return datetime.now(timezone.utc)
+
+RESET_TTL = timedelta(hours=2)
 
 #Later add codes for these to other routes.
 ALLOWED_EXTS = {".png", ".jpg", ".jpeg", ".gif"}
