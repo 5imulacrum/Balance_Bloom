@@ -1,5 +1,5 @@
 import React from "react";
-import "./components/FoodPyramid.css";
+import "./FoodPyramid.css";
 
 function FoodPyramid() {
   // Hardcoded data (later from MongoDB)
