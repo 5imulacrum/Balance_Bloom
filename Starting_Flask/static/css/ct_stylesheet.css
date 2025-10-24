@@ -1,16 +1,26 @@
 :root {
-	--calendar-bg-color: #f7dce7;
-	--calendar-font-color: #2c2c2c;
-	--weekdays-border-botton-color: #f8c8dc;
+	--calendar-bg-color: snow; /*was #f7dce7*/
+	--calendar-font-color: #232323;
+	--weekdays-border-botton-color: #f8c8dc; 
 	--calendar-date-hover-color: #f0bcd0;
-	--calendar-dummy-color: #999;
-	--calendar-current-date-color: #c9356c;
+	--calendar-dummy-color: #7a7a7a;
+	--calendar-current-date-color: #f48db4; /*was #c9356c*/
+	--calendar-today-color: #75b3f0;
 }
 
 * {
 	padding: 0;
 	margin: 0;
 	box-sizing: border-box;
+}
+
+body {
+	background-image: url(../img/cycle_tracker_bg.jpg);
+	background-repeat: no-repeat;
+	background-position: center top;
+	background-size: cover;
+	background-attachment: fixed;
+	background-color: #f0f0f0;
 }
 
 .title {
@@ -30,7 +40,7 @@
 	text-align: center;
 	letter-spacing: normal;
 	color: #e55e99;
-	font-weight: normal;
+	font-weight: bold;
 }
 
 .days_countdown {
@@ -58,22 +68,24 @@
 	overflow: hidden;
 	flex-direction: row;
 	align-items: center;
-	gap: 40px;
+	gap: 2rem;
 	padding-bottom: 40px;
 	flex-wrap: wrap;
 	box-sizing: border-box;
 	width: 100%;
+	padding-inline: clamp(1rem, 5vw 3rem);
 }
 
 .calendar {
 	background-color: var(--calendar-bg-color);
 	color: var(--calendar-font-color);
-	border: 1px solid #c9356c;
+	border: 1px solid var(--calendar-current-date-color);
 	border-radius: 5px;
 	max-width: 450px;
-	min-width: 260px;
+	min-width: 380px;
 	width: 100%;
 	box-sizing: border-box;
+	flex-shrink: 0;
 }
 
 .below {
@@ -113,7 +125,7 @@
 }
 
 .current_datetime .daytxt {
-	background-color: dodgerblue;
+	background-color: var(--calendar-today-color);
 	color: var(--calendar-font-color);
 	border-radius: 5px;
 	padding: 0.5rem 1rem;
@@ -163,16 +175,16 @@
 }
 
 .dates .predicted {
-	background: gray;
+	background: #a0a0a0;
 }
 
 .dates .today {
-	background: dodgerblue;
+	background: var(--calendar-today-color);
 }
 
 .dates .selected {
-	background: green;
-	box-shadow: 0 3px white;
+	background: #3dbd3d;
+	box-shadow: 0 4.5px rgba(0, 0, 0, 0.15);
 }
 
 .dates .marked {
