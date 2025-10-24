@@ -18,7 +18,7 @@ from flask_cors import CORS
 
 STARTING_FLASK = Path(__file__).resolve().parent
 load_dotenv(STARTING_FLASK / ".env")
-REACT_BUILD_DIR = "/Users/prakritigautam/Desktop/CS3398/balance_bloom/Starting_Flask/Recipe_React/build"
+REACT_BUILD_DIR = os.path.join(STARTING_FLASK, "Recipe_React", "build")
 
 app = Flask(
     __name__,
