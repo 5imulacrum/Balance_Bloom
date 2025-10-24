@@ -1,6 +1,8 @@
 // RecipeRecommendation.js
 import React, { useState } from "react";
 import "./index.css";
+import FoodPyramid from "./components/FoodPyramid";
+
 
 function RecipeRecommendation() {
   const [diet, setDiet] = useState("");
@@ -245,6 +247,8 @@ const getRandomTip = () => {
     Show Another Tip 🔄
   </button>
 </div>
+
+<FoodPyramid />
 
     </div>
   );
