@@ -56,6 +56,12 @@
       <label>⏰ Track Period Data?:</label>
       <input type="checkbox" name="period"><br>
 
+      <label>🔁 Change Default Cycle Length?</label>
+      <input type="number" name="cycle_length" value="{{ user_period.cycle_length or '28' }}" min="1"><br>
+
+      <label>🩸 Change Default Period Length?</label>
+      <input type="number" name="period_length" value="{{ user_period.period_length or '4' }}" min="1"><br>
+
       <button type="submit">💾 Save Settings</button>
     </form>
   </main>

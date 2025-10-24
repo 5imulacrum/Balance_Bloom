@@ -71,6 +71,11 @@ def get_user_by_id(_id):
 def get_user_by_email(email):
     return users.find_one({"email": email.lower().strip(), "deactivated": {"$ne": True}})
 
+def get_user_by_id_p(_id):
+    if not _id:
+        return None
+    return cycle_entries.find_one({"user_id": _id})
+
 def humanize(dt):
     if not dt:
         return "—"
@@ -312,16 +317,6 @@ def contact():
         success = True
 
     return render_template("contact.html", form=form, success=success)
-
-#SIGNUP
-@app.route("/signup")
-def signup():
-    return render_template("signup.html")
-
-LOGIN
-@app.route("/login")
-def login():
-    return render_template("login.html")
 """
 
 #SETTINGS
@@ -334,6 +329,8 @@ def settings():
 
     user = get_user_by_id(uid)
 
+    user_period = get_user_by_id_p(uid)
+
     if request.method == "POST":
         # Get form data
         username = request.form.get("username", "").strip()
@@ -343,8 +340,12 @@ def settings():
         confirm_password = request.form.get("confirm_password", "")
         notifications = bool(request.form.get("notifications"))
         period_tracking = bool(request.form.get("period"))
+        
+        cycle_length = int(request.form.get("cycle_length"))
+        period_length = int(request.form.get("period_length"))
 
         updates = {}
+        period_var = {}
 
         # Update username and email
         if username:
@@ -369,13 +370,25 @@ def settings():
         updates["notifications_enabled"] = notifications
         updates["track_period_data"] = period_tracking
 
+        # Update period related info
+        period_var["cycle_length"] = cycle_length
+        period_var["period_length"] = period_length
+
+        if period_var:
+            cycle_entries.update_one(
+                {"user_id": uid}, {"$set": period_var},
+                upsert=True     # if no entry already exists, create one
+            )
+
         if updates:
             users.update_one({"_id": uid}, {"$set": updates})
             flash("Settings updated successfully.", "success")
         else:
             flash("No changes submitted.", "info")
 
-    return render_template("settings.html")
+        return redirect(url_for("settings")) # added so that the page refreshes with latest change after POST
+
+    return render_template("settings.html", user_period=user_period)
 
 #CYCLE TRACKER
 @app.route("/cycle", methods=["GET"])
