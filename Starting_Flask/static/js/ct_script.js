@@ -246,16 +246,13 @@ function deleteExpected(clickedDay = null) {
         startKey = `${month + 1}-${dayNum}-${year}`;
     } else if (cycleStart) {
         startKey = `${cycleStart.getMonth() + 1}-${cycleStart.getDate()}-${cycleStart.getFullYear()}`;
-    } else {
-        return; // nothing selected
-    }
+    } else return; // nothing selected
 
     // find the index of the start date
     const index = expStartDates.indexOf(startKey);
     if (index === -1) return; // not found
 
     // remove start and corresponding end
-    const endKey = expEndDates[index];
     expStartDates.splice(index, 1);
     expEndDates.splice(index, 1);
 
@@ -274,8 +271,10 @@ function deleteExpected(clickedDay = null) {
     }
     expCycleDays = newMarked;
 
+    updateSummary();
+    displayCalendar(); // rebuild calendar to refresh all markings
+
     cycleStart = null; // clear current selection
-    updateSummary();   // re-render calendar immediately
 }
 
 function markPrediction() {
@@ -368,9 +367,7 @@ function handleToggle(toggleType, checked) {
         } else {
             // remove start/end and rebuild marked dates immediately
             deleteExpected(selectedDay); // pass the clicked day
-
             selectedDay.classList.remove('start-marked');
-            deletePrediction(); // remove predicted highlights if needed
 
             // remove cycle start
             deleteCycleEntry({
