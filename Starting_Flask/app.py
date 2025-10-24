@@ -584,11 +584,12 @@ def journal():
     if results is not None:
         current_mood = results.get("mood", "") or ""
         mood_filename = mood_to_file.get(current_mood, "emotion1.png")
+        current_created_at = results.get("last_edit")
         
         return render_template(
             "journal_entries.html",
             current_title=results.get("title"),
-            current_created_at=humanize(datetime.now(timezone.utc)),
+            current_created_at= current_created_at.isoformat() if current_created_at else "",
             current_content=results.get("content"),
             current_mood=current_mood,
             mood_filename=mood_filename
@@ -598,7 +599,7 @@ def journal():
     return render_template(
         "journal_entries.html",
         current_title="No Entry for today",
-        current_created_at=humanize(datetime.now(timezone.utc)),
+        current_created_at= datetime.now(timezone.utc).isoformat(),
         current_content="",
         current_mood="",
         mood_filename="emotion1.png"

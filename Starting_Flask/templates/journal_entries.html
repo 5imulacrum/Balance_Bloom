@@ -25,7 +25,7 @@
                 width="128" height="128">
         </div>
         <div class="current-title"> <h2> {{ current_title or 'No Entry for today' }}</h2></div>  
-        <div class="current-date"> <p> ({{ current_created_at or ' ' }}) </p> </div>
+        <div class="current-date"> <p id="createdAt" data-utc="{{ current_created_at }}" > ({{ current_created_at or ' ' }}) </p> </div>
         <div class="current-content"> <p>{{ current_content or ' ' }}</p> </div>
     </div>
 
