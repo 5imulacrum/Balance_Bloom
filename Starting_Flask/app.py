@@ -602,7 +602,7 @@ def journal():
         current_created_at= datetime.now(timezone.utc).isoformat(),
         current_content="",
         current_mood="",
-        mood_filename="emotion1.png"
+        mood_filename="emotionDefault.png"
     )
 
 
