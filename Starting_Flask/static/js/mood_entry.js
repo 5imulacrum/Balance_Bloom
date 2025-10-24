@@ -5,10 +5,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const moodButtons = document.querySelectorAll('.mood-selection');
   const moodInput = document.getElementById('mood-input');
 
-  //if (moodButtons && moodInput) {
-    // shows the perviously saved mood
+
     let selectedMood = moodInput.value || "";
-    const savedMood = moodInput.value;
+    //checks for saved mood
     if (selectedMood){
       const selectedButton = document.querySelector(`.mood-selection[data-mood="${savedMood}"]`);
       if (selectedButton){
@@ -18,6 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
     moodButtons.forEach(btn => {
       btn.addEventListener('click', () => {
         const clickedMood = btn.getAttribute("data-mood");
+        // toggle logic
         if (selectedMood === clickedMood) {
           btn.classList.remove("selected");
           moodInput.value = "";

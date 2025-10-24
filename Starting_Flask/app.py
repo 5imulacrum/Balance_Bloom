@@ -654,7 +654,7 @@ def edit_entry():
     
     checking_for_entry = collection.find_one(checking_today(uid))
     if checking_for_entry is None:
-        flash("No entry exists for today to edit. Please create one first.")
+        flash("No entry exists. Please create one first.")
         return redirect(url_for("journal"))
     
     if request.method == 'POST':
