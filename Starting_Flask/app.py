@@ -71,6 +71,11 @@ def get_user_by_id(_id):
 def get_user_by_email(email):
     return users.find_one({"email": email.lower().strip(), "deactivated": {"$ne": True}})
 
+def get_user_by_id_p(_id):
+    if not _id:
+        return None
+    return cycle_entries.find_one({"user_id": _id})
+
 def humanize(dt):
     if not dt:
         return "—"
@@ -316,16 +321,6 @@ def contact():
         success = True
 
     return render_template("contact.html", form=form, success=success)
-
-#SIGNUP
-@app.route("/signup")
-def signup():
-    return render_template("signup.html")
-
-LOGIN
-@app.route("/login")
-def login():
-    return render_template("login.html")
 """
 
 #SETTINGS
@@ -337,6 +332,8 @@ def settings():
         return redirect(url_for("login"))
 
     user = get_user_by_id(uid)
+
+    user_period = get_user_by_id_p(uid)
 
     if request.method == "POST":
         # Get form data
@@ -386,9 +383,6 @@ def settings():
                 {"user_id": uid}, {"$set": period_var},
                 upsert=True     # if no entry already exists, create one
             )
-            #flash("Settings updated successfully.", "success")
-        #else:
-            #flash("No changes submitted.", "info")
 
         if updates:
             users.update_one({"_id": uid}, {"$set": updates})
@@ -396,7 +390,9 @@ def settings():
         else:
             flash("No changes submitted.", "info")
 
-    return render_template("settings.html")
+        return redirect(url_for("settings")) # added so that the page refreshes with latest change after POST
+
+    return render_template("settings.html", user_period=user_period)
 
 #CYCLE TRACKER
 @app.route("/cycle", methods=["GET"])

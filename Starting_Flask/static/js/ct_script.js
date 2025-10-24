@@ -174,8 +174,8 @@ window.addEventListener("DOMContentLoaded", async () => {
             predictedStart = new Date(y, m - 1, d);
         }
 
-        periodLength = data.period_length;
-        cycleLength = data.cycle_length;
+        if (data.period_length) periodLength = data.period_length;
+        if (data.cycle_length) cycleLength = data.cycle_length;
 
         // re-renders the calendar with fetched data
         displayCalendar();
