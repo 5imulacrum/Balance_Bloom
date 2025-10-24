@@ -8,6 +8,8 @@
     --input-border:#dddddd;
     --click:#6a0839;
     --link:#9c0c54;
+    --read-only:#b9b9b9;
+    --read-only-text:rgba(0, 0, 0, 0.5);
 }
 
 @media (prefers-color-scheme: dark){
@@ -21,6 +23,8 @@
     --input-border:#3a4150;
     --click:#d03382;
     --link:#ff69b4;
+    --read-only:#5a5a5a;
+    --read-only-text:rgba(255, 255, 255, 0.5);
     }
 }
 
@@ -99,6 +103,12 @@
     border-color: var(--card);
     background: var(--bg);
     box-shadow: 0 0 0 3px rgba(156,12,84,.12), inset 0 2px 10px rgba(0,0,0,.06);
+}
+
+.popup .popup-content :is(input, select, textarea):read-only{
+    border-color: var(--shadow);
+    background: var(--read-only);
+    color: var(--read-only-text);
 }
 
 .popup .popup-content.login-card{

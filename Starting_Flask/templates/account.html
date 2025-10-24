@@ -86,6 +86,11 @@
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
         
         <div class="field">
+            <label for="email-address-profile">Email Address</label>
+            <input id="email-address-profile" name="email" type="email" value="{{ user.email or '' }}" readonly>
+        </div>
+
+        <div class="field">
             <label for="display_name_profile">Display name</label>
             <input id="display_name_profile" name="display_name" type="text"
                 value="{{ user.display_name or '' }}" required>
