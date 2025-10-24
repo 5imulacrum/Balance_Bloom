@@ -21,7 +21,7 @@
 
             <div id="entry-mood">
                 <label for="emotions">Select Your Mood:</label>
-                <input type="hidden" name="mood" id="mood-input" value="">
+                <input type="hidden" name="mood" id="mood-input" value="{{ entry_mood or '' }}">
                 <div class="emotions" id="emotions">
                     <button type="button" class="mood-selection" data-mood="great">
                         <img src="/static/img/emotion1.png" alt="Great" style="width: 128px;height: 128px;">

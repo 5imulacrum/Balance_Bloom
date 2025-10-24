@@ -677,6 +677,7 @@ def edit_entry():
     return render_template("journal_add_entry.html",
         entry_title = (checking_for_entry.get("title")),
         entry_content = (checking_for_entry.get("content")),
+        entry_mood=checking_for_entry.get("mood", ""), 
         show_button=True)
 
 # DELETE ENTRY
