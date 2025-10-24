@@ -583,7 +583,7 @@ def journal():
 
     if results is not None:
         current_mood = results.get("mood", "") or ""
-        mood_filename = mood_to_file.get(current_mood, "emotion1.png")
+        mood_filename = mood_to_file.get(current_mood, "emotionDefault.png")
         current_created_at = results.get("last_edit")
         
         return render_template(
