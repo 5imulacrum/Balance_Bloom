@@ -9,6 +9,7 @@ function RecipeRecommendation() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [favorites, setFavorites] = useState([]);
+  const [hasSearched, setHasSearched] = useState(false);
 
 // Sample UI recipes for demonstration
   const RecommendedRecipes = [
@@ -74,6 +75,7 @@ function RecipeRecommendation() {
 
   const handleSearch = async (e) => {
     e.preventDefault();
+    setHasSearched(true);
     setLoading(true);
     setError("");
     setRecipes([]);
@@ -123,7 +125,9 @@ function RecipeRecommendation() {
 
         <button type="submit">Search</button>
       </form>
-
+      
+{!hasSearched && recipes.length === 0 && (
+  <>
       <h2>⭐ Popular & Recommended Recipes</h2>
       <div className="recipes-grid">
         {RecommendedRecipes.map((recipe) => (
@@ -144,6 +148,8 @@ function RecipeRecommendation() {
           </div>
        ))}
       </div>
+  </>
+)}
 
 
       {loading && <p>⏳ Loading recipes...</p>}
