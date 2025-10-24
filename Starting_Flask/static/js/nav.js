@@ -34,3 +34,10 @@
     });
 
 })();
+
+document.addEventListener('click', (e) => {
+    const link = e.target.closest('[data-logout]');
+    if (!link) return;
+    e.preventDefault();
+    document.getElementById('logoutForm')?.submit();
+});

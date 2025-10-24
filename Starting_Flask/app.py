@@ -91,10 +91,6 @@ def get_csrf_token():
 def check_csrf():
     return request.form.get("csrf_token") == session.get("csrf_token")
 
-@app.context_processor
-def inject_user():
-    return {"user": get_user_by_id(current_user_id())}
-
 #Later add codes for these to other routes.
 ALLOWED_EXTS = {".png", ".jpg", ".jpeg", ".gif"}
 
@@ -256,7 +252,7 @@ def inject_globals():
         v = user.get("avatar_version", 0)
         avatar_url_header = f'{user["avatar_url"]}?v={v}'
 
-    return {"user": user, "avatar_url_header": avatar_url_header}
+    return {"user": user, "avatar_url_header": avatar_url_header, "csrf_token": get_csrf_token()}
 
 @app.post("/account/password", endpoint="account_update_password")
 def account_update_password():
