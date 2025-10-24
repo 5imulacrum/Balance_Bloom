@@ -41,15 +41,11 @@
   color: #e55e99;
 }
 
-.below {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 1rem;
-}
-
 .outer_container {
 	font-size: 1rem;
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 0 1rem;
 }
 
 .inner_container {
@@ -60,10 +56,13 @@
 	min-height: unset;
 	font-family: "poppins", sans-serif;
 	overflow: hidden;
-	flex-direction: column;
+	flex-direction: row;
 	align-items: center;
-	gap: 20px;
+	gap: 40px;
 	padding-bottom: 40px;
+	flex-wrap: wrap;
+	box-sizing: border-box;
+	width: 100%;
 }
 
 .calendar {
@@ -72,7 +71,18 @@
 	border: 1px solid #c9356c;
 	border-radius: 5px;
 	max-width: 450px;
+	min-width: 260px;
 	width: 100%;
+	box-sizing: border-box;
+}
+
+.below {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1rem;
+	max-width: 250px;
+	flex-shrink: 1;
 }
 
 .calendar_inner {
@@ -243,4 +253,23 @@ input:checked + .slider:before {
 	justify-content: flex-start;
 	gap: 10px;
 	margin: 5px 0;
+}
+
+@media (max-width: 650px) {
+	.inner_container {
+		flex-direction: column;
+		align-items: center;
+		gap: 20px;
+		max-width: 95vw;
+	}
+
+	.calendar {
+		width: 100%;
+		max-width: 100%;
+	}
+
+	.below {
+		align-items: center;
+		max-width: 100%;
+	}
 }
