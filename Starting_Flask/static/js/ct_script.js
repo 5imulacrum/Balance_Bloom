@@ -226,6 +226,23 @@ function markExpected() {
         }
     }
 
+    // will add onto this functionality later
+    /*const today = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+
+    // calculate how many days to mark
+    const defaultMarkDays = periodLength;
+    const daysSinceStart = Math.floor((today - cycleStart) / (1000 * 3600 * 24)) + 1;
+    const markDays = Math.max(defaultMarkDays, daysSinceStart); // ensures marking goes at least until today
+
+    for (let i = 0; i < markDays; i++) {
+        const day = new Date(cycleStart);
+        day.setDate(day.getDate() + i);
+        const dateKey = `${day.getMonth() + 1}-${day.getDate()}-${day.getFullYear()}`;
+        if (!expCycleDays.includes(dateKey)) {
+            expCycleDays.push(dateKey);
+        }
+    }*/
+
     // update the DOM immediately
     document.querySelectorAll('.real-day').forEach(el => {
         const dayNum = parseInt(el.textContent);
@@ -255,6 +272,12 @@ function deleteExpected(clickedDay = null) {
     // remove start and corresponding end
     expStartDates.splice(index, 1);
     expEndDates.splice(index, 1);
+
+    // clear predicted cycles if no start dates are left
+    if (expStartDates.length === 0) {
+        predCycleDays = [];
+        predictedStart = null;
+    }
 
     // rebuild expCycleDays from remaining start/end arrays
     const newMarked = [];
@@ -405,6 +428,12 @@ function handleToggle(toggleType, checked) {
         } else {
             expEndDates = expEndDates.filter(d => d !== dateKey);
             selectedDay.classList.remove('end-marked');
+
+            if (cycleStart) {
+                const today = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+                const dayCount = Math.floor((today - cycleStart) / (1000 * 3600 * 24)) + 1;
+                countdownEL.innerHTML = `Day ${dayCount}`;
+            }
 
             // remove cycle end
             deleteCycleEntry({
