@@ -11,6 +11,24 @@ function RecipeRecommendation() {
   const [favorites, setFavorites] = useState([]);
   const [hasSearched, setHasSearched] = useState(false);
 
+
+// 💡 Cooking Tips (for Tip of the Day feature)
+const cookingTips = [
+  "Always preheat your oven for even cooking.",
+  "Use a sharp knife — it’s safer and more efficient.",
+  "Don’t overcrowd your pan — food browns better with space.",
+  "Let cooked meat rest before cutting to retain juices.",
+  "Add salt to boiling water to enhance pasta flavor.",
+  "Balance acidity with a touch of sweetness for richer sauces.",
+];
+
+const [tip, setTip] = useState(cookingTips[0]);
+const getRandomTip = () => {
+  const random = Math.floor(Math.random() * cookingTips.length);
+  setTip(cookingTips[random]);
+};
+
+
 // Sample UI recipes for demonstration
   const RecommendedRecipes = [
     {
@@ -238,6 +256,15 @@ function RecipeRecommendation() {
           </div>
         )}
       </div>
+      
+ <div className="tips-section">
+  <h2>💡 Cooking Tip of the Day</h2>
+  <p className="tip-text">{tip}</p>
+  <button className="tip-btn" onClick={getRandomTip}>
+    Show Another Tip 🔄
+  </button>
+</div>
+
     </div>
   );
 }
