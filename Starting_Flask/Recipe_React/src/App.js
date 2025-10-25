@@ -168,11 +168,6 @@ const getRandomTip = () => {
       </div>
   </>
 )}
-
-
-
-
-
       {loading && <p>⏳ Loading recipes...</p>}
       {error && <p style={{ color: "red" }}>⚠️ {error}</p>}
       {hasSearched && !loading && recipes.length === 0 && !error && (
