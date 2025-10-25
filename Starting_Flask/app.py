@@ -393,6 +393,32 @@ def reset_password_finish():
         flash("Invalid or expired reset link.", "error")
         return redirect(url_for("login"))
     return render_template("reset_password_finish.html", token=token)
+
+@app.post("/auth/reset-password/finish")
+def reset_password_finish_post():
+    raw = (request.form.get("token") or "").strip()
+    new_password = (request.form.get("new_password") or "").strip()
+    confirm_password = (request.form.get("confirm_password") or "").strip()
+
+    hashed = _hash_token(raw)
+    now = datetime.now(timezone.utc)
+
+    user = users.find_one({
+        "reset_token_hash": hashed,
+        "reset_token_expires": {"$gt": now},
+        "deactivated": {"$ne": True}
+    })
+
+    users.update_one({"_id": user["_id"]}, {"$set": {
+        "password_hash": generate_password_hash(new_password)
+    }, "$unset": {
+        "reset_token_hash": "",
+        "reset_token_expires": ""
+    }})
+
+    flash("Your password has been updated. You can log in now.", "success")
+    return redirect(url_for("login"))
+
 """
 
 @app.route("/contact", methods=["GET", "POST"])
