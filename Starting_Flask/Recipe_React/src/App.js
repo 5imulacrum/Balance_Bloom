@@ -175,7 +175,10 @@ const getRandomTip = () => {
 
       {loading && <p>⏳ Loading recipes...</p>}
       {error && <p style={{ color: "red" }}>⚠️ {error}</p>}
-      {!loading && recipes.length === 0 && !error && <p>No recipes yet. Try searching!</p>}
+      {hasSearched && !loading && recipes.length === 0 && !error && (
+          <p>No recipes found. Try adjusting your filters!</p>
+        )}
+
 
       <div className="recipes-grid">
         {recipes.map((recipe) => {
