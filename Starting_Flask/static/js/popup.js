@@ -56,6 +56,9 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("[data-open]").forEach(btn => {
         const id = btn.getAttribute("data-open");
         const open = createPopup("#" + id);
-        btn.addEventListener("click", open);
+        btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            open();
+        });
     });
 });

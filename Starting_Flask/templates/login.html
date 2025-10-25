@@ -7,33 +7,11 @@
     <title>Balance Bloom | Start your wellness journey</title>
     <meta name="color-scheme" content="light dark">
     <link rel="stylesheet" href="/static/css/login.css">
+    <link rel="stylesheet" href="/static/css/popup.css">
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Dosis:wght@200..800&family=Indie+Flower&family=Lobster&family=Ole&family=Outfit:wght@100..900&family=Pacifico&family=Rowdies:wght@300;400;700&family=Signika:wght@300..700&display=swap');
     </style>
 </head>
-
-<div class="popup" id="forgotPasswordPopup" aria-hidden="true">
-    <div class="overlay"></div>
-    <div class="popup-content login-card" role="dialog" aria-modal="true" aria-labelledby="fpwTitle">
-        <div class="login-brand">
-            <img class="login-brand__logo" src="/static/img/login-logo.png" alt="Balance Bloom">
-            <h2 class="login-brand_title" id="fpwTitle">Reset your password</h2>
-        </div>
-        <div class="login-body">
-            <form id="fpwForm">
-                <label class="login-label" for="fpwEmail">Email address</label>
-                <input class="login-input" id="fpwEmail" name="email" type="email" required autocomplete="email">
-
-                <div class="login-links" id="fpwMsg" hidden></div>
-                <div class="controls">
-                    <button type="button" class="cancel-btn" data-close>Cancel</button>
-                    <button type="submit" class="save-btn">Send reset link</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-
 <body>
     <div class="login-container">
         <div class="login-top">
@@ -77,7 +55,30 @@
             </p>
         </div>
     </div>
+
+    <div class="popup" id="forgotPasswordPopup" aria-hidden="true">
+        <div class="overlay"></div>
+        <div class="popup-content login-card" role="dialog" aria-modal="true" aria-labelledby="fpwTitle">
+            <div class="login-brand">
+                <img class="login-brand__logo" src="/static/img/login-logo.png" alt="Balance Bloom">
+                <h2 class="login-brand_title" id="fpwTitle">Reset your password</h2>
+            </div>
+            <div class="login-body">
+                <form id="fpwForm">
+                    <label class="login-label" for="fpwEmail">Email address</label>
+                    <input class="login-input" id="fpwEmail" name="email" type="email" required>
+
+                    <div class="login-links" id="fpwMsg" hidden></div>
+                    <div class="controls">
+                        <button type="button" class="cancel-btn" data-close>Cancel</button>
+                        <button type="submit" class="save-btn">Send reset link</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 </body>
 </html>
 
+<script src="/static/js/popup.js" defer></script>
 <script src="/static/js/reset.js" defer></script>

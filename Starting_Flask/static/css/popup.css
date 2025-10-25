@@ -1,4 +1,4 @@
-:root{
+.popup {
     --bg:white;
     --text:#000000;
     --otherText:#555555;
@@ -13,7 +13,7 @@
 }
 
 @media (prefers-color-scheme: dark){
-    :root{
+    .popup{
     --bg:#292929;
     --text:#ffffff;
     --otherText:#b7b6b6;
