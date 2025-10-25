@@ -17,17 +17,17 @@
     </header>
 
     <!--latest entry-->
-    <section class =" latest-entry">
+    <div class ="latest-entry">
         <div class="selected-mood">
             <img class="entry-mood"
-                src="{{ url_for('static', filename='img/' + (mood_filename or 'emotion1.png')) }}"
+                src="{{ url_for('static', filename='img/' + (mood_filename or 'emotionDefault.png')) }}"
                 alt="{{ current_mood or 'mood' }}"
-                width="128" height="128" style="float:right;">
+                width="128" height="128">
         </div>
-        <div> <h2> {{ current_title or 'No Entry for today' }}</div> </h2> 
-        <div> <h4> ({{ current_created_at or ' ' }}) </h4> </div>
-        <div> <p>{{ current_content or ' ' }}</p> </div>
-    </section>
+        <div class="current-title"> <h2> {{ current_title or 'No Entry for today' }}</h2></div>  
+        <div class="current-date"> <p id="createdAt" data-utc="{{ current_created_at }}" > ({{ current_created_at or ' ' }}) </p> </div>
+        <div class="current-content"> <p>{{ current_content or ' ' }}</p> </div>
+    </div>
 
     <!--Previous entries, collapsible-->
     <div class="collapsible">Previous Entry 1 Title <small>(2025-09-30)</small></div>

@@ -583,12 +583,13 @@ def journal():
 
     if results is not None:
         current_mood = results.get("mood", "") or ""
-        mood_filename = mood_to_file.get(current_mood, "emotion1.png")
+        mood_filename = mood_to_file.get(current_mood, "emotionDefault.png")
+        current_created_at = results.get("last_edit")
         
         return render_template(
             "journal_entries.html",
             current_title=results.get("title"),
-            current_created_at=humanize(datetime.now(timezone.utc)),
+            current_created_at= current_created_at.isoformat() if current_created_at else "",
             current_content=results.get("content"),
             current_mood=current_mood,
             mood_filename=mood_filename
@@ -598,10 +599,10 @@ def journal():
     return render_template(
         "journal_entries.html",
         current_title="No Entry for today",
-        current_created_at=humanize(datetime.now(timezone.utc)),
+        current_created_at= datetime.now(timezone.utc).isoformat(),
         current_content="",
         current_mood="",
-        mood_filename="emotion1.png"
+        mood_filename="emotionDefault.png"
     )
 
 
@@ -653,7 +654,7 @@ def edit_entry():
     
     checking_for_entry = collection.find_one(checking_today(uid))
     if checking_for_entry is None:
-        flash("No entry exists for today to edit. Please create one first.")
+        flash("No entry exists. Please create one first.")
         return redirect(url_for("journal"))
     
     if request.method == 'POST':
@@ -663,17 +664,20 @@ def edit_entry():
             return redirect(url_for("journal"))
         title = request.form.get("title", "").strip()
         content = request.form.get("content", "").strip()
+        mood = request.form.get("mood", "").strip()
         
         updating_entry = {
             "title": title,
             "content": content,
             "last_edit": datetime.now(timezone.utc),
+            "mood": mood,
         }
         collection.find_one_and_update(checking_today(uid),{'$set': updating_entry })
         return redirect(url_for("journal"))
     return render_template("journal_add_entry.html",
         entry_title = (checking_for_entry.get("title")),
         entry_content = (checking_for_entry.get("content")),
+        entry_mood=checking_for_entry.get("mood", ""), 
         show_button=True)
 
 # DELETE ENTRY
