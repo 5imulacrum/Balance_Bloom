@@ -193,16 +193,19 @@
     width: 100%;
     padding: 8px 10px;
     box-sizing: border-box;
-    font-size: 0.65rem;
+    font-size: 1em;
     outline: none;
     border: 2px solid var(--input-border);
     border-radius: 8px;
     background: var(--bg);
-    color: inherit;
 }
 
 .login-input:focus{
     border-color: var(--card-border);
+}
+
+.popup .popup-content .controls:has(:only-child) {
+    justify-content: flex-end;
 }
 
 .popup .popup-content .controls{
