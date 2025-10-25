@@ -241,6 +241,17 @@
     cursor: pointer;
 }
 
+.popup .popup-content .verify-btn{
+    background: linear-gradient(135deg, #8fff69, #42ed32);
+    color: #ffffff;
+    font-weight: 700;
+    border: none;
+    border-radius: 999px;
+    padding: 8px 18px;
+    box-shadow: 0 6px 16px rgba(78, 237, 50, 0.25);
+    cursor: pointer;
+}
+
 .popup .popup-content .controls .save-btn:active{
     transform: translateY(1px);
 }
