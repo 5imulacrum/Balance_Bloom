@@ -5,6 +5,8 @@ import os, secrets, requests
 from dotenv import load_dotenv
 from helpers.user_helpers import create_user, get_user, update_user, delete_user
 
+import ssl, smtplib, traceback
+from email.message import EmailMessage
 import uuid
 import hashlib, base64
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -100,6 +102,29 @@ def _make_reset_token() -> str:
 
 def _now_utc():
     return datetime.now(timezone.utc)
+
+def send_real_email(to_email: str, subject: str, body: str):
+    user = os.getenv("GMAIL_USER")
+    pw = os.getenv("GMAIL_APP_PASSWORD")
+
+    msg = EmailMessage()
+    msg["Subject"] = subject
+    msg["From"] = user
+    msg["To"] = to_email
+    msg.set_content(body)
+
+    try:
+        context = ssl.create_default_context()
+        with smtplib.SMTP("smtp.gmail.com", 587) as smtp:
+            smtp.starttls(context=context)
+            smtp.login(user, pw)
+            smtp.send_message(msg)
+        print(f"[EMAIL] Sent successfully to {to_email}")
+        return True
+    except Exception:
+        print("[EMAIL] Failed to send:")
+        traceback.print_exc()
+        return False
 
 RESET_TTL = timedelta(hours=2)
 
