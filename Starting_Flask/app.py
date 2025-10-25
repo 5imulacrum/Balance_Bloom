@@ -364,6 +364,28 @@ def reset_password_start():
 
         reset_url = url_for("reset_password_finish", token=raw, _external=True)
 
+        body = f"""Hello Bloomer!
+        
+        You requested a password reset for your Balance Bloom account.
+        Click the link below to reset it (valid for 2 hours):
+        
+        {reset_url}
+        
+        If you didn't request a password reset,
+        please consider changing your password as your account may be compromised.
+        
+        If this is a mistake, please ignore this email.
+"""
+        send_real_email(
+            to_email=email,
+            subject="Balance Bloom password reset",
+            body=body
+        )
+
+        print(f"[RESET] Sent reset link to {email}: {reset_url}")
+
+    return jsonify({"ok": True})
+
 @app.get("/auth/reset-password/finish")
 def reset_password_finish():
     token = (request.args.get("token") or "").strip()
