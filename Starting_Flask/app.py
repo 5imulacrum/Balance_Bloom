@@ -106,6 +106,9 @@ def _now_utc():
 def send_real_email(to_email: str, subject: str, body: str):
     user = os.getenv("GMAIL_USER")
     pw = os.getenv("GMAIL_APP_PASSWORD")
+    if not user or not pw:
+        print("[EMAIL] Missing GMAIL_USER or GMAIL_APP_PASSWORD in .env")
+        return False
 
     msg = EmailMessage()
     msg["Subject"] = subject
@@ -342,6 +345,32 @@ def account_deactivate():
     session.clear()
     flash("Account deactivated. We're sorry to see you go 💔🥺", "success")
     return redirect(url_for("home"))
+
+@app.post("/auth/reset-password/start")
+def reset_password_start():
+    email = (request.form.get("email") or "").lower().strip()
+
+    user = users.find_one({"email": email, "deactivated": {"$ne": True}})
+
+    if user:
+        raw = _make_reset_token()
+        hashed = _hash_token(raw)
+        expires = datetime.now(timezone.utc) + RESET_TTL
+
+        users.update_one(
+            {"_id": user["_id"]},
+            {"$set": {"reset_token_hash": hashed, "reset_token_expires": expires}}
+        )
+
+        reset_url = url_for("reset_password_finish", token=raw, _external=True)
+
+@app.get("/auth/reset-password/finish")
+def reset_password_finish():
+    token = (request.args.get("token") or "").strip()
+    if not token:
+        flash("Invalid or expired reset link.", "error")
+        return redirect(url_for("login"))
+    return render_template("reset_password_finish.html", token=token)
 """
 
 @app.route("/contact", methods=["GET", "POST"])
