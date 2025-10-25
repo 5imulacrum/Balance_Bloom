@@ -400,6 +400,13 @@ def reset_password_finish_post():
     new_password = (request.form.get("new_password") or "").strip()
     confirm_password = (request.form.get("confirm_password") or "").strip()
 
+    if not raw or not new_password or not confirm_password:
+        flash("Please complete all fields.", "error")
+        return redirect(url_for("reset_password_finish", token=raw))
+    if new_password != confirm_password:
+        flash("Passwords do not match.", "error")
+        return redirect(url_for("reset_password_finish", token=raw))
+
     hashed = _hash_token(raw)
     now = datetime.now(timezone.utc)
 
@@ -408,6 +415,9 @@ def reset_password_finish_post():
         "reset_token_expires": {"$gt": now},
         "deactivated": {"$ne": True}
     })
+    if not user:
+        flash("Invalid or expired reset link.", "error")
+        return redirect(url_for("login"))
 
     users.update_one({"_id": user["_id"]}, {"$set": {
         "password_hash": generate_password_hash(new_password)
