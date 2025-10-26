@@ -129,6 +129,8 @@ def send_real_email(to_email: str, subject: str, body: str):
         return False
 
 RESET_TTL = timedelta(hours=2)
+RECOVERY_TTL = timedelta(minutes=15)
+RECOVERY_SEND_COOLDOWN = timedelta(seconds=60)
 
 #Later add codes for these to other routes.
 ALLOWED_EXTS = {".png", ".jpg", ".jpeg", ".gif"}
@@ -209,6 +211,7 @@ def login():
 def image(filename):
     return send_from_directory(STARTING_FLASK / "img", filename)
 
+#ACCOUNT
 @app.route("/account", methods=["GET"])
 def account():
     uid = current_user_id()
@@ -345,6 +348,7 @@ def account_deactivate():
     flash("Account deactivated. We're sorry to see you go 💔🥺", "success")
     return redirect(url_for("home"))
 
+#RESET-PASS
 @app.post("/auth/reset-password/start")
 def reset_password_start():
     email = (request.form.get("email") or "").lower().strip()
@@ -374,7 +378,7 @@ def reset_password_start():
         please consider changing your password as your account may be compromised.
         
         If this is a mistake, please ignore this email.
-"""
+        """
         send_real_email(
             to_email=email,
             subject="Balance Bloom password reset",
@@ -427,6 +431,201 @@ def reset_password_finish_post():
 
     flash("Your password has been updated. You can log in now.", "success")
     return redirect(url_for("login"))
+
+#VERIFY EMAIL
+@app.post("/send-recovery-code")
+def send_recovery_code():
+    """Send a one-time numeric code to a recovery email for the logged-in user.
+    Expects JSON: { "email": "recovery@..." } (or form data). Returns 200 JSON for success.
+    """
+    uid = current_user_id()
+    if not uid:
+        return jsonify({"error": "auth required"}), 401
+
+    data = request.get_json(silent=True) or request.form or {}
+    email = (data.get("email") or "").strip().lower()
+    if not email:
+        return jsonify({"error": "missing email"}), 400
+
+    if "@" not in email or "." not in email:
+        return jsonify({"error": "invalid email"}), 400
+
+    user = get_user_by_id(uid)
+    if not user:
+        return jsonify({"error": "user not found"}), 404
+
+    account_email = (user.get("email") or "").strip().lower()
+    if account_email and email == account_email:
+        return jsonify({"error": "recovery_cannot_match_account"}), 400
+
+    last_sent = user.get("recovery_code_sent_at")
+    now = _now_utc()
+    if last_sent and isinstance(last_sent, datetime) and (now - last_sent) < RECOVERY_SEND_COOLDOWN:
+        return jsonify({"error": "rate_limited"}), 429
+
+    raw_code = f"{secrets.randbelow(1000000):06d}"
+    hashed = _hash_token(raw_code)
+    expires = now + RECOVERY_TTL
+
+    users.update_one({"_id": user["_id"]}, {"$set": {
+        "recovery_email_pending": email,
+        "recovery_code_hash": hashed,
+        "recovery_code_expires": expires,
+        "recovery_code_sent_at": now
+    }})
+
+    subject = "Your Balance Bloom recovery verification code"
+    subject = "Balance Bloom recovery email verification"
+    body = f"""Hello {user.get('display_name') or ''},
+
+    A request was made to add email [{email}] as your recovery email for your Balance Bloom account.
+    Confirm this email using the verification code below (valid for {int(RECOVERY_TTL.total_seconds()/60)} minutes):
+
+    {raw_code}
+
+    If you did not request this, please consider changing your password as your account may be compromised.
+
+    If this is a mistake, ignore this message.
+    """
+
+    ok = send_real_email(to_email=email, subject=subject, body=body)
+    if not ok:
+        return jsonify({"error": "email_failed"}), 502
+
+    return jsonify({"ok": True})
+
+@app.post("/verify-recovery-code")
+def verify_recovery_code():
+    """Verify the code the user entered. Expects JSON { email, code }.
+    Debug/defensive variant: logs matched/modified counts and attempts fallback.
+    """
+    uid = current_user_id()
+    if not uid:
+        return jsonify({"verified": False, "message": "auth required"}), 401
+
+    data = request.get_json(silent=True) or request.form or {}
+    email = (data.get("email") or "").strip().lower()
+    code = (data.get("code") or "").strip()
+
+    if not email or not code:
+        return jsonify({"verified": False, "message": "Missing email or code"}), 400
+
+    user = get_user_by_id(uid)
+    if not user:
+        return jsonify({"verified": False, "message": "User not found"}), 404
+
+    print("[DEBUG] verify_recovery_code: session uid:", uid, "type:", type(uid))
+    print("[DEBUG] verify_recovery_code: user['_id']:", user.get("_id"), "type:", type(user.get("_id")))
+    print("[DEBUG] verify_recovery_code: pending_email in DB:", user.get("recovery_email_pending"))
+
+    pending_email = (user.get("recovery_email_pending") or "").strip().lower()
+    if pending_email != email:
+        return jsonify({"verified": False, "message": "No pending verification for that email"}), 400
+
+    code_hash = user.get("recovery_code_hash")
+    expires = user.get("recovery_code_expires")
+    now = _now_utc()
+
+    if not code_hash or not expires or (expires < now):
+        return jsonify({"verified": False, "message": "Code expired or not found"}), 400
+
+    if _hash_token(code) != code_hash:
+        return jsonify({"verified": False, "message": "Invalid code"}), 400
+
+    verified_at = now
+
+    filter_primary = {"_id": user.get("_id")}
+    update_spec = {
+        "$set": {
+            "recovery_email": pending_email,
+            "recovery_email_verified_at": verified_at
+        },
+        "$unset": {
+            "recovery_email_pending": "",
+            "recovery_code_hash": "",
+            "recovery_code_expires": "",
+            "recovery_code_sent_at": ""
+        }
+    }
+
+    res = users.update_one(filter_primary, update_spec)
+    print("[DEBUG] verify_recovery_code update primary -> matched:", getattr(res, "matched_count", None), "modified:", getattr(res, "modified_count", None))
+
+    if getattr(res, "matched_count", 0) == 0:
+        try:
+            fallback_id = ObjectId(str(user.get("_id")))
+            res2 = users.update_one({"_id": fallback_id}, update_spec)
+            print("[DEBUG] verify_recovery_code update fallback -> matched:", getattr(res2, "matched_count", None), "modified:", getattr(res2, "modified_count", None))
+            res = res2
+        except Exception as e:
+            print("[DEBUG] verify_recovery_code fallback failed:", e)
+
+    fresh = users.find_one({"_id": user.get("_id")})
+    print("[DEBUG] verify_recovery_code fresh doc recovery_email:", fresh.get("recovery_email") if fresh else None, "verified_at:", (fresh.get("recovery_email_verified_at") if fresh else None))
+
+    account_email = user.get("email")
+    try:
+        if account_email:
+            subject = "Recovery email added to your Balance Bloom account"
+            body = f"""Hello {user.get('display_name') or ''},
+
+            The email address {pending_email} was just verified and added to your Balance Bloom account as your recovery email.
+
+            If you did not perform this action, please review your account security immediately and change your password.
+
+            Regards,
+            Balance Bloom Team
+            """
+            send_real_email(to_email=account_email, subject=subject, body=body)
+    except Exception:
+        print("[WARNING] failed to send recovery notification email")
+
+    if getattr(res, "matched_count", 0) > 0:
+        return jsonify({"verified": True})
+    else:
+        return jsonify({"verified": False, "message": "DB update failed"}), 500
+
+
+@app.post("/account/save-recovery")
+def account_save_recovery():
+    """Final 'Save' action on the recovery form. Server will only accept a recovery email
+    if it has been verified (recovery_email & recovery_email_verified_at exist on the user doc).
+    """
+    uid = current_user_id()
+    if not uid:
+        flash("Please log in first.", "error")
+        return redirect(url_for("login"))
+
+    if not check_csrf():
+        abort(400)
+
+    email = (request.form.get("recovery_email") or "").strip().lower()
+    if not email:
+        flash("Please enter a recovery email.", "error")
+        return redirect(url_for("account"))
+
+    user = get_user_by_id(uid)
+    if not user:
+        flash("User not found.", "error")
+        return redirect(url_for("account"))
+
+    if (user.get("email") or "").strip().lower() == email:
+        flash("Recovery email can't match your account email.", "error")
+        return redirect(url_for("account"))
+
+    verified_at = user.get("recovery_email_verified_at")
+    verified_email = (user.get("recovery_email") or "").strip().lower()
+
+    if not verified_at or verified_email != email:
+        flash("That recovery email is not verified. Please verify it first.", "error")
+        return redirect(url_for("account"))
+
+    users.update_one({"_id": user["_id"]}, {"$set": {
+        "recovery_email": email,
+        "recovery_email_verified_at": verified_at
+    }})
+    flash("Recovery email saved.", "success")
+    return redirect(url_for("account"))
 
 """
 
