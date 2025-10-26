@@ -83,6 +83,14 @@
     padding-right: 1px;
 }
 
+.hidden-inline{
+    display: none;
+}
+
+.visible-inline{
+    display: inline-block;
+}
+
 .popup .popup-content :is(input, select, textarea){
     width: 100%;
     box-sizing: border-box;

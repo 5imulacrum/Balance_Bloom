@@ -2,6 +2,7 @@
 <html>
   <head>
     <title>Balance Bloom</title>
+    <meta name="csrf-token" content="{{ csrf_token }}">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/nav.css') }}">
@@ -104,7 +105,7 @@
               <span>|</span>
               <a class="login-link" href="#" data-open="forgotPasswordPopup">Forgot password?</a>
               <span>|</span>
-              <a class="login-link" href="#">Forgot email?</a>
+              <a class="login-link" href="#" data-open="forgotEmailPopup">Forgot email?</a>
             </div>
           </form>
         </div>
@@ -132,9 +133,33 @@
         </div>
     </div>
 
+    <div class="popup" id="forgotEmailPopup" aria-hidden="true">
+      <div class="overlay"></div>
+      <div class="popup-content login-card" role="dialog" aria-modal="true" aria-labelledby="feTitle">
+          <div class="login-brand">
+              <img class="login-brand__logo" src="{{ url_for('static', filename='img/login-logo.png') }}" alt="Balance Bloom">
+              <h2 class="login-brand_title" id="feTitle">Recover your email</h2>
+          </div>
+          <div class="login-body">
+              <form id="feForm" onsubmit="return false;">
+                  <p class="login-desc">Enter your <strong>recovery email</strong> and recieve the main email associated with that account.
+                  </p>
+                  <label class="login-label" for="feEmail">Recovery Email</label>
+                  <input class="login-input" id="feEmail" name="email" type="email" required>
+
+                  <div class="login-links" id="feMsg" hidden></div>
+                  <div class="controls">
+                      <button type="submit" class="save-btn">Send recovery email</button>
+                  </div>
+              </form>
+          </div>
+      </div>
+  </div>
+
     <script defer src="{{ url_for('static', filename='js/nav.js') }}"></script>
     <script defer src="{{ url_for('static', filename='js/popup.js') }}"></script>
     <script defer src="{{ url_for('static', filename='js/reset.js') }}"></script>
+    <script defer src="{{ url_for('static', filename='js/recover_email.js') }}"></script>
     <script defer src="{{ url_for('static', filename='js/login.js') }}"></script>
     <script src="{{ url_for('static', filename='js/flower_fall.js') }}"></script> 
     {% block scripts %}{% endblock %}

@@ -1,6 +1,7 @@
 {% extends "layout.html" %}
 {% block content %}
 
+
 <link rel="stylesheet" href="{{ url_for('static', filename='css/account.css') }}">
 
 <main class="account-page">
@@ -118,9 +119,29 @@
         
         <div class="field">
             <label for="recovery_email">Recovery Email</label>
-            <input id="recovery_email" name="recovery_email" type="email">
-            <button id="send-verification" class="verify-btn">Verify</button>
+
+            <input
+                id="recovery_email"
+                name="recovery_email"
+                type="email"
+                value="{{ user.recovery_email or '' }}"
+                {% if user.recovery_email %} readonly {% endif %}
+                data-verified="{{ '1' if user.recovery_email_verified_at else '0' }}"
+                data-pending="{{ user.recovery_email_pending or '' }}"
+            />
+
+            <button id="send-verification" class="verify-btn" type="button">
+                {{ 'Change' if user.recovery_email else 'Verify' }}
+            </button>
+
+            <span id="recovery-verified-badge"
+                    class="{{ 'visible-inline' if user.recovery_email_verified_at else 'hidden-inline' }}"
+                    style="margin-left:8px; color:green; font-weight:700;">
+                Verified ✓
+            </span>
         </div>
+
+        <div id="verifyMsg" role="status" aria-live="polite" style="display:none; margin-top:6px; color:#666666;"></div>
 
         <div class="field">
             <label for="current_password">Current password</label>
@@ -145,8 +166,30 @@
     </div>
 </div>
 
+<div class="popup" id="modalVerifyCode" aria-hidden="true">
+    <div class="overlay"></div>
+    <div class="popup-content">
+        <h2>Enter verification code</h2>
+
+        <form id="verifyCodeForm" onsubmit="return false;">
+        <div class="field">
+            <label for="verification_code">Code</label>
+            <input id="verification_code" name="verification_code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" />
+        </div>
+
+        <div class="controls">
+            <button type="button" class="cancel-btn" id="verify-code-cancel">Cancel</button>
+            <button type="button" class="save-btn" id="verify-code-submit">Verify</button>
+        </div>
+
+        <div id="verifyCodeMsg" role="status" aria-live="polite" style="display:none;margin-top:8px;color:#b00020;"></div>
+        </form>
+    </div>
+</div>
+
 <link rel="stylesheet" href="{{ url_for('static', filename='css/popup.css') }}">
 <script defer src="{{ url_for('static', filename='js/popup.js') }}"></script>
+<script defer src="{{ url_for('static', filename='js/recovery.js') }}"></script>
 <script defer src="{{ url_for('static', filename='js/account.js') }}"></script>
 
 {% endblock %}
