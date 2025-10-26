@@ -627,6 +627,53 @@ def account_save_recovery():
     flash("Recovery email saved.", "success")
     return redirect(url_for("account"))
 
+def get_user_by_recovery_email(email):
+    if not email:
+        return None
+    
+    return users.find_one({
+        "recovery_email": email.lower().strip(),
+        "recovery_email_verified_at": {"$exists": True, "$ne": None},
+        "deactivated": {"$ne": True}
+    })
+
+@app.post("/auth/recover-email")
+def recover_email_start():
+    data = request.get_json(silent=True) or request.form or {}
+    recovery_email = (data.get("email") or "").lower().strip()
+
+    if not recovery_email:
+        return jsonify({"error": "missing email"}), 400
+
+    user = get_user_by_recovery_email(recovery_email)
+
+    if user:
+        account_email = user.get("email")
+        display_name = user.get("display_name") or "Bloomer"
+
+        if account_email:
+            body = f"""Hello {display_name},
+
+You requested the email address associated with account: [{display_name}].
+
+The email for this account is: {account_email}
+
+If you did not request this, please consider changing your account email address and password as your account may be compromised.
+
+If this is a mistake, you can safely ignore this email.
+
+Regards,
+Balance Bloom Team
+"""
+            send_real_email(
+                to_email=recovery_email,
+                subject="Balance Bloom Account Email Recovery",
+                body=body
+            )
+            print(f"[RECOVER] Sent account email reminder to {recovery_email}")
+
+    return jsonify({"ok": True})
+
 """
 
 @app.route("/contact", methods=["GET", "POST"])
