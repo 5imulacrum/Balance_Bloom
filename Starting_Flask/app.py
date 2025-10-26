@@ -3,7 +3,6 @@ from pathlib import Path
 from flask import Flask, render_template, request, jsonify, redirect, url_for, flash, session, send_from_directory, abort
 import os, secrets, requests
 from dotenv import load_dotenv
-from helpers.user_helpers import create_user, get_user, update_user, delete_user
 
 import ssl, smtplib, traceback
 from email.message import EmailMessage
@@ -21,7 +20,7 @@ from flask_cors import CORS
 
 STARTING_FLASK = Path(__file__).resolve().parent
 load_dotenv(STARTING_FLASK / ".env")
-REACT_BUILD_DIR = "/Users/prakritigautam/Desktop/CS3398/balance_bloom/Starting_Flask/Recipe_React/build"
+REACT_BUILD_DIR = os.path.join(STARTING_FLASK, "Recipe_React", "build")
 
 app = Flask(
     __name__,
@@ -459,6 +458,8 @@ def settings():
         # Get form data
         username = request.form.get("username", "").strip()
         email = request.form.get("email", "").strip()
+        new_email = request.form.get("new_email", "")
+        confirm_email = request.form.get("confirm_email", "")
         current_password = request.form.get("current_password", "")
         new_password = request.form.get("new_password", "")
         confirm_password = request.form.get("confirm_password", "")
@@ -479,6 +480,13 @@ def settings():
                 flash("Email already in use.", "error")
                 return redirect(url_for("settings"))
             updates["email"] = email
+
+        # Update Email if new one is sent
+        if email and new_email and confirm_email:
+            if new_email != confirm_email:
+                flash("New emails do not match.", "error")
+                return redirect(url_for("settings"))
+            updates["email"] = new_email
 
         # Update password
         if current_password and new_password and confirm_password:
@@ -699,12 +707,13 @@ def journal():
 
     if results is not None:
         current_mood = results.get("mood", "") or ""
-        mood_filename = mood_to_file.get(current_mood, "emotion1.png")
+        mood_filename = mood_to_file.get(current_mood, "emotionDefault.png")
+        current_created_at = results.get("last_edit")
         
         return render_template(
             "journal_entries.html",
             current_title=results.get("title"),
-            current_created_at=humanize(datetime.now(timezone.utc)),
+            current_created_at= current_created_at.isoformat() if current_created_at else "",
             current_content=results.get("content"),
             current_mood=current_mood,
             mood_filename=mood_filename
@@ -714,10 +723,10 @@ def journal():
     return render_template(
         "journal_entries.html",
         current_title="No Entry for today",
-        current_created_at=humanize(datetime.now(timezone.utc)),
+        current_created_at= datetime.now(timezone.utc).isoformat(),
         current_content="",
         current_mood="",
-        mood_filename="emotion1.png"
+        mood_filename="emotionDefault.png"
     )
 
 
@@ -769,7 +778,7 @@ def edit_entry():
     
     checking_for_entry = collection.find_one(checking_today(uid))
     if checking_for_entry is None:
-        flash("No entry exists for today to edit. Please create one first.")
+        flash("No entry exists. Please create one first.")
         return redirect(url_for("journal"))
     
     if request.method == 'POST':
@@ -779,17 +788,20 @@ def edit_entry():
             return redirect(url_for("journal"))
         title = request.form.get("title", "").strip()
         content = request.form.get("content", "").strip()
+        mood = request.form.get("mood", "").strip()
         
         updating_entry = {
             "title": title,
             "content": content,
             "last_edit": datetime.now(timezone.utc),
+            "mood": mood,
         }
         collection.find_one_and_update(checking_today(uid),{'$set': updating_entry })
         return redirect(url_for("journal"))
     return render_template("journal_add_entry.html",
         entry_title = (checking_for_entry.get("title")),
         entry_content = (checking_for_entry.get("content")),
+        entry_mood=checking_for_entry.get("mood", ""), 
         show_button=True)
 
 # DELETE ENTRY
