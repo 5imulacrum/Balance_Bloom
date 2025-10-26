@@ -86,6 +86,11 @@
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
         
         <div class="field">
+            <label for="email-address-profile">Email Address</label>
+            <input id="email-address-profile" name="email" type="email" value="{{ user.email or '' }}" readonly>
+        </div>
+
+        <div class="field">
             <label for="display_name_profile">Display name</label>
             <input id="display_name_profile" name="display_name" type="text"
                 value="{{ user.display_name or '' }}" required>
@@ -112,21 +117,24 @@
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
         
         <div class="field">
+            <label for="recovery_email">Recovery Email</label>
+            <input id="recovery_email" name="recovery_email" type="email">
+            <button id="send-verification" class="verify-btn">Verify</button>
+        </div>
+
+        <div class="field">
             <label for="current_password">Current password</label>
-            <input id="current_password" name="current_password" type="password"
-                autocomplete="current-password" required>
+            <input id="current_password" name="current_password" type="password" required>
         </div>
 
         <div class="field">
             <label for="new_password">New password</label>
-            <input id="new_password" name="new_password" type="password"
-                autocomplete="new-password" required>
+            <input id="new_password" name="new_password" type="password" required>
         </div>
 
         <div class="field">
             <label for="confirm_password">Confirm new password</label>
-            <input id="confirm_password" name="confirm_password" type="password"
-                autocomplete="new-password" required>
+            <input id="confirm_password" name="confirm_password" type="password" required>
         </div>
 
         <div class="controls">

@@ -4,7 +4,10 @@ from flask import Flask, render_template, request, jsonify, redirect, url_for, f
 import os, secrets, requests
 from dotenv import load_dotenv
 
+import ssl, smtplib, traceback
+from email.message import EmailMessage
 import uuid
+import hashlib, base64
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
 from pymongo import MongoClient, ASCENDING
@@ -89,6 +92,43 @@ def get_csrf_token():
 
 def check_csrf():
     return request.form.get("csrf_token") == session.get("csrf_token")
+
+def _hash_token(raw: str) -> str:
+    return hashlib.sha256(raw.encode('utf-8')).hexdigest()
+
+def _make_reset_token() -> str:
+    return secrets.token_urlsafe(32)
+
+def _now_utc():
+    return datetime.now(timezone.utc)
+
+def send_real_email(to_email: str, subject: str, body: str):
+    user = os.getenv("GMAIL_USER")
+    pw = os.getenv("GMAIL_APP_PASSWORD")
+    if not user or not pw:
+        print("[EMAIL] Missing GMAIL_USER or GMAIL_APP_PASSWORD in .env")
+        return False
+
+    msg = EmailMessage()
+    msg["Subject"] = subject
+    msg["From"] = user
+    msg["To"] = to_email
+    msg.set_content(body)
+
+    try:
+        context = ssl.create_default_context()
+        with smtplib.SMTP("smtp.gmail.com", 587) as smtp:
+            smtp.starttls(context=context)
+            smtp.login(user, pw)
+            smtp.send_message(msg)
+        print(f"[EMAIL] Sent successfully to {to_email}")
+        return True
+    except Exception:
+        print("[EMAIL] Failed to send:")
+        traceback.print_exc()
+        return False
+
+RESET_TTL = timedelta(hours=2)
 
 #Later add codes for these to other routes.
 ALLOWED_EXTS = {".png", ".jpg", ".jpeg", ".gif"}
@@ -304,6 +344,90 @@ def account_deactivate():
     session.clear()
     flash("Account deactivated. We're sorry to see you go 💔🥺", "success")
     return redirect(url_for("home"))
+
+@app.post("/auth/reset-password/start")
+def reset_password_start():
+    email = (request.form.get("email") or "").lower().strip()
+
+    user = users.find_one({"email": email, "deactivated": {"$ne": True}})
+
+    if user:
+        raw = _make_reset_token()
+        hashed = _hash_token(raw)
+        expires = datetime.now(timezone.utc) + RESET_TTL
+
+        users.update_one(
+            {"_id": user["_id"]},
+            {"$set": {"reset_token_hash": hashed, "reset_token_expires": expires}}
+        )
+
+        reset_url = url_for("reset_password_finish", token=raw, _external=True)
+
+        body = f"""Hello Bloomer!
+        
+        You requested a password reset for your Balance Bloom account.
+        Click the link below to reset it (valid for 2 hours):
+        
+        {reset_url}
+        
+        If you didn't request a password reset,
+        please consider changing your password as your account may be compromised.
+        
+        If this is a mistake, please ignore this email.
+"""
+        send_real_email(
+            to_email=email,
+            subject="Balance Bloom password reset",
+            body=body
+        )
+
+        print(f"[RESET] Sent reset link to {email}: {reset_url}")
+
+    return jsonify({"ok": True})
+
+@app.get("/auth/reset-password/finish")
+def reset_password_finish():
+    token = (request.args.get("token") or "").strip()
+    if not token:
+        flash("Invalid or expired reset link.", "error")
+        return redirect(url_for("login"))
+    return render_template("reset_password_finish.html", token=token)
+
+@app.post("/auth/reset-password/finish")
+def reset_password_finish_post():
+    raw = (request.form.get("token") or "").strip()
+    new_password = (request.form.get("new_password") or "").strip()
+    confirm_password = (request.form.get("confirm_password") or "").strip()
+
+    if not raw or not new_password or not confirm_password:
+        flash("Please complete all fields.", "error")
+        return redirect(url_for("reset_password_finish", token=raw))
+    if new_password != confirm_password:
+        flash("Passwords do not match.", "error")
+        return redirect(url_for("reset_password_finish", token=raw))
+
+    hashed = _hash_token(raw)
+    now = datetime.now(timezone.utc)
+
+    user = users.find_one({
+        "reset_token_hash": hashed,
+        "reset_token_expires": {"$gt": now},
+        "deactivated": {"$ne": True}
+    })
+    if not user:
+        flash("Invalid or expired reset link.", "error")
+        return redirect(url_for("login"))
+
+    users.update_one({"_id": user["_id"]}, {"$set": {
+        "password_hash": generate_password_hash(new_password)
+    }, "$unset": {
+        "reset_token_hash": "",
+        "reset_token_expires": ""
+    }})
+
+    flash("Your password has been updated. You can log in now.", "success")
+    return redirect(url_for("login"))
+
 """
 
 @app.route("/contact", methods=["GET", "POST"])
