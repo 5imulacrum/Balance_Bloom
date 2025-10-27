@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let selectedMood = moodInput.value || "";
     //checks for saved mood
     if (selectedMood){
-      const selectedButton = document.querySelector(`.mood-selection[data-mood="${savedMood}"]`);
+      const selectedButton = document.querySelector(`.mood-selection[data-mood="${selectedMood}"]`);
       if (selectedButton){
         selectedButton.classList.add('selected');
       }
