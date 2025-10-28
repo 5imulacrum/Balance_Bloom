@@ -288,14 +288,41 @@ As someone tracking mental health, I want to see mood trends over the past month
   - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/55)
   - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/55/commits)
   
+  
+**Jackie:** Created unit tests for journal entry submission. Implemented UI features to recipe page such as a tips/tricks section, and a pyramind displaying daily nutrients ate.
+
+- `Jira Task - SCRUM-33: Design UI for a "Food Pyramid" graphic for a scale`
+    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-33)
+    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/52)
+
+- `Jira Task - SCRUM-34: Create tips/tricks section under recipe page`
+    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-34)
+    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/51)
+
+- `Jira Task - SCRUM-62: Write Unit Tests for Journal Entry Submission`
+    - [Jira Task](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-62)
+    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/34)
+  
+- `Jira Task - SCRUM-113: Create a Recommnended Foods Section on Recipe Page`
+    - [Jira Link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-113)
+    - [Bitbuck pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/46)
+  
+  
+  
 ## Next Steps (for Sprint 3)
 
 **Nina:**
 
 - Adding functionality to view past journal entries
-- Ading functionality to filter/sort past journal entries
+- Adding functionality to filter/sort past journal entries
 - Creating unit tests
 - Working on a user dashboard
 
+**Jackie:**
+
+- Implement MongoDB to pyramid scale graphic
+- Implement tailored recommended recipes to each user
+- Add and fix naviagtion bar to recipe page
+- Create unit tests for user nutrient inputs
 
 
