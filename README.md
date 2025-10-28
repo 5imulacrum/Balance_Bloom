@@ -252,3 +252,46 @@ As someone tracking mental health, I want to see mood trends over the past month
 * Change the login screen to a pop-up within the home screen, and add in a reset password/email pop-up.
 * Implement a favorites tabs for the recipes reccomendator.
 ---
+---
+
+## Sprint 2 (October 13th - October 24th)
+
+## Review and Retrospective
+
+- Sprint 2 Retrospective : <https://txst-my.sharepoint.com/:p:/g/personal/eqe1_txstate_edu/EdMRDOMnnMZMpTVz6fO2-jsBwFdlOeZ-jtOqOol7z0q-MA>
+
+## Burnup Chart
+
+![Burnup_Chart](./img/burnupTwo.png)
+
+### Contributions
+
+**Nina:** Connected the Journal entry feature to MongoDB and added create, edit, delete and view functionality for the daily journal entry. Implemented the UI, edit functionality and found assests for the daily mood function. 
+
+- `Jira Task - SCRUM-59: Add and view daily journal entry in MongoDB and app`
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-59)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/29)
+  
+- `Jira Task - SCRUM-99: Ability to edit and delete journal entries` 
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-99)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/33)
+
+- `Jira Task - SCRUM-108: Add UI for mood selection on journal entry` 
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-108)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/43)
+
+- `Jira Task - SCRUM-110: Update/edit mood image from mongoDB and entry` 
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-110)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/55)
+  
+## Next Steps (for Sprint 3)
+
+**Nina:**
+
+- Adding functionality to view past journal entries
+- Ading functionality to filter/sort past journal entries
+- Creating unit tests
+- Working on a user dashboard
+
+
+
