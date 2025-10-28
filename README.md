@@ -271,18 +271,22 @@ As someone tracking mental health, I want to see mood trends over the past month
 - `Jira Task - SCRUM-59: Add and view daily journal entry in MongoDB and app`
   - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-59)
   - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/29)
+  - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/29/commits)
   
 - `Jira Task - SCRUM-99: Ability to edit and delete journal entries` 
   - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-99)
   - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/33)
+  - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/33/commits)
 
 - `Jira Task - SCRUM-108: Add UI for mood selection on journal entry` 
   - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-108)
   - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/43)
+  - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/43/commits)
 
 - `Jira Task - SCRUM-110: Update/edit mood image from mongoDB and entry` 
   - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-110)
   - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/55)
+  - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/55/commits)
   
 ## Next Steps (for Sprint 3)
 
