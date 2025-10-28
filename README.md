@@ -294,18 +294,22 @@ As someone tracking mental health, I want to see mood trends over the past month
 - `Jira Task - SCRUM-33: Design UI for a "Food Pyramid" graphic for a scale`
     - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-33)
     - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/52)
+    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/52/commits)
 
 - `Jira Task - SCRUM-34: Create tips/tricks section under recipe page`
     - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-34)
     - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/51)
+    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/51/commits)
 
 - `Jira Task - SCRUM-62: Write Unit Tests for Journal Entry Submission`
-    - [Jira Task](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-62)
+    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-62)
     - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/34)
+    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/34/commits)
   
 - `Jira Task - SCRUM-113: Create a Recommnended Foods Section on Recipe Page`
-    - [Jira Link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-113)
+    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-113)
     - [Bitbuck pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/46)
+    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/46/commits)
   
   
   
