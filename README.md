@@ -182,32 +182,27 @@ As someone tracking mental health, I want to see mood trends over the past month
 
   - [Jira link](https://cs3398-jawa-fall.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-85)
   - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/20)
-  
+
 **Gloria** Implemented the items for the sign-up, login, and account page with functionalitity, dark&light mode capability and database saving. As well as the navigation's bar more options button, logout/deactivate account button and the base routes.
-    
-* `Jira Task - SCRUM-67: Add base routing (like /home, /login, /settings, etc.)`    
-    * [Jira link](https://cs3398-jawa-fall.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-67)
-    * [Bitbucket pull request](https://bitbucket.org/%7B678c7291-54a8-409f-b443-135c83419f33%7D/%7B0ba2be23-5a93-434a-bb0b-1233d9c911f6%7D/pull-requests/9)
-    
-* `Jira Task - SCRUM-94: Create sign-up page`    
-    * [Jira link](https://cs3398-jawa-fall.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-94)
-    * [Bitbucket pull request](https://bitbucket.org/%7B678c7291-54a8-409f-b443-135c83419f33%7D/%7B0ba2be23-5a93-434a-bb0b-1233d9c911f6%7D/pull-requests/14)
-   
-* `Jira Task - SCRUM-97: Fix layout navigation tab`
-    * [Jira link](https://cs3398-jawa-fall.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-97)
-    * [Bitbucket pull request](https://bitbucket.org/%7B678c7291-54a8-409f-b443-135c83419f33%7D/%7B0ba2be23-5a93-434a-bb0b-1233d9c911f6%7D/pull-requests/25)
-  
-* `Jira Task - SCRUM-95: Create login page`    
-    * [Jira link](https://cs3398-jawa-fall.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-95)
-    * [Bitbucket pull request](https://bitbucket.org/%7B678c7291-54a8-409f-b443-135c83419f33%7D/%7B0ba2be23-5a93-434a-bb0b-1233d9c911f6%7D/pull-requests/21)
-    
-* `Jira Task - SCRUM-98: create account page ui`    
-    * [Jira link](https://cs3398-jawa-fall.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-98)
-    * [Bitbucket pull request](https://bitbucket.org/%7B678c7291-54a8-409f-b443-135c83419f33%7D/%7B0ba2be23-5a93-434a-bb0b-1233d9c911f6%7D/pull-requests/28)
-    
-* `Jira Task - SCRUM-78: Connect account, signup, login, settings page with helper functions`    
-    * [Jira link](https://cs3398-jawa-fall.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-78)
-    * [Bitbucket pull request](https://bitbucket.org/%7B678c7291-54a8-409f-b443-135c83419f33%7D/%7B0ba2be23-5a93-434a-bb0b-1233d9c911f6%7D/pull-requests/27)
+
+- `Jira Task - SCRUM-67: Add base routing (like /home, /login, /settings, etc.)`
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-67)
+  - [Bitbucket pull request](https://bitbucket.org/%7B678c7291-54a8-409f-b443-135c83419f33%7D/%7B0ba2be23-5a93-434a-bb0b-1233d9c911f6%7D/pull-requests/9)
+- `Jira Task - SCRUM-94: Create sign-up page`
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-94)
+  - [Bitbucket pull request](https://bitbucket.org/%7B678c7291-54a8-409f-b443-135c83419f33%7D/%7B0ba2be23-5a93-434a-bb0b-1233d9c911f6%7D/pull-requests/14)
+- `Jira Task - SCRUM-97: Fix layout navigation tab`
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-97)
+  - [Bitbucket pull request](https://bitbucket.org/%7B678c7291-54a8-409f-b443-135c83419f33%7D/%7B0ba2be23-5a93-434a-bb0b-1233d9c911f6%7D/pull-requests/25)
+- `Jira Task - SCRUM-95: Create login page`
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-95)
+  - [Bitbucket pull request](https://bitbucket.org/%7B678c7291-54a8-409f-b443-135c83419f33%7D/%7B0ba2be23-5a93-434a-bb0b-1233d9c911f6%7D/pull-requests/21)
+- `Jira Task - SCRUM-98: create account page ui`
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-98)
+  - [Bitbucket pull request](https://bitbucket.org/%7B678c7291-54a8-409f-b443-135c83419f33%7D/%7B0ba2be23-5a93-434a-bb0b-1233d9c911f6%7D/pull-requests/28)
+- `Jira Task - SCRUM-78: Connect account, signup, login, settings page with helper functions`
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-78)
+  - [Bitbucket pull request](https://bitbucket.org/%7B678c7291-54a8-409f-b443-135c83419f33%7D/%7B0ba2be23-5a93-434a-bb0b-1233d9c911f6%7D/pull-requests/27)
 
 ## Next Steps (for Sprint 2)
 
@@ -245,13 +240,15 @@ As someone tracking mental health, I want to see mood trends over the past month
 - Fix issues with API communication between the frontend and backend, ensuring Spoonacular API calls work correctly
 - Conduct additional testing and debugging to ensure functionality across components
 
-**Gloria:**    
-   
-* Upgrade the CSS/Design for the account page, and add user allowed pfps.
-* Display any error messages to the users screen when signing up on logging in.
-* Change the login screen to a pop-up within the home screen, and add in a reset password/email pop-up.
-* Implement a favorites tabs for the recipes reccomendator.
+**Gloria:**
+
+- Upgrade the CSS/Design for the account page, and add user allowed pfps.
+- Display any error messages to the users screen when signing up on logging in.
+- Change the login screen to a pop-up within the home screen, and add in a reset password/email pop-up.
+- Implement a favorites tabs for the recipes reccomendator.
+
 ---
+
 ---
 
 ## Sprint 2 (October 13th - October 24th)
@@ -266,139 +263,160 @@ As someone tracking mental health, I want to see mood trends over the past month
 
 ### Contributions
 
-**Nina:** Connected the Journal entry feature to MongoDB and added create, edit, delete and view functionality for the daily journal entry. Implemented the UI, edit functionality and found assests for the daily mood function. 
+**Nina:** Connected the Journal entry feature to MongoDB and added create, edit, delete and view functionality for the daily journal entry. Implemented the UI, edit functionality and found assests for the daily mood function.
 
 - `Jira Task - SCRUM-59: Add and view daily journal entry in MongoDB and app`
   - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-59)
   - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/29)
   - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/29/commits)
-  
-- `Jira Task - SCRUM-99: Ability to edit and delete journal entries` 
+- `Jira Task - SCRUM-99: Ability to edit and delete journal entries`
+
   - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-99)
   - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/33)
   - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/33/commits)
 
-- `Jira Task - SCRUM-108: Add UI for mood selection on journal entry` 
+- `Jira Task - SCRUM-108: Add UI for mood selection on journal entry`
+
   - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-108)
   - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/43)
   - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/43/commits)
 
-- `Jira Task - SCRUM-110: Update/edit mood image from mongoDB and entry` 
+- `Jira Task - SCRUM-110: Update/edit mood image from mongoDB and entry`
   - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-110)
   - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/55)
   - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/55/commits)
-  
-  
+
 **Jackie:** Created unit tests for journal entry submission. Implemented UI features to recipe page such as a tips/tricks section, and a pyramind displaying daily nutrients ate.
 
 - `Jira Task - SCRUM-33: Design UI for a "Food Pyramid" graphic for a scale`
-    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-33)
-    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/52)
-    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/52/commits)
+
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-33)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/52)
+  - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/52/commits)
 
 - `Jira Task - SCRUM-34: Create tips/tricks section under recipe page`
-    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-34)
-    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/51)
-    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/51/commits)
+
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-34)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/51)
+  - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/51/commits)
 
 - `Jira Task - SCRUM-62: Write Unit Tests for Journal Entry Submission`
-    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-62)
-    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/34)
-    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/34/commits)
-  
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-62)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/34)
+  - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/34/commits)
 - `Jira Task - SCRUM-113: Create a Recommnended Foods Section on Recipe Page`
-    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-113)
-    - [Bitbuck pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/46)
-    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/46/commits)
-  
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-113)
+  - [Bitbuck pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/46)
+  - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/46/commits)
+
 **Olivia:** Connected the period tracker page to our database, added the ability to change variable values in the settings which save to the database, squashed some bugs, and revamped the UI.
 
 - `Jira Task - SCRUM-107: Expand on code to allow for continuous tracking.`
-    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-107)
-    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/32)
-    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/32/commits)
+
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-107)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/32)
+  - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/32/commits)
 
 - `Jira Task - SCRUM-104: Create schema and connect the page to the database.`
-    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-104)
-    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/38)
-    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/38/commits)
+
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-104)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/38)
+  - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/38/commits)
 
 - `Jira Task - SCRUM-105: Add CRUD operations for the period tracker schema.`
-    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-105)
-    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/45)
-    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/45/commits)
-  
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-105)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/45)
+  - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/45/commits)
 - `Jira Task - SCRUM-40: Add relevant user input into the settings page.`
-    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-40)
-    - [Bitbuck pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/50)
-    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/50/commits)
+
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-40)
+  - [Bitbuck pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/50)
+  - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/50/commits)
 
 - `Jira Task - SCRUM-111: Clean up code and work on CSS.`
-    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-111)
-    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/53)
-    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/53/commits)
-  
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-111)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/53)
+  - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/53/commits)
 - `Jira Task - SCRUM-112: Test and bug-fix.`
-    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-112)
-    - [Bitbuck pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/54)
-    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/54/commits)
-    
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-112)
+  - [Bitbuck pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/54)
+  - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/54/commits)
 
 **Jade:** Finished Mongo work from previous Sprint, did the initial rerouting of the Recipe app, added the saving and deleting functionality for the mood tracker, and adjusted UI.
 
 - `Jira Task - SCRUM-96: Help connecting Mongo +loose ends together`
-    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-96)
-    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/31)
-    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/31/commits)
-    
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-96)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/31)
+  - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/31/commits)
 - `Jira Task - SCRUM-101: Fixing routes that are missing navigation menu.`
-    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-101)
-    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/35)
-    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/35/commits)
+
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-101)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/35)
+  - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/35/commits)
 
 - `Jira Task - SCRUM-102: Edit UI for Settings page to match the application`
-    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-102)
-    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/37)
-    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/37/commits)
+
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-102)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/37)
+  - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/37/commits)
 
 - `Jira Task - SCRUM-48: Implement “Save” / “Delete” button functionality`
-    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-48)
-    - [Bitbuck pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/47)
-    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/47/commits)  
-  
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-48)
+  - [Bitbuck pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/47)
+  - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/47/commits)
 - `Jira Task - SCRUM-88: Adding security for changing Settings/Account info`
-    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-88)
-    - [Bitbuck pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/48)
-    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/48/commits)
-    
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-88)
+  - [Bitbuck pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/48)
+  - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/48/commits)
 
 **Gloria** Designed, redesigned and allowed customization for the Account and login pages. Added popups and ways the user can add secriuty to their account as well as a way to get their lost account back. (included password reset, email reconvery, email verification...)
 
 - `Jira Task - SCRUM-122: Create pop-up for recover email`
-    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-122)
-    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/58)
-    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/58/commits)
-  
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-122)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/58)
+  - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/58/commits)
 - `Jira Task - SCRUM-121: Allow user added pfps`
-    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-121)
-    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/41)
-    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/41/commits)
-    
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-121)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/41)
+  - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/41/commits)
 - `Jira Task - SCRUM-74: Create pop-up for reset password`
-    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-74)
-    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/57)
-    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/57/commits)
-    
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-74)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/57)
+  - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/57/commits)
 - `Jira Task - SCRUM-73: Change the login page into pop-up`
-    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-73)
-    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/49)
-    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/49/commits)
-    
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-73)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/49)
+  - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/49/commits)
 - `Jira Task - SCRUM-80: Upgrade the account page design`
-    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-80)
-    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/42)
-    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/42/commits)
-    
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-80)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/42)
+  - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/42/commits)
+
+**Prakriti** Fixed and stabilized Recipe API integration, added and implemented a functional favorite button in the React app, developed favorite API endpoints, updated the Recipe UI, and tested the favorite feature to ensure smooth functionality.
+
+- `Jira Task - SCRUM-57: Fix and Stabilize Recipe API Integration`
+
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-57)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/30)
+  - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/30/commits)
+
+- `Jira Task - SCRUM-118: Add favorite button in react app, and make it functional`
+
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-118)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/36)
+  - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/36/commits)
+
+- `Jira Task - SCRUM-119: Implement Favorites API Endpoints (Flask)`
+
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-119)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/44)
+  - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/44/commits)
+
+- `Jira Task - SCRUM-120: Testing favorite feature and bug fix`
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-120)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/56)
+  - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/56/commits)
+
 ## Next Steps (for Sprint 3)
 
 **Nina:**
@@ -436,3 +454,10 @@ As someone tracking mental health, I want to see mood trends over the past month
 - Redesign the website so it looks consistent with new customizational colors.
 - Creating unit tests.
 - Make account profiles public toggable and viewable by others.
+
+**Prakriti**
+
+- Implement user authentication for managing personalized favorites
+- Add more search and filter functionality for recipes
+- Improve UI/UX with responsive design and loading/error states
+- Conduct integration testing and optimize API performance
