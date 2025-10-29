@@ -343,6 +343,34 @@ As someone tracking mental health, I want to see mood trends over the past month
     - [Bitbuck pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/54)
     - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/54/commits)
     
+
+**Jade:** Finished Mongo work from previous Sprint, did the initial rerouting of the Recipe app, added the saving and deleting functionality for the mood tracker, and adjusted UI.
+
+- `Jira Task - SCRUM-96: Help connecting Mongo +loose ends together`
+    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-96)
+    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/31)
+    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/31/commits)
+    
+- `Jira Task - SCRUM-101: Fixing routes that are missing navigation menu.`
+    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-101)
+    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/35)
+    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/35/commits)
+
+- `Jira Task - SCRUM-102: Edit UI for Settings page to match the application`
+    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-102)
+    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/37)
+    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/37/commits)
+
+- `Jira Task - SCRUM-48: Implement “Save” / “Delete” button functionality`
+    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-48)
+    - [Bitbuck pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/47)
+    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/47/commits)  
+  
+- `Jira Task - SCRUM-88: Adding security for changing Settings/Account info`
+    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-88)
+    - [Bitbuck pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/48)
+    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/48/commits)
+    
   
 ## Next Steps (for Sprint 3)
 
@@ -368,3 +396,9 @@ As someone tracking mental health, I want to see mood trends over the past month
 - Connect new features to database
 - Connect new features to the settings
 
+**Jade:**
+
+- Add unit tests for certain portions of our app
+- Help connect Recipe app to Mongo (for favorites)
+- Adding functions to a user dashboard
+- Have journal entries change colors based on mood tracker
