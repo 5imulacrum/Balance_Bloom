@@ -371,7 +371,34 @@ As someone tracking mental health, I want to see mood trends over the past month
     - [Bitbuck pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/48)
     - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/48/commits)
     
+
+**Gloria** Designed, redesigned and allowed customization for the Account and login pages. Added popups and ways the user can add secriuty to their account as well as a way to get their lost account back. (included password reset, email reconvery, email verification...)
+
+- `Jira Task - SCRUM-122: Create pop-up for recover email
+    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-122)
+    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/58)
+    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/58/commits)
   
+- `Jira Task - SCRUM-121: Allow user added pfps
+    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-121)
+    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/41)
+    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/41/commits)
+    
+- `Jira Task - SCRUM-74: Create pop-up for reset password
+    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-74)
+    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/57)
+    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/57/commits)
+    
+- `Jira Task - SCRUM-73: Change the login page into pop-up
+    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-73)
+    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/49)
+    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/49/commits)
+    
+- `Jira Task - SCRUM-80: Upgrade the account page design
+    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-80)
+    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/42)
+    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/42/commits)
+    
 ## Next Steps (for Sprint 3)
 
 **Nina:**
@@ -402,3 +429,10 @@ As someone tracking mental health, I want to see mood trends over the past month
 - Help connect Recipe app to Mongo (for favorites)
 - Adding functions to a user dashboard
 - Have journal entries change colors based on mood tracker
+
+**Gloria**
+
+- Display error messages for login/signup.
+- Redesign the website so it looks consistent with new customizational colors.
+- Creating unit tests.
+- Make account profiles public toggable and viewable by others.
