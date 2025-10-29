@@ -311,7 +311,38 @@ As someone tracking mental health, I want to see mood trends over the past month
     - [Bitbuck pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/46)
     - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/46/commits)
   
+**Olivia:** Connected the period tracker page to our database, added the ability to change variable values in the settings which save to the database, squashed some bugs, and revamped the UI.
+
+- `Jira Task - SCRUM-107: Expand on code to allow for continuous tracking.`
+    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-107)
+    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/32)
+    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/32/commits)
+
+- `Jira Task - SCRUM-104: Create schema and connect the page to the database.`
+    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-104)
+    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/38)
+    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/38/commits)
+
+- `Jira Task - SCRUM-105: Add CRUD operations for the period tracker schema.`
+    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-105)
+    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/45)
+    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/45/commits)
   
+- `Jira Task - SCRUM-40: Add relevant user input into the settings page.`
+    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-40)
+    - [Bitbuck pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/50)
+    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/50/commits)
+
+- `Jira Task - SCRUM-111: Clean up code and work on CSS.`
+    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-111)
+    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/53)
+    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/53/commits)
+  
+- `Jira Task - SCRUM-112: Test and bug-fix.`
+    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-112)
+    - [Bitbuck pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/54)
+    - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/54/commits)
+    
   
 ## Next Steps (for Sprint 3)
 
@@ -329,4 +360,11 @@ As someone tracking mental health, I want to see mood trends over the past month
 - Add and fix naviagtion bar to recipe page
 - Create unit tests for user nutrient inputs
 
+**Olivia:**
+
+- Implement fertility marking on calendar
+- Work on the ability to toggle period tracking for the Web app
+- Add different color options for the Web app’s UI
+- Connect new features to database
+- Connect new features to the settings
 
