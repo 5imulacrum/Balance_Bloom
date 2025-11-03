@@ -17,6 +17,7 @@ def init_db_collections(app):
     if not uri:
         raise RuntimeError("MONGO_URI is not set. check if it's in .env")
     client = get_client(uri)
+    
     db = client["balance_bloom"]
     users = db["users"]
     users.create_index([("email", ASCENDING)], unique=True)
