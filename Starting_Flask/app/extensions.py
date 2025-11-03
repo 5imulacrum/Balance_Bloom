@@ -1,8 +1,6 @@
 # add or extend with real extensions you use (Flask-Login, SQLAlchemy, Migrate, Mail, etc.)
+from flask_cors import CORS
+
 def init_extensions(app):
-    # Example: If you use SQLAlchemy
-    # from flask_sqlalchemy import SQLAlchemy
-    # db = SQLAlchemy()
-    # db.init_app(app)
-    # store db on app if you need: app.db = db
-    pass
+    CORS(app)
+    # Initialize other extensions here if you add them later (e.g., Flask-Login)
