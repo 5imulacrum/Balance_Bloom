@@ -1,0 +1,54 @@
+from flask import Blueprint, render_template, send_from_directory, current_app, url_for, abort
+from ..utils import current_user_id
+from pathlib import Path
+import os
+
+main_bp = Blueprint("main", __name__, url_prefix="")
+
+@main_bp.route("/")
+def home():
+    return render_template("home.html")
+
+@main_bp.route("/about")
+def about():
+    return render_template("about.html")
+
+@main_bp.route("/faq")
+def faq():
+    return render_template("faq.html")
+
+@main_bp.route("/img/<path:filename>")
+def image(filename):
+    return send_from_directory(current_app.root_path + "/img", filename)
+
+# React static serving
+@main_bp.route("/recipe/static/<path:path>")
+def react_static(path):
+    return send_from_directory(current_app.config["REACT_BUILD_DIR"] + "/static", path)
+
+@main_bp.route("/manifest.json")
+def manifest():
+    return send_from_directory(current_app.config["REACT_BUILD_DIR"], "manifest.json")
+
+@main_bp.route("/favicon.ico")
+def favicon():
+    return send_from_directory(current_app.config["REACT_BUILD_DIR"], "favicon.ico")
+
+@main_bp.route("/logo192.png")
+def logo192():
+    return send_from_directory(current_app.config["REACT_BUILD_DIR"], "logo192.png")
+
+@main_bp.route("/recipe", defaults={"path": ""})
+@main_bp.route("/recipe/<path:path>")
+def serve_react(path):
+    build_dir = Path(current_app.static_folder) / "recipe_react"
+    if not build_dir.exists():
+        abort(404, f"Recipe build not found at {build_dir}")
+    if path:
+        candidate = build_dir / path
+        if candidate.exists() and candidate.is_file():
+            return send_from_directory(build_dir, path)
+    index = build_dir / "index.html"
+    if index.exists():
+        return send_from_directory(build_dir, "index.html")
+    abort(404, "index.html not found")
