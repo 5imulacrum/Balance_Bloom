@@ -14,10 +14,6 @@ from pymongo import MongoClient, ASCENDING
 from bson.objectid import ObjectId
 from flask_cors import CORS
 
-
-#from forms import ContactForm
-#To set up Mongo connection
-
 STARTING_FLASK = Path(__file__).resolve().parent
 load_dotenv(STARTING_FLASK / ".env")
 REACT_BUILD_DIR = os.path.join(STARTING_FLASK, "Recipe_React", "build")
@@ -138,6 +134,7 @@ ALLOWED_EXTS = {".png", ".jpg", ".jpeg", ".gif"}
 def allowed(filename: str) -> bool:
     _, ext = os.path.splitext(filename.lower())
     return ext in ALLOWED_EXTS
+
 #Eventually change root to login page?
 @app.route("/")
 def home():
