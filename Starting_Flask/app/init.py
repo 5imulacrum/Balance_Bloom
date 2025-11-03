@@ -1,19 +1,21 @@
 #This will be for initializing the Flask app.
 #Also for registering blueprints and extensions.
 from flask import Flask
+from .config import load_config
+from .extensions import init_extensions
+from .main import main_bp
 
-def create_app(config_object=None):
-    app = Flask(__name__, static_folder="../static", template_folder="../templates")
-    if config_object:
-        app.config.from_object(config_object)
+def create_app(config_object: str | None = None):
+    app = Flask(
+        __name__,
+        template_folder=None,  # let blueprints or global project/templates be used
+        static_folder=None,
+        static_url_path="/static",
+    )
 
-    # initialize extensions
-    from .extensions import init_extensions
+    load_config(app, config_object)
     init_extensions(app)
 
-    # register blueprints
-    from .main import main_bp
     app.register_blueprint(main_bp)
-    # example: app.register_blueprint(api_bp, url_prefix='/api')
 
     return app
