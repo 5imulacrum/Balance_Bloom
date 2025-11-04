@@ -1072,7 +1072,7 @@ def delete_entry():
 def react_static(path):
     return send_from_directory(f"{REACT_BUILD_DIR}/static", path)
 
-# Serve manifest, favicon, logo
+# Serve manifest, favicon, logo -- note from Olivia: "Do we really need these three routes??"
 @app.route("/manifest.json")
 def manifest():
     return send_from_directory(REACT_BUILD_DIR, "manifest.json")

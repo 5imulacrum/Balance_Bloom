@@ -137,7 +137,7 @@ function markExpected() {
         }
     }
 
-    // will add onto this functionality later
+    // will add onto this functionality later - should maybe be its own function
     /*const today = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
 
     // calculate how many days to mark

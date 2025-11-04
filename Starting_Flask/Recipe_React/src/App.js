@@ -14,24 +14,24 @@ function RecipeRecommendation() {
   const [hasSearched, setHasSearched] = useState(false);
 
 
-// 💡 Cooking Tips (for Tip of the Day feature)
-const cookingTips = [
-  "Always preheat your oven for even cooking.",
-  "Use a sharp knife — it’s safer and more efficient.",
-  "Don’t overcrowd your pan — food browns better with space.",
-  "Let cooked meat rest before cutting to retain juices.",
-  "Add salt to boiling water to enhance pasta flavor.",
-  "Balance acidity with a touch of sweetness for richer sauces.",
-];
+  // 💡 Cooking Tips (for Tip of the Day feature)
+  const cookingTips = [
+    "Always preheat your oven for even cooking.",
+    "Use a sharp knife — it’s safer and more efficient.",
+    "Don’t overcrowd your pan — food browns better with space.",
+    "Let cooked meat rest before cutting to retain juices.",
+    "Add salt to boiling water to enhance pasta flavor.",
+    "Balance acidity with a touch of sweetness for richer sauces.",
+  ];
 
-const [tip, setTip] = useState(cookingTips[0]);
-const getRandomTip = () => {
-  const random = Math.floor(Math.random() * cookingTips.length);
-  setTip(cookingTips[random]);
-};
+  const [tip, setTip] = useState(cookingTips[0]);
+  const getRandomTip = () => {
+    const random = Math.floor(Math.random() * cookingTips.length);
+    setTip(cookingTips[random]);
+  };
 
 
-// Sample UI recipes for demonstration
+  // Sample UI recipes for demonstration
   const RecommendedRecipes = [
     {
       id: "rec1",
@@ -129,8 +129,13 @@ const getRandomTip = () => {
         <label htmlFor="diet">Diet:</label>
         <select id="diet" value={diet} onChange={(e) => setDiet(e.target.value)}>
           <option value="">Any</option>
+          <option value="ketogenic">Keto</option>
           <option value="vegetarian">Vegetarian</option>
           <option value="vegan">Vegan</option>
+          <option value="pescetarian">Pescetarian</option>
+          <option value="paleo">Paleo</option>
+          <option value="primal">Primal</option>
+          <option value="whole30">Whole30</option>
           <option value="gluten free">Gluten-Free</option>
         </select>
 
@@ -146,11 +151,11 @@ const getRandomTip = () => {
         <button type="submit">Search</button>
       </form>
       
-{!hasSearched && recipes.length === 0 && (
-  <>
-      <h2>⭐ Popular & Recommended Recipes</h2>
-      <div className="recipes-grid">
-        {RecommendedRecipes.map((recipe) => (
+    {!hasSearched && recipes.length === 0 && (
+      <>
+        <h2>⭐ Popular & Recommended Recipes</h2>
+        <div className="recipes-grid">
+          {RecommendedRecipes.map((recipe) => (
           <div className="recipe-card" key={recipe.id}>
             <h3>{recipe.title}</h3>
             {recipe.image && <img src={recipe.image} alt={recipe.title} />}
@@ -166,10 +171,10 @@ const getRandomTip = () => {
               View Recipe →
             </a>
           </div>
-       ))}
+        ))}
       </div>
-  </>
-)}
+    </>
+  )}
       {loading && <p>⏳ Loading recipes...</p>}
       {error && <p style={{ color: "red" }}>⚠️ {error}</p>}
       {hasSearched && !loading && recipes.length === 0 && !error && (
