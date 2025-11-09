@@ -1,8 +1,11 @@
-from datetime import datetime, timezone, timedelta
 import os, secrets, ssl, smtplib, traceback, hashlib
+from datetime import datetime, timezone, timedelta
 from email.message import EmailMessage
-from flask import session, request
+from flask import session, request, url_for, abort, current_app
 from werkzeug.utils import secure_filename
+from werkzeug.security import generate_password_hash, check_password_hash
+from pathlib import Path
+from bson.objectid import ObjectId
 
 RESET_TTL = timedelta(hours=2)
 RECOVERY_TTL = timedelta(minutes=15)
@@ -69,4 +72,4 @@ def send_real_email(to_email: str, subject: str, body: str):
 
 def allowed(filename: str) -> bool:
     _, ext = os.path.splitext(filename.lower())
-    return ext in ALLOWED_EXTS
+    return ext in current_app.config.get("ALLOWED_EXTS", {".png", ".jpg", ".jpeg", ".gif"})
