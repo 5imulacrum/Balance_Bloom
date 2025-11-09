@@ -1,14 +1,16 @@
 import os
 from pathlib import Path
-from dotenv import load_dotenv
+#from dotenv import load_dotenv
+from datetime import timedelta
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-_dotenv_path = BASE_DIR / ".env"
-load_dotenv(_dotenv_path)
+REACT_BUILD_DIR = os.path.join(BASE_DIR, "balance_bloom", "Recipe_React", "build")
 
-def load_config(app, config_object=None):
-    # minimal / direct env-based config kept from your app.py
-    app.secret_key = os.getenv("FLASK_SECRET", "BLOOM")
-    app.config["REACT_BUILD_DIR"] = str(BASE_DIR / "Recipe_React" / "build")
-    app.config["STARTING_FLASK"] = str(BASE_DIR)
-    app.config["MONGO_URI"] = os.getenv("MONGO_URI")
+class Config:
+    SECRET_KEY = os.getenv("FLASK_SECRET", "BLOOM")
+    MONGO_URI = os.getenv("MONGO_URI")
+    REACT_BUILD_DIR = REACT_BUILD_DIR
+    RESET_TTL = timedelta(hours=2)
+    RECOVERY_TTL = timedelta(minutes=15)
+    RECOVERY_SEND_COOLDOWN = timedelta(seconds=60)
+    ALLOWED_EXTS = {".png", ".jpg", ".jpeg", ".gif"}
