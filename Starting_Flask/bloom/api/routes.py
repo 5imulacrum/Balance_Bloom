@@ -1,4 +1,5 @@
 from flask import Blueprint, request, jsonify, current_app
+import os
 import requests
 
 api_bp = Blueprint("api", __name__, url_prefix="/api")
