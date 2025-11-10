@@ -1,6 +1,8 @@
 #PART OF NEW RESTRUCTURING FILES.
-from app import create_app
+from bloom import create_app
+from bloom.config import Config
+import os
 
-app = create_app()
+app = create_app(Config)
 if __name__ == '__main__':
     app.run(debug=True)
