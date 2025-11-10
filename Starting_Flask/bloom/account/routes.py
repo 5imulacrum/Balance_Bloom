@@ -49,21 +49,26 @@ def account_update_avatar():
     if not uid:
         flash("Please log in first.", "error")
         return redirect(url_for("auth.login"))
+    
     if not check_csrf():
         abort(400)
+
     file = request.files.get("avatar")
     if not file or file.filename == "":
         flash("Please choose an image.", "error")
         return redirect(url_for("account.account"))
+    
     if not allowed(file.filename):
         flash("Unsupported file type.", "error")
         return redirect(url_for("account.account"))
+    
     ext = Path(file.filename).suffix.lower()
     filename = f"{uid}_{uuid.uuid4().hex}{ext}"
     rel_posix = Path("uploads") / "avatars" / secure_filename(filename)
     abs_path = Path(current_app.static_folder) / rel_posix
     abs_path.parent.mkdir(parents=True, exist_ok=True)
     file.save(str(abs_path))
+
     users().update_one(
         {"_id": uid},
         {"$set": {"avatar_url": url_for("static", filename=rel_posix.as_posix())},
