@@ -72,6 +72,45 @@ def account_update_avatar():
     flash("Profile image updated!", "success")
     return redirect(url_for("account.account"))
 
+@account_bp.post("/account/password", endpoint="account_update_password")
+def account_update_password():
+    uid = current_user_id()
+    if not uid:
+        flash("Please log in first.", "error")
+        return redirect(url_for("auth.login"))
+
+    # CSRF check
+    if not check_csrf():
+        abort(400)
+
+    user = get_user_by_id(uid)
+    if not user:
+        flash("User not found.", "error")
+        return redirect(url_for("auth.login"))
+
+    current_password = (request.form.get("current_password") or "").strip()
+    new_password     = (request.form.get("new_password") or "").strip()
+    confirm_password = (request.form.get("confirm_password") or "").strip()
+
+    if not (current_password and new_password and confirm_password):
+        flash("Please fill out all password fields.", "error")
+        return redirect(url_for("account.account"))
+
+    if new_password != confirm_password:
+        flash("New passwords do not match.", "error")
+        return redirect(url_for("account.account"))
+
+    pwd_hash = user.get("password_hash")
+    if not pwd_hash or not check_password_hash(pwd_hash, current_password):
+        flash("Current password is incorrect.", "error")
+        return redirect(url_for("account.account"))
+
+    # persist new password
+    users().update_one({"_id": user["_id"]}, {"$set": {"password_hash": generate_password_hash(new_password)}})
+
+    flash("Password updated.", "success")
+    return redirect(url_for("account.account"))
+
 @account_bp.post("/account/logout")
 def account_logout():
     session.clear()
@@ -86,7 +125,7 @@ def account_deactivate():
         return redirect(url_for("auth.login"))
     users().update_one({"_id": uid}, {"$set": {"deactivated": True}})
     session.clear()
-    flash("Account deactivated. We're sorry to see you go.", "success")
+    flash("Account deactivated. We're sorry to see you go. 💔🥺", "success")
     return redirect(url_for("main.home"))
 
 #SETTINGS
