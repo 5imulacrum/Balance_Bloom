@@ -6,6 +6,7 @@ from werkzeug.utils import secure_filename
 from werkzeug.security import generate_password_hash, check_password_hash
 from pathlib import Path
 from bson.objectid import ObjectId
+from .extensions import db
 
 RESET_TTL = timedelta(hours=2)
 RECOVERY_TTL = timedelta(minutes=15)
@@ -19,6 +20,25 @@ def current_user_id():
         return ObjectId(uid) if uid else None
     except Exception:
         return None
+
+def _users_collection():
+    return db["users"]
+
+def get_user_by_id(uid):
+    """Accept either str or ObjectId. Return user dict or None."""
+    if uid is None:
+        return None
+    try:
+        oid = uid if isinstance(uid, ObjectId) else ObjectId(uid)
+    except Exception:
+        # if uid is already some other form your app uses, adjust accordingly
+        oid = uid
+    return _users_collection().find_one({"_id": oid})
+
+def get_user_by_email(email):
+    if not email:
+        return None
+    return _users_collection().find_one({"email": email})
 
 def humanize(dt):
     if not dt:

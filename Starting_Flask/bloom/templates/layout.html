@@ -16,7 +16,7 @@
       <h1 class="logo">Balance Bloom</h1>
       <nav>
         <ul class="menu">
-          <li><a href="{{ url_for('home') }}">Home</a></li>
+          <li><a href="{{ url_for('main.home') }}">Home</a></li>
 
           <button id="moreOptions"
                 class="nav__options"
@@ -26,20 +26,20 @@
                 aria-label="More options">☰</button>
 
           <div id="moreMenu" class="nav__menu" role="menu">
-          <a role="menuitem" href="{{ url_for('about') }}">About</a>
-          <a role="menuitem" href="{{ url_for('cycle') }}">Cycle Tracker</a>
-          <a role="menuitem" href="{{ url_for('faq') }}">FAQ</a>
-          <a href="{{ url_for('journal') }}">Mood Journal</a>
+          <a role="menuitem" href="{{ url_for('main.about') }}">About</a>
+          <a role="menuitem" href="{{ url_for('cycle.cycle') }}">Cycle Tracker</a>
+          <a role="menuitem" href="{{ url_for('main.faq') }}">FAQ</a>
+          <a href="{{ url_for('journal.journal') }}">Mood Journal</a>
           <a href="/recipe" class="btn">🍴 Open Recipe App</a>
-          <a role="menuitem" href="{{ url_for('settings') }}">Settings</a>
+          <a role="menuitem" href="{{ url_for('account.settings') }}">Settings</a>
           
           {% if user %}
             <a href="#" class="nav-link" data-logout role="menuitem">Log out</a>
-            <form id="logoutForm" action="{{ url_for('account_logout') }}" method="post" hidden>
+            <form id="logoutForm" action="{{ url_for('account.account_logout') }}" method="post" hidden>
               <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
             </form>
           {% else %}
-            <a role="menuitem" href="{{ url_for('login') }}"
+            <a role="menuitem" href="{{ url_for('auth.login') }}"
               data-open="loginPopup">Log In</a>
           {% endif %}
           
@@ -48,7 +48,7 @@
       </nav>
 
       {% if user %}
-        <a href="{{ url_for('account') }}" class="header-avatar" aria-label="Account">
+        <a href="{{ url_for('account.account') }}" class="header-avatar" aria-label="Account">
           <img src="{{ avatar_url_header }}"
            data-fallback="{{ url_for('static', filename='img/account-placeholder-image.png') }}"
            alt="Account"
@@ -82,7 +82,7 @@
         </div>
 
         <div class="login-body">
-          <form class="login-form" action="{{ url_for('login') }}" method="post" novalidate>
+          <form class="login-form" action="{{ url_for('auth.login') }}" method="post" novalidate>
             <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
 
             <div class="field">
@@ -101,7 +101,7 @@
             </div>
 
             <div class="login-links">
-              <a class="login-link" href="{{ url_for('signup') }}">Create account</a>
+              <a class="login-link" href="{{ url_for('auth.signup') }}">Create account</a>
               <span>|</span>
               <a class="login-link" href="#" data-open="forgotPasswordPopup">Forgot password?</a>
               <span>|</span>
