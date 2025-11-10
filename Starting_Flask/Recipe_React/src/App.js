@@ -129,14 +129,15 @@ function RecipeRecommendation() {
         <label htmlFor="diet">Diet:</label>
         <select id="diet" value={diet} onChange={(e) => setDiet(e.target.value)}>
           <option value="">Any</option>
+          <option value="gluten free">Gluten Free</option>
           <option value="ketogenic">Keto</option>
           <option value="vegetarian">Vegetarian</option>
           <option value="vegan">Vegan</option>
           <option value="pescetarian">Pescetarian</option>
           <option value="paleo">Paleo</option>
           <option value="primal">Primal</option>
+          <option value="low fodmap">Low FODMAP</option>
           <option value="whole30">Whole30</option>
-          <option value="gluten free">Gluten-Free</option>
         </select>
 
         <label htmlFor="time">Max Prep Time:</label>
