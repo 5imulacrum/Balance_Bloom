@@ -3,6 +3,7 @@
 from flask import Flask
 from .config import Config
 from .extensions import init_extensions
+from .utils import current_user_id, get_user_by_id
 from .auth.routes import auth_bp
 from .account.routes import account_bp
 from .journal.routes import journal_bp
@@ -20,6 +21,13 @@ def create_app(config_object=None):
 
     app.config.from_object(config_object or Config)
     init_extensions(app)
+    @app.context_processor
+    def inject_user():
+        uid = current_user_id()
+        if not uid:
+            return {"user": None}
+        user = get_user_by_id(uid)
+        return {"user": user}
     #init_db_collections(app)
 
     #registering blueprints.
