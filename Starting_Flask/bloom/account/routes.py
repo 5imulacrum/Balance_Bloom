@@ -15,7 +15,7 @@ def users():
     return get_db()["users"]
 
 def cycle_entries():
-    return get_db["Cycle_Tracker"]["Cycle_entry"]
+    return get_db()["Cycle_Tracker"]["Cycle_entry"]
 
 @account_bp.route("/account", methods=["GET"])
 def account():
