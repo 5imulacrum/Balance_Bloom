@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session, send_from_directory, abort, current_app
-from ..extensions import db
+from ..extensions import get_db
 from ..utils import current_user_id, get_csrf_token, check_csrf, humanize, allowed, get_user_by_id, get_user_by_email
 from werkzeug.utils import secure_filename
 from pathlib import Path
@@ -8,8 +8,11 @@ from werkzeug.security import generate_password_hash, check_password_hash
 
 account_bp = Blueprint("account", __name__, url_prefix="")
 
-users = lambda: db["users"]
-cycle_entries = lambda: db["Cycle_Tracker"]["Cycle_entry"]
+def users():
+    return get_db()["users"]
+
+def cycle_entries():
+    return get_db["Cycle_Tracker"]["Cycle_entry"]
 
 @account_bp.route("/account", methods=["GET"])
 def account():

@@ -6,7 +6,7 @@ from werkzeug.utils import secure_filename
 from werkzeug.security import generate_password_hash, check_password_hash
 from pathlib import Path
 from bson.objectid import ObjectId
-from .extensions import db
+from .extensions import get_db
 
 RESET_TTL = timedelta(hours=2)
 RECOVERY_TTL = timedelta(minutes=15)
@@ -22,7 +22,7 @@ def current_user_id():
         return None
 
 def _users_collection():
-    return db["users"]
+    return get_db()["users"]
 
 def get_user_by_id(uid):
     """Accept either str or ObjectId. Return user dict or None."""

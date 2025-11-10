@@ -1,11 +1,12 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash
 from datetime import datetime, timezone, time, timedelta
 from ..utils import current_user_id
-from ..extensions import db
+from ..extensions import get_db
 
 journal_bp = Blueprint("journal", __name__, url_prefix="")
 
-collection = lambda: db["Journal_entry"]
+def collection():
+    return get_db()["Journal_entry"]
 
 mood_to_file = {
     "great": "emotion1.png",

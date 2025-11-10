@@ -1,14 +1,15 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session, jsonify
 from bson.objectid import ObjectId
 from datetime import datetime, timezone
-from ..extensions import db
+from ..extensions import get_db
 from ..utils import (get_csrf_token, _make_reset_token, _hash_token, _now_utc,
                      send_real_email, humanize, current_user_id)
 from werkzeug.security import generate_password_hash, check_password_hash
 
 auth_bp = Blueprint("auth", __name__, url_prefix="")
 
-users = lambda: db["users"]
+def users():
+    return get_db()["users"]
 
 @auth_bp.route("/sign-up", methods=["GET","POST"])
 def signup():
@@ -50,10 +51,28 @@ def login():
     if request.method == "POST":
         email = request.form.get("email","").lower().strip()
         password = request.form.get("password","")
+
+        if not email or not password:
+            flash("Please provide both email and password.", "error")
+            return redirect(url_for("auth.login"))
+        
         user = users().find_one({"email": email, "deactivated": {"$ne": True}})
-        if not user or not check_password_hash(user["password_hash"], password):
+        if not user:
+            flash("No account found for that email.", "error")
+            return redirect(url_for("auth.login"))
+        
+        #Ensure password hash exists
+        pwd_hash = user.get("password_hash")
+        if not pwd_hash:
+            flash("Account has no password set. Contact support.", "error")
+            return redirect(url_for("auth.login"))
+        
+        #Verify password
+        if not check_password_hash(pwd_hash, password):
             flash("Invalid email or password.", "error")
             return redirect(url_for("auth.login"))
+        
+        #Successful login
         session["user_id"] = str(user["_id"])
         users().update_one({"_id": user["_id"]}, {"$set": {"last_login_at": datetime.now(timezone.utc)}})
         flash("Logged in.", "success")

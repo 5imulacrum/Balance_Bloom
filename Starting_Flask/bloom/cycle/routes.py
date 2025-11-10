@@ -1,12 +1,13 @@
 from flask import Blueprint, request, jsonify, render_template, redirect, url_for, flash
 from datetime import datetime, timezone
 from ..utils import current_user_id
-from ..extensions import db
+from ..extensions import get_db
 from bson.objectid import ObjectId
 
 cycle_bp = Blueprint("cycle", __name__, url_prefix="")
 
-cycle_entries = lambda: db["Cycle_entry"]
+def cycle_entries():
+        return get_db()["Cycle_entry"]
 
 @cycle_bp.route("/cycle", methods=["GET"])
 def cycle():
