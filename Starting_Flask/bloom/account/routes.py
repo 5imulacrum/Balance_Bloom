@@ -1,8 +1,11 @@
-from flask import Blueprint, render_template, request, redirect, url_for, flash, session, send_from_directory, abort, current_app
+from flask import Blueprint, render_template, request, redirect, url_for, flash, session, jsonify, abort, current_app
 from ..extensions import get_db
-from ..utils import current_user_id, get_csrf_token, check_csrf, humanize, allowed, get_user_by_id, get_user_by_email
+from ..utils import (current_user_id, get_csrf_token, check_csrf, humanize, 
+                     allowed, _hash_token, _now_utc, send_real_email,
+                     get_user_by_id, get_user_by_email)
 from werkzeug.utils import secure_filename
 from pathlib import Path
+from bson.objectid import ObjectId
 import uuid
 from werkzeug.security import generate_password_hash, check_password_hash
 
@@ -33,12 +36,14 @@ def account_update_profile():
     if not uid:
         flash("Please log in first.", "error")
         return redirect(url_for("auth.login"))
+    
     user = users().find_one({"_id": uid})
     display_name = (request.form.get("display_name") or "").strip()
     bio = (request.form.get("bio") or "").strip()
     if not display_name:
         flash("Display name cannot be empty.", "error")
         return redirect(url_for("account.account"))
+    
     users().update_one({"_id": user["_id"]}, {"$set": {"display_name": display_name, "bio": bio}})
     flash("Profile updated.", "success")
     return redirect(url_for("account.account"))
@@ -132,6 +137,107 @@ def account_deactivate():
     session.clear()
     flash("Account deactivated. We're sorry to see you go. 💔🥺", "success")
     return redirect(url_for("main.home"))
+
+@account_bp.post("/verify-recovery-code")
+def verify_recovery_code():
+    uid = current_user_id()
+    if not uid:
+        return jsonify({"verified": False, "message": "auth required"}), 401
+    data = request.get_json(silent=True) or request.form or {}
+    email = (data.get("email") or "").strip().lower()
+    code = (data.get("code") or "").strip()
+    if not email or not code:
+        return jsonify({"verified": False, "message": "Missing email or code"}), 400
+    user = get_user_by_id(uid)
+    if not user:
+        return jsonify({"verified": False, "message": "User not found"}), 404
+    pending_email = (user.get("recovery_email_pending") or "").strip().lower()
+    if pending_email != email:
+        return jsonify({"verified": False, "message": "No pending verification for that email"}), 400
+    code_hash = user.get("recovery_code_hash")
+    expires = user.get("recovery_code_expires")
+    now = _now_utc()
+    if not code_hash or not expires or (expires < now):
+        return jsonify({"verified": False, "message": "Code expired or not found"}), 400
+    if _hash_token(code) != code_hash:
+        return jsonify({"verified": False, "message": "Invalid code"}), 400
+    verified_at = now
+    filter_primary = {"_id": user.get("_id")}
+    update_spec = {
+        "$set": {
+            "recovery_email": pending_email,
+            "recovery_email_verified_at": verified_at
+        },
+        "$unset": {
+            "recovery_email_pending": "",
+            "recovery_code_hash": "",
+            "recovery_code_expires": "",
+            "recovery_code_sent_at": ""
+        }
+    }
+    res = users().update_one(filter_primary, update_spec)
+    if getattr(res, "matched_count", 0) == 0:
+        try:
+            fallback_id = ObjectId(str(user.get("_id")))
+            res = users().update_one({"_id": fallback_id}, update_spec)
+        except Exception:
+            pass
+    # notify account email if present
+    account_email = user.get("email")
+    try:
+        if account_email:
+            subject = "Recovery email added to your Balance Bloom account"
+            body = f"""Hello {user.get('display_name') or ''},
+
+The email address {pending_email} was verified and added to your Balance Bloom account.
+
+If you did not perform this action, secure your account immediately.
+"""
+            send_real_email(to_email=account_email, subject=subject, body=body)
+    except Exception:
+        print("[WARNING] failed to send recovery notification email")
+    if getattr(res, "matched_count", 0) > 0:
+        return jsonify({"verified": True})
+    else:
+        return jsonify({"verified": False, "message": "DB update failed"}), 500
+
+@account_bp.post("/account/save-recovery")
+def account_save_recovery():
+    uid = current_user_id()
+    if not uid:
+        flash("Please log in first.", "error")
+        return redirect(url_for("auth.login"))
+    
+    if not check_csrf():
+        abort(400)
+
+    email = (request.form.get("recovery_email") or "").strip().lower()
+    if not email:
+        flash("Please enter a recovery email.", "error")
+        return redirect(url_for("account.account"))
+    
+    user = get_user_by_id(uid)
+    if not user:
+        flash("User not found.", "error")
+        return redirect(url_for("account.account"))
+    
+    if (user.get("email") or "").strip().lower() == email:
+        flash("Recovery email can't match your account email.", "error")
+        return redirect(url_for("account.account"))
+    
+    verified_at = user.get("recovery_email_verified_at")
+    verified_email = (user.get("recovery_email") or "").strip().lower()
+    if not verified_at or verified_email != email:
+        flash("That recovery email is not verified. Please verify it first.", "error")
+        return redirect(url_for("account.account"))
+    
+    users().update_one({"_id": user["_id"]}, {"$set": {
+        "recovery_email": email,
+        "recovery_email_verified_at": verified_at
+    }})
+
+    flash("Recovery email saved.", "success")
+    return redirect(url_for("account.account"))
 
 #SETTINGS
 @account_bp.route("/settings", methods=['GET', 'POST'])
