@@ -15,7 +15,7 @@ def api_recipes():
         api_key = os.environ.get("SPOONACULAR_KEY")
     if not api_key:
         return jsonify({"error": "Missing API key"}), 500
-    url = f"https://api.spoonacular.com/recipes/complexSearch?number=6&addRecipeInformation=true&addRecipeNutrition=true&apiKey={api_key}"
+    url = f"https://api.spoonacular.com/recipes/complexSearch?number=12&addRecipeInformation=true&addRecipeNutrition=true&sort=random&apiKey={api_key}"
     if diet:
         url += f"&diet={diet}"
     if time:
