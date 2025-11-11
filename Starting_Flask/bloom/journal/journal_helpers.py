@@ -35,7 +35,8 @@ class JournalLogic:
 
     # adds new entry based on user input
     def create_entry(self, user_id, title, content, mood):
-        if self.db.get_daily_entry(user_id):
+        existing_entry = self.db.get_daily_entry(user_id)
+        if existing_entry:
             raise ValueError("Entry for today already exists")
         now = datetime.now(timezone.utc)
         entry = {
@@ -46,11 +47,11 @@ class JournalLogic:
             "last_edit": now,
             "mood": mood.strip()
         }
-        self.repo.create_entry(entry)
+        self.db.create_entry(entry)
 
     # updates existing daily entry baised on user input
     def update_daily_entry(self, user_id, title, content, mood):
-        self.repo.update_today_entry(user_id, {
+        self.db.update_daily_entry(user_id, {
             "title": title.strip(),
             "content": content.strip(),
             "last_edit": datetime.now(timezone.utc),
@@ -59,4 +60,4 @@ class JournalLogic:
     
     # deletes a daily entry
     def delete_daily_entry(self,user_id):
-        self.repo.delete_today_entry(user_id)
+        self.db.delete_daily_entry(user_id)

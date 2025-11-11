@@ -48,6 +48,11 @@ def create_new_entry():
         flash("Please log in first.", "error")
         return redirect(url_for("auth.login"))
     
+    existing_entry = service.get_daily_entry(uid)
+    if existing_entry:
+        flash("You already created a journal entry for today.", "warning")
+        return redirect(url_for("journal.journal"))
+    
     if request.method == "POST":
         action = request.form.get("action")
         if action == "cancel":
@@ -56,7 +61,7 @@ def create_new_entry():
             service.create_entry(uid, request.form.get("title",""), request.form.get("content",""),request.form.get("mood",""))
             flash("New entry created.")
         except ValueError as e:
-            flash(str(e))
+            flash(str(e), "error")
         return redirect(url_for("journal.journal"))
     
     return render_template("journal_add_entry.html", show_button=False)
@@ -81,7 +86,7 @@ def edit_entry():
         if action == "cancel":
             return redirect(url_for("journal.journal"))
         
-        service.update_today_entry(uid, request.form.get("title",""), request.form.get("content",""), request.form.get("mood",""))
+        service.update_daily_entry(uid, request.form.get("title",""), request.form.get("content",""), request.form.get("mood",""))
         return redirect(url_for("journal.journal"))
     
     return render_template("journal_add_entry.html",
