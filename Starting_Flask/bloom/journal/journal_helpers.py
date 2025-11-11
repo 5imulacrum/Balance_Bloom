@@ -1,6 +1,7 @@
 from datetime import datetime, timezone
 from .db_helpers import JournalDB
 
+# map for the mood selection
 mood_to_file = {
     "great": "emotion1.png",
     "alright": "emotion2.png",
@@ -9,9 +10,11 @@ mood_to_file = {
     "bad": "emotion5.png"
 }
 class JournalLogic:
+    # 
     def __init__(self, db: JournalDB):
         self.db = db
     
+    # creates a dictionary for the journal entry
     def format_entry(self,entry):
         if not entry:
             return None
@@ -24,11 +27,13 @@ class JournalLogic:
             "created_at": entry.get("created_at").isoformat() if entry.get("created_at") else "",
             "last_edit": entry.get("last_edit").isoformat() if entry.get("last_edit") else ""
         }
-
+    
+    # retrives the daily entry and formats it 
     def get_daily_entry(self,user_id):
         entry = self.db.get_daily_entry(user_id)
         return self.format_entry(entry)
 
+    # adds new entry based on user input
     def create_entry(self, user_id, title, content, mood):
         if self.db.get_daily_entry(user_id):
             raise ValueError("Entry for today already exists")
@@ -42,6 +47,8 @@ class JournalLogic:
             "mood": mood.strip()
         }
         self.repo.create_entry(entry)
+
+    # updates existing daily entry baised on user input
     def update_daily_entry(self, user_id, title, content, mood):
         self.repo.update_today_entry(user_id, {
             "title": title.strip(),
@@ -50,5 +57,6 @@ class JournalLogic:
             "mood": mood.strip()
         })
     
+    # deletes a daily entry
     def delete_daily_entry(self,user_id):
         self.repo.delete_today_entry(user_id)
