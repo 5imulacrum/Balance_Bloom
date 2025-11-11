@@ -1,11 +1,14 @@
 # This is all functionality relating to the Journal Database
 from datetime import datetime, timezone, time, timedelta
 from bson.objectid import ObjectId
-from ..extensions import get_db
+from bloom.extensions import get_db
 
 class JournalDB:
-    def __init__(self):
-        self._collection = get_db()["Journal_entry"]
+    
+    @property
+    def _collection(self):
+        # Dynamically fetch MongoDB collection from Flask context
+        return get_db()["Journal_entry"]
 
     # checks userID to make sure that it is valid and that the user has an id
     def user_filter(self,user_id):
