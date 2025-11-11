@@ -1,5 +1,6 @@
-from flask import Blueprint, render_template, send_from_directory, current_app, url_for
+from flask import Blueprint, render_template, send_from_directory, current_app, url_for, abort
 from ..utils import current_user_id
+from pathlib import Path
 import os
 
 main_bp = Blueprint("main", __name__, url_prefix="")
@@ -40,4 +41,14 @@ def logo192():
 @main_bp.route("/recipe", defaults={"path": ""})
 @main_bp.route("/recipe/<path:path>")
 def serve_react(path):
-    return send_from_directory(current_app.config["REACT_BUILD_DIR"], "index.html")
+    build_dir = Path(current_app.static_folder) / "recipe_react"
+    if not build_dir.exists():
+        abort(404, f"Recipe build not found at {build_dir}")
+    if path:
+        candidate = build_dir / path
+        if candidate.exists() and candidate.is_file():
+            return send_from_directory(build_dir, path)
+    index = build_dir / "index.html"
+    if index.exists():
+        return send_from_directory(build_dir, "index.html")
+    abort(404, "index.html not found")

@@ -102,9 +102,7 @@ const getRandomTip = () => {
 
     try {
       // 🌐 Direct call to Spoonacular API
-      const url = `http://localhost:5000/api/recipes?addRecipeNutrition=true${
-      diet ? `&diet=${encodeURIComponent(diet)}` : ""
-      }${time ? `&maxReadyTime=${encodeURIComponent(time)}` : ""}`;
+      const url = `/api/recipe?addRecipeNutrition=true${diet ? `&diet=${encodeURIComponent(diet)}` : ""}${time ? `&maxReadyTime=${encodeURIComponent(time)}` : ""}`;
 
         // ⚡ Fetch directly
         const response = await fetch(url);
