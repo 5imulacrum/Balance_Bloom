@@ -51,7 +51,7 @@ export const RecommendedRecipes = [
 
 // FIX: Added 'export' here
 export const cookingTips = [
-  "Always preheat your oven for even cooking.",
+  "Always heat your oven for even cooking.",
   "Use a sharp knife — it’s safer and more efficient.",
   "Don’t overcrowd your pan — food browns better with space.",
   "Let cooked meat rest before cutting to retain juices.",
