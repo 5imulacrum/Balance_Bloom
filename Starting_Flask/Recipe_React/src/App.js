@@ -4,9 +4,6 @@ import "./index.css"; // Assuming this is your main CSS
 // Import Data
 import { RecommendedRecipes } from "./data/constants";
 
-// Import Custom Hook
-import { useRecipeSearch } from "./hooks/useRecipeSearch";
-
 // Import Components
 import FoodPyramid from "./components/FoodPyramid";
 import RecipeSearchForm from "./components/RecipeSearchForm";
@@ -17,9 +14,10 @@ import TipOfTheDay from "./components/TipOfTheDay";
 function App() {
   // State for favorites (shared between lists)
   const [favorites, setFavorites] = useState([]);
-
-  // All API logic is now in this hook
-  const { recipes, loading, error, hasSearched, searchRecipes } = useRecipeSearch();
+  const [recipes, setRecipes] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [hasSearched, setHasSearched] = useState(false);
 
   // Favorite logic stays here, as it's shared state
   const toggleFavorite = (recipe) => {
@@ -34,8 +32,7 @@ function App() {
   const showPopular = !hasSearched && recipes.length === 0;
   const showSearchResults = hasSearched && recipes.length > 0;
 
-  const handleSearch = async (e) => {
-    e.preventDefault();
+  const searchRecipes = async (diet, time) => {
     setHasSearched(true);
     setLoading(true);
     setError("");
