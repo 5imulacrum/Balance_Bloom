@@ -6,7 +6,7 @@ import {
     displayCalendar
 } from "./ct_ui.js";
 
-import { calcOvulationDays } from "./ct_fertility.js";
+import { calcFertileDays, calcOvulationDays } from "./ct_fertility.js";
 
 // DOM elements that will be manipulated throughout the program
 const projectionEL = document.querySelector('.projected_date');
@@ -25,7 +25,7 @@ let predictedStart = null; // temporarily holds predicted start dates
 let periodLength = 4; // default value = 4 but can be changed
 let cycleLength = 28; // default value = 28 but can be changed
 
-let periodTracking = true; // NEW: boolean that will connect to the database soon
+//let periodTracking = true; // NEW: boolean that will connect to the database soon
 let fertilityTracking = true; // NEW: boolean that will connect to the database soon
 
 window.addEventListener("DOMContentLoaded", async () => {
@@ -56,7 +56,11 @@ window.addEventListener("DOMContentLoaded", async () => {
 
         if (fertilityTracking == true) {
             ovulationDays = calcOvulationDays(cycleLength, predictedStart);
-        } else { ovulationDays = []; }
+            fertileDays = calcFertileDays(cycleLength);
+        } else { 
+            ovulationDays = [];
+            fertileDays = [];
+        }
 
         // re-renders the calendar with fetched data
         displayCalendar();

@@ -2,9 +2,7 @@
 
 import {
     expStartDates, expEndDates, expCycleDays, predCycleDays,
-    predictedStart,
-    periodLength, cycleLength,
-    sortDates, updateSummary, handleToggle
+    handleToggle
 } from "./ct_logic.js";
 
 // DOM elements that will be manipulated throughout the program
