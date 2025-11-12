@@ -6,6 +6,8 @@ import {
     displayCalendar
 } from "./ct_ui.js";
 
+import { calcFertileDays, calcOvulationDays } from "./ct_fertility.js";
+
 // DOM elements that will be manipulated throughout the program
 const projectionEL = document.querySelector('.projected_date');
 const countdownEL = document.querySelector('.days_countdown');
@@ -14,12 +16,17 @@ let expStartDates = []; // stores marked start dates
 let expEndDates = []; // stores marked end dates
 let expCycleDays = []; // stores period dates from start to finish
 let predCycleDays = []; // stores predicted dates locally based off last start date
+let ovulationDays = []; // NEW: stores predicted ovulation dates locally
+let fertileDays = []; // NEW: stores fertile dates locally
 
 let cycleStart = null; // temporarily holds marked start dates
 let predictedStart = null; // temporarily holds predicted start dates
 
 let periodLength = 4; // default value = 4 but can be changed
 let cycleLength = 28; // default value = 28 but can be changed
+
+//let periodTracking = true; // NEW: boolean that will connect to the database soon
+let fertilityTracking = true; // NEW: boolean that will connect to the database soon
 
 window.addEventListener("DOMContentLoaded", async () => {
     displayCalendar(); // always renders calendar first regardless of database values
@@ -46,6 +53,14 @@ window.addEventListener("DOMContentLoaded", async () => {
 
         if (data.period_length) periodLength = data.period_length;
         if (data.cycle_length) cycleLength = data.cycle_length;
+
+        if (fertilityTracking == true) {
+            ovulationDays = calcOvulationDays(cycleLength, predictedStart);
+            fertileDays = calcFertileDays(cycleLength);
+        } else { 
+            ovulationDays = [];
+            fertileDays = [];
+        }
 
         // re-renders the calendar with fetched data
         displayCalendar();
@@ -219,7 +234,7 @@ function markPrediction() {
     for (let cycle = 0; cycle < 12; cycle++) { // 12 months for now
         // compute start date for this cycle
         const cycleStart = new Date(predictedStart);
-        cycleStart.setDate(cycleStart.getDate() + cycle * cycleLength);
+        cycleStart.setDate(cycleStart.getDate() + cycle * (cycleLength - 1));
 
         // generate all period days for this cycle
         for (let p = 0; p < periodLength; p++) {
