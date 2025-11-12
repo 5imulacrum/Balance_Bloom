@@ -263,6 +263,8 @@ def settings():
     except Exception:
         user_period = None
 
+    bg_theme = user.get("pref_theme", "") if user else ""
+
     if request.method == "POST":
         # Get form data, use safe parsing for ints
         username = request.form.get("username", "").strip()
@@ -274,7 +276,13 @@ def settings():
         confirm_password = request.form.get("confirm_password", "")
         notifications = bool(request.form.get("notifications"))
         period_tracking = bool(request.form.get("period"))
+        bg_theme = request.form.get("pref_theme", "")
 
+        #Sets to default if nothing is saved for the user.
+        bg_theme = request.form.get("pref_theme")
+        if not bg_theme:
+            bg_theme = "system"
+        
         def safe_int(val, default=None):
             try:
                 return int(val) if val not in (None, "") else default
@@ -320,6 +328,7 @@ def settings():
         # Update preferences
         updates["notifications_enabled"] = notifications
         updates["track_period_data"] = period_tracking
+        updates["pref_theme"] = bg_theme
 
         # Update period related info
         if cycle_length is not None:
@@ -342,4 +351,4 @@ def settings():
 
         return redirect(url_for("account.settings"))
 
-    return render_template("settings.html", user_period=user_period)
+    return render_template("settings.html", user_period=user_period, current_theme=bg_theme, user=user)
