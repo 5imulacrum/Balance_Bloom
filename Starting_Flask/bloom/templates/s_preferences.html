@@ -1,14 +1,10 @@
-{# bloom/templates/_preferences.html #}
+{# bloom/templates/s_preferences.html #}
 <div id="preferences-panel">
-  <h2>UI Preferences</h2>
-
-  <form method="post" action="{{ url_for('account.settings') }}">
-    <div class="form-row">
-      <label for="theme-select">Theme</label>
-      <select id="theme-select" name="theme">
-        <option value="light" {% if current_theme == 'light' %}selected{% endif %}>Light</option>
-        <option value="dark" {% if current_theme == 'dark' %}selected{% endif %}>Dark</option>
-      </select>
-    </div>
-  </form>
+<div class="form-row">
+    <label for="theme-select">⭐ Theme Preferences</label>
+    <select id="theme-select" name="pref_theme">
+    <option value="light" {% if current_theme == 'light' %}selected{% endif %}>Light</option>
+    <option value="dark" {% if current_theme == 'dark' %}selected{% endif %}>Dark</option>
+    </select>
+</div>
 </div>
