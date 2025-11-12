@@ -86,18 +86,6 @@ def account_update_avatar():
     flash("Profile image updated!", "success")
     return redirect(url_for("account.account"))
 
-@account_bp.context_processor
-def inject_globals():
-    user = get_user_by_id(current_user_id())
-    placeholder = url_for("static", filename="img/account-placeholder-image.png")
-
-    avatar_url_header = placeholder
-    if user and user.get("avatar_url"):
-        v = user.get("avatar_version", 0)
-        avatar_url_header = f'{user["avatar_url"]}?v={v}'
-
-    return {"user": user, "avatar_url_header": avatar_url_header}
-
 @account_bp.post("/account/password", endpoint="account_update_password")
 def account_update_password():
     uid = current_user_id()
