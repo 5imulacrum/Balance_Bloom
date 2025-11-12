@@ -263,6 +263,8 @@ def settings():
     except Exception:
         user_period = None
 
+    bg_theme = user.get("pref_theme", "") if user else ""
+
     if request.method == "POST":
         # Get form data, use safe parsing for ints
         username = request.form.get("username", "").strip()
@@ -344,5 +346,4 @@ def settings():
 
         return redirect(url_for("account.settings"))
 
-    bg_theme = user.get("pref_theme", "") if user else ""
     return render_template("settings.html", user_period=user_period, current_theme=bg_theme, user=user)
