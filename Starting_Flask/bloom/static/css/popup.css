@@ -171,7 +171,7 @@
     margin: 4px auto 6px auto;
 }
 
-.login-brand_title{
+.login-brand__title{
     margin: 0 0 4px;
     font-size: 1.6em;
     font-family: "Pacifico", cursive;
@@ -180,9 +180,9 @@
     color: #fff;
 }
 
-.login-brand_subtitle{
+.login-brand__subtitle{
     margin: 0;
-    font-size: 0.25em;
+    font-size: 1em;
     font-family: "Signika", sans-serif;
     font-weight: 400;
     color: #fff;
