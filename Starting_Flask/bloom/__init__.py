@@ -9,7 +9,7 @@ from .account.routes import account_bp
 from .journal.routes import journal_bp
 from .cycle.routes import cycle_bp
 from .main.routes import main_bp
-from .api.routes import api_bp
+from .reciperoute.routesrecipe import api_bp
 
 def create_app(config_object=None):
     app = Flask(
