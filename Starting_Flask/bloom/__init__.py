@@ -6,7 +6,7 @@ from .extensions import init_extensions
 from .utils import current_user_id, get_user_by_id
 from .auth.routes import auth_bp
 from .account.routes import account_bp
-from .journal.routes import journal_bp
+from .journal.journal_routes import journal_bp
 from .cycle.cycle_tracker_routes import cycle_bp
 from .main.routes import main_bp
 from .api.routes import api_bp
