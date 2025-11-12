@@ -1,0 +1,111 @@
+from flask import Blueprint, render_template, request, redirect, url_for, flash
+from datetime import datetime, timezone, time, timedelta
+from ..utils import current_user_id
+from bson.objectid import ObjectId
+from .db_helpers import JournalDB
+from .journal_helpers import JournalLogic
+
+journal_bp = Blueprint("journal", __name__, url_prefix="")
+
+def get_journal_service():
+    # ensures this runs inside an app/request context
+    return JournalLogic(JournalDB())
+
+@journal_bp.route("/journal", methods=["GET","POST"])
+def journal():
+    service = get_journal_service()
+
+    uid = current_user_id()
+    if not uid:
+        flash("Please log in first.", "error")
+        return redirect(url_for("auth.login"))
+    
+    entry = service.get_daily_entry(uid)
+    if entry is not None:
+        # if entry is not none it will render the template and passes 
+        # the info in the entry dictionary to the template 
+        return render_template("journal_entries.html", 
+                            current_title= entry["title"],
+                           current_created_at=entry["created_at"],
+                           current_content=entry["content"],
+                           current_mood=entry["mood"],
+                           mood_filename=entry["mood_filename"] )
+    
+    return render_template("journal_entries.html",
+                           current_title="No Entry for today",
+                           current_created_at=datetime.now(timezone.utc).isoformat(),
+                           current_content="",
+                           current_mood="",
+                           mood_filename="emotionDefault.png")
+
+@journal_bp.route("/journal/new-entry", methods=["GET","POST"])
+def create_new_entry():
+
+    service = get_journal_service()
+
+    uid = current_user_id()
+    if not uid:
+        flash("Please log in first.", "error")
+        return redirect(url_for("auth.login"))
+    
+    existing_entry = service.get_daily_entry(uid)
+    if existing_entry:
+        flash("You already created a journal entry for today.", "warning")
+        return redirect(url_for("journal.journal"))
+    
+    if request.method == "POST":
+        action = request.form.get("action")
+        if action == "cancel":
+            return redirect(url_for("journal.journal"))
+        try: 
+            service.create_entry(uid, request.form.get("title",""), request.form.get("content",""),request.form.get("mood",""))
+            flash("New entry created.")
+        except ValueError as e:
+            flash(str(e), "error")
+        return redirect(url_for("journal.journal"))
+    
+    return render_template("journal_add_entry.html", show_button=False)
+
+@journal_bp.route("/journal/edit-entry", methods=["GET","POST"])
+def edit_entry():
+
+    service = get_journal_service()
+
+    uid = current_user_id()
+    if not uid:
+        flash("Please log in first.", "error")
+        return redirect(url_for("auth.login"))
+    
+    entry = service.get_daily_entry(uid)
+    if not entry:
+        flash("No entry exists. Please create one first.")
+        return redirect(url_for("journal.journal"))
+    
+    if request.method == "POST":
+        action = request.form.get("action")
+        if action == "cancel":
+            return redirect(url_for("journal.journal"))
+        
+        service.update_daily_entry(uid, request.form.get("title",""), request.form.get("content",""), request.form.get("mood",""))
+        return redirect(url_for("journal.journal"))
+    
+    return render_template("journal_add_entry.html",
+                           entry_title= entry["title"],
+                           entry_content= entry["content"],
+                           entry_mood= entry["mood"],
+                           show_button=True)
+
+@journal_bp.route("/journal/delete", methods=["POST"])
+def delete_entry():
+
+    service = get_journal_service()
+
+    uid = current_user_id()
+    if not uid:
+        flash("Please log in first.", "error")
+        return redirect(url_for("auth.login"))
+    
+    service.delete_daily_entry(uid)
+
+    flash("Entry deleted successfully.")
+    return redirect(url_for("journal.journal"))
