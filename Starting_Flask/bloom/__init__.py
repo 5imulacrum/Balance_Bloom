@@ -4,11 +4,11 @@ from flask import Flask, url_for
 from .config import Config
 from .extensions import init_extensions
 from .utils import current_user_id, get_user_by_id
-from .auth.routes import auth_bp
+from .auth.create_routes import auth_bp
 from .account.account_routes import account_bp
 from .journal.journal_routes import journal_bp
 from .cycle.cycle_tracker_routes import cycle_bp
-from .main.routes import main_bp
+from .main.main_routes import main_bp
 from .api.routes import api_bp
 
 def create_app(config_object=None):
