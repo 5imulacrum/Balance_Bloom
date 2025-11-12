@@ -274,6 +274,7 @@ def settings():
         confirm_password = request.form.get("confirm_password", "")
         notifications = bool(request.form.get("notifications"))
         period_tracking = bool(request.form.get("period"))
+        bg_theme = request.form.get("pref_theme", "")
 
         def safe_int(val, default=None):
             try:
@@ -320,6 +321,7 @@ def settings():
         # Update preferences
         updates["notifications_enabled"] = notifications
         updates["track_period_data"] = period_tracking
+        updates["pref_theme"] = bg_theme
 
         # Update period related info
         if cycle_length is not None:
@@ -342,4 +344,5 @@ def settings():
 
         return redirect(url_for("account.settings"))
 
-    return render_template("settings.html", user_period=user_period)
+    bg_theme = user.get("pref_theme", "") if user else ""
+    return render_template("settings.html", user_period=user_period, current_theme=bg_theme, user=user)
