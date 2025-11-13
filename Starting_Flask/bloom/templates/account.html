@@ -94,12 +94,14 @@
         <div class="field">
             <label for="display_name_profile">Display name</label>
             <input id="display_name_profile" name="display_name" type="text"
-                value="{{ user.display_name or '' }}" required>
+                value="{{ user.display_name or '' }}" required
+                maxlength="20">
         </div>
         
         <div class="field">
             <label for="bio_profile">Bio</label>
-            <input id="bio_profile" name="bio" type="text" value="{{ user.bio or '' }}">
+            <input id="bio_profile" name="bio" type="text" value="{{ user.bio or '' }}"
+            maxlength="150">
         </div>
         
         <div class="controls">
@@ -150,12 +152,28 @@
 
         <div class="field">
             <label for="new_password">New password</label>
-            <input id="new_password" name="new_password" type="password" required>
+            <input id="new_password" name="new_password" type="password" pattern="[A-Za-z0-9_.@]*" required
+            minlength="8"
+          
+            oninvalid="
+            if (this.validity.valueMissing) {
+                this.setCustomValidity('Please enter a password.');
+            } else if (this.validity.tooShort) {
+                this.setCustomValidity('Password must be at least 8 characters.');
+            } else if (this.validity.patternMismatch) {
+                this.setCustomValidity('Password may only contain letters, numbers, and special characters (underscore, period, at symbol)')
+            }"
+
+            oninput="this.setCustomValidity('')">
+
         </div>
 
         <div class="field">
             <label for="confirm_password">Confirm new password</label>
-            <input id="confirm_password" name="confirm_password" type="password" required>
+            <input id="confirm_password" name="confirm_password" type="password" pattern="[A-Za-z0-9_.@]*" required
+            minlength="8"
+            oninvalid="this.setCustomValidity('Passwords do not match.')"
+            oninput="this.setCustomValidity('')">
         </div>
 
         <div class="controls">

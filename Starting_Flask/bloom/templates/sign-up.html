@@ -33,7 +33,9 @@
                 <div>
                     <label for="inputMiddleInitial" class="sign-up-label">Middle Initial</label>
                     <input id="inputMiddleInitial" name="middle_initial"
-                            type="text" maxlength="1" pattern="[A-Za-z]" class="sign-up-input">
+                            type="text" maxlength="1" pattern="[A-Za-z]" class="sign-up-input"
+                            oninvalid="this.setCustomValidity('Please enter a letter.')"
+                            oninput="this.setCustomValidity('')">
                 </div>
                 <div>
                     <label for="inputLastName" class="sign-up-label">Last Name<label class="asterisk"><strong>*</strong></label></label>
@@ -59,8 +61,18 @@
                 <div>
                     <label for="inputPassword" class="sign-up-label">Password<label class="asterisk"><strong>*</strong></label></label>
                     <input id="inputPassword" name="password"
-                            type="password" class="sign-up-input" required
-                            oninvalid="this.setCustomValidity('Please enter a password.')"
+                            type="password" pattern="[A-Za-z0-9_.@]*" class="sign-up-input" required
+                            minlength="8"
+
+                            oninvalid="
+                            if (this.validity.valueMissing) {
+                                this.setCustomValidity('Please enter a password.');
+                            } else if (this.validity.tooShort) {
+                                this.setCustomValidity('Password must be at least 8 characters.');
+                            } else if (this.validity.patternMismatch) {
+                                this.setCustomValidity('Password may only contain letters, numbers, and special characters (underscore, period, at symbol)')
+                            }"
+
                             oninput="this.setCustomValidity('')">
                 </div>
                 <div>
