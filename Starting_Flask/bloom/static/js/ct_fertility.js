@@ -18,7 +18,7 @@ export function calcOvulationDays(cycleLength, predictedStart) {
         currentOvulationDate.setDate(currentOvulationDate.getDate() + (cycleLength - 1))
     }
 
-    console.log(`Ovulation dates calculated: ${fertileDates}`);
+    console.log(`Ovulation dates calculated: ${ovulationDates}`);
 
     return ovulationDates;
 }
