@@ -1,5 +1,5 @@
 from datetime import datetime, timezone
-from .db_helpers import JournalDB
+from .db_helpers import JournalDB, PastEntriesDB
 
 # map for the mood selection
 mood_to_file = {
@@ -75,3 +75,10 @@ class JournalLogic:
     # deletes a daily entry
     def delete_daily_entry(self,user_id):
         self.db.delete_daily_entry(user_id)
+
+
+class PastEntriesLogic(JournalLogic):
+
+    def get_all_entries(self,user_id):
+        entries = self.db.get_all_entries(user_id)
+        return [self.format_entry(entry) for entry in entries if entry]

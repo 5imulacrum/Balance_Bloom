@@ -8,6 +8,7 @@ from pathlib import Path
 from bson.objectid import ObjectId
 import uuid
 from werkzeug.security import generate_password_hash, check_password_hash
+from pymongo import MongoClient
 
 account_bp = Blueprint("account", __name__, url_prefix="")
 
@@ -15,7 +16,10 @@ def users():
     return get_db()["users"]
 
 def cycle_entries():
-    return get_db()["Cycle_Tracker"]["Cycle_entry"]
+    uri = current_app.config.get("MONGO_URI")
+    client = MongoClient(uri, tz_aware=True)
+    db_cycle = client["Cycle_Tracker"]
+    return db_cycle["Cycle_entry"]
 
 @account_bp.route("/account", methods=["GET"])
 def account():

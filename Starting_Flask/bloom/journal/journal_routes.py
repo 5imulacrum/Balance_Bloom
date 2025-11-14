@@ -2,8 +2,8 @@ from flask import Blueprint, render_template, request, redirect, url_for, flash
 from datetime import datetime, timezone, time, timedelta
 from ..utils import current_user_id
 from bson.objectid import ObjectId
-from .db_helpers import JournalDB
-from .journal_helpers import JournalLogic
+from .db_helpers import JournalDB, PastEntriesDB
+from .journal_helpers import JournalLogic, PastEntriesLogic
 
 journal_bp = Blueprint("journal", __name__, url_prefix="")
 
@@ -13,7 +13,7 @@ def get_journal_service():
 
 @journal_bp.route("/journal", methods=["GET","POST"])
 def journal():
-    service = get_journal_service()
+    service = PastEntriesLogic(PastEntriesDB())
 
     uid = current_user_id()
     if not uid:
@@ -21,6 +21,7 @@ def journal():
         return redirect(url_for("auth.login"))
     
     entry = service.get_daily_entry(uid)
+    all_entries = service.get_all_entries(uid)
     if entry is not None:
         # if entry is not none it will render the template and passes 
         # the info in the entry dictionary to the template 
@@ -29,14 +30,16 @@ def journal():
                            current_created_at=entry["created_at"],
                            current_content=entry["content"],
                            current_mood=entry["mood"],
-                           mood_filename=entry["mood_filename"] )
+                           mood_filename=entry["mood_filename"],
+                            all_entries= all_entries )
     
     return render_template("journal_entries.html",
                            current_title="No Entry for today",
                            current_created_at=datetime.now(timezone.utc).isoformat(),
                            current_content="",
                            current_mood="",
-                           mood_filename="emotionDefault.png")
+                           mood_filename="emotionDefault.png",
+                           all_entries= all_entries)
 
 @journal_bp.route("/journal/new-entry", methods=["GET","POST"])
 def create_new_entry():
