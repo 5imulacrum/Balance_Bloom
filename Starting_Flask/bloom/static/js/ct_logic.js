@@ -405,8 +405,7 @@ async function deleteCycleEntry(payload) {
 }
 
 export {
-    expStartDates, expEndDates, expCycleDays, predCycleDays,
-    predictedStart,
-    periodLength, cycleLength,
-    sortDates, updateSummary, handleToggle
+    expStartDates, expEndDates, expCycleDays, predCycleDays, 
+    ovulationDays, fertileDays,
+    handleToggle
 };

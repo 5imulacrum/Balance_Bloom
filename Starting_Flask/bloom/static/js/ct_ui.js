@@ -1,7 +1,8 @@
 "use strict";
 
 import {
-    expStartDates, expEndDates, expCycleDays, predCycleDays,
+    expStartDates, expEndDates, expCycleDays, predCycleDays, 
+    ovulationDays, fertileDays,
     handleToggle
 } from "./ct_logic.js";
 
@@ -67,6 +68,8 @@ const displayCalendar = () => {
         else if (expEndDates.includes(dateKey)) cls += " end-marked";
         else if (expCycleDays.includes(dateKey)) cls += " marked";
         else if (predCycleDays.includes(dateKey)) cls += " predicted";
+        else if (ovulationDays.includes(dateKey)) cls += " ovulation";
+        else if (fertileDays.includes(dateKey)) cls += " fertile";
         days += `<li class="${cls}">${dayNum}</li>`;
     }
 
@@ -82,6 +85,8 @@ const displayCalendar = () => {
         else if (expEndDates.includes(dateKey)) cls += " end-marked";
         else if (expCycleDays.includes(dateKey)) cls += " marked";
         else if (predCycleDays.includes(dateKey)) cls += " predicted";
+        else if (ovulationDays.includes(dateKey)) cls += " ovulation";
+        else if (fertileDays.includes(dateKey)) cls += " fertile";
         days += `<li class="${cls}">${i}</li>`;
     }
 
@@ -94,6 +99,8 @@ const displayCalendar = () => {
         else if (expEndDates.includes(dateKey)) cls += " end-marked";
         else if (expCycleDays.includes(dateKey)) cls += " marked";
         else if (predCycleDays.includes(dateKey)) cls += " predicted";
+        else if (ovulationDays.includes(dateKey)) cls += " ovulation";
+        else if (fertileDays.includes(dateKey)) cls += " fertile";
         days += `<li class="${cls}">${dayNum}</li>`;
     }
 

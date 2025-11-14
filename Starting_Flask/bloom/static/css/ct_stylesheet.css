@@ -178,6 +178,14 @@ body {
 	background: #a0a0a0;
 }
 
+.dates .ovulation {
+	background: mediumpurple;
+}
+
+.dates .fertile {
+	background: plum;
+}
+
 .dates .today {
 	background: var(--calendar-today-color);
 }
