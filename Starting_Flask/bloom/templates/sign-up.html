@@ -61,7 +61,7 @@
                 <div>
                     <label for="inputPassword" class="sign-up-label">Password<label class="asterisk"><strong>*</strong></label></label>
                     <input id="inputPassword" name="password"
-                            type="password" class="sign-up-input" required
+                            type="password" pattern="[A-Za-z0-9_.@]*" class="sign-up-input" required
                             minlength="8"
 
                             oninvalid="
@@ -69,6 +69,8 @@
                                 this.setCustomValidity('Please enter a password.');
                             } else if (this.validity.tooShort) {
                                 this.setCustomValidity('Password must be at least 8 characters.');
+                            } else if (this.validity.patternMismatch) {
+                                this.setCustomValidity('Password may only contain letters, numbers, and special characters (underscore, period, at symbol)')
                             }"
 
                             oninput="this.setCustomValidity('')">

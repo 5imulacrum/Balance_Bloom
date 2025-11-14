@@ -152,7 +152,7 @@
 
         <div class="field">
             <label for="new_password">New password</label>
-            <input id="new_password" name="new_password" type="password" required
+            <input id="new_password" name="new_password" type="password" pattern="[A-Za-z0-9_.@]*" required
             minlength="8"
           
             oninvalid="
@@ -160,6 +160,8 @@
                 this.setCustomValidity('Please enter a password.');
             } else if (this.validity.tooShort) {
                 this.setCustomValidity('Password must be at least 8 characters.');
+            } else if (this.validity.patternMismatch) {
+                this.setCustomValidity('Password may only contain letters, numbers, and special characters (underscore, period, at symbol)')
             }"
 
             oninput="this.setCustomValidity('')">
@@ -168,7 +170,7 @@
 
         <div class="field">
             <label for="confirm_password">Confirm new password</label>
-            <input id="confirm_password" name="confirm_password" type="password" required
+            <input id="confirm_password" name="confirm_password" type="password" pattern="[A-Za-z0-9_.@]*" required
             minlength="8">
         </div>
 
