@@ -231,6 +231,11 @@ body {
 	padding: 0.5rem;
 }
 
+fieldset legend {
+	color: #e55e99;
+	font-weight: bold;
+}
+
 .legend ul {
 	list-style: none;
 	padding: 0;
