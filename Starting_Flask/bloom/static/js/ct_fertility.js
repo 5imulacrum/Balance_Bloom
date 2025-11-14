@@ -1,6 +1,7 @@
 "use strict";
 
 let mainDate;
+let trackingDate;
 
 export function calcOvulationDays(cycleLength, predictedStart) {    
     let ovulationDates = [];
@@ -18,8 +19,6 @@ export function calcOvulationDays(cycleLength, predictedStart) {
         currentOvulationDate.setDate(currentOvulationDate.getDate() + (cycleLength - 1))
     }
 
-    console.log(`Ovulation dates calculated: ${ovulationDates}`);
-
     return ovulationDates;
 }
 
@@ -29,24 +28,24 @@ export function calcFertileDays(cycleLength) {
     let currentFertileDates = new Date(mainDate);
     currentFertileDates.setDate(currentFertileDates.getDate() - 5);
 
-    console.log(`Current date for fertility checking: ${currentFertileDates}`);
+    trackingDate = new Date(currentFertileDates);
 
     for (let i = 0; i < 12; i++) { // calculates fertile dates for 12 months
         for (let j = 0; j < 6; j++) { // calculates 5 days ahead of ovulation date
-            let dateKey = `${currentFertileDates.getMonth() + 1}-${currentFertileDates.getDate() + j}-${currentFertileDates.getFullYear()}`;
+            let dateKey = `${trackingDate.getMonth() + 1}-${trackingDate.getDate()}-${trackingDate.getFullYear()}`;
             
             if (j == 5) { // accounts for the day after ovulation date
-                dateKey = `${currentFertileDates.getMonth() + 1}-${currentFertileDates.getDate() + j + 1}-${currentFertileDates.getFullYear()}`;
+                trackingDate.setDate(trackingDate.getDate() + 1);
+                dateKey = `${trackingDate.getMonth() + 1}-${trackingDate.getDate()}-${trackingDate.getFullYear()}`;
                 fertileDates.push(dateKey);
                 break;
             }
-
+            trackingDate.setDate(trackingDate.getDate() + 1);
             fertileDates.push(dateKey);
         }
         currentFertileDates.setDate(currentFertileDates.getDate() + (cycleLength - 1));
+        trackingDate = new Date(currentFertileDates);
     }
-
-    console.log(`Fertile dates calculated: ${fertileDates}`);
 
     return fertileDates;
 }
