@@ -76,6 +76,12 @@ body {
 	padding-inline: clamp(1rem, 5vw 3rem);
 }
 
+.innermost_container {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
 .calendar {
 	background-color: var(--calendar-bg-color);
 	color: var(--calendar-font-color);
@@ -175,15 +181,21 @@ body {
 }
 
 .dates .predicted {
-	background: #a0a0a0;
+	background-color: transparent;
+	border-bottom: 6px solid #a0a0a0;
+	padding-bottom: 6px;
 }
 
 .dates .ovulation {
-	background: mediumpurple;
+	background-color: transparent;
+	border-bottom: 6px solid mediumpurple;
+	padding-bottom: 6px;
 }
 
 .dates .fertile {
-	background: plum;
+	background-color: transparent;
+	border-bottom: 6px solid plum;
+	padding-bottom: 6px;
 }
 
 .dates .today {
@@ -196,15 +208,75 @@ body {
 }
 
 .dates .marked {
-	background: pink;
+	background-color: transparent;
+	border-bottom: 6px solid pink;
+	padding-bottom: 6px;
 }
 
 .dates .start-marked, .dates .end-marked {
-	background: palevioletred;
+	background-color: transparent;
+	border-bottom: 6px solid palevioletred;
+	padding-bottom: 6px;
 }
 
 .real-day {
 	transition: background-color 0.3s ease;
+}
+
+/* Formatting the legend */
+.legend fieldset {
+	background-color: snow;
+	border: 1px solid var(--calendar-current-date-color);
+	border-radius: 5px;
+	padding: 0.5rem;
+}
+
+fieldset legend {
+	color: #e55e99;
+	font-weight: bold;
+}
+
+.legend ul {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: flex;
+	gap: 15px;
+}
+
+.legend li {
+	display: flex;
+	align-items: center;
+	margin-bottom: 5px;
+}
+
+.color-box {
+	display: inline-block;
+	width: 15px;
+	height: 15px;
+	margin-right: 8px;
+	border: 1px solid #ccc;
+}
+
+/* Formatting individual entries in the legend */
+.color-box.today {
+	background-color: var(--calendar-today-color);
+}
+
+.color-box.period {
+	background-color: pink;
+}
+
+.color-box.future {
+	background-color: #a0a0a0;
+}
+
+.color-box.ovulation {
+	background-color: mediumpurple;
+}
+
+.color-box.fertile {
+	background-color: plum;
 }
 
 .switch {
