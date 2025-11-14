@@ -88,8 +88,11 @@ def edit_entry():
         action = request.form.get("action")
         if action == "cancel":
             return redirect(url_for("journal.journal"))
-        
-        service.update_daily_entry(uid, request.form.get("title",""), request.form.get("content",""), request.form.get("mood",""))
+        try:
+            service.update_daily_entry(uid, request.form.get("title",""), request.form.get("content",""), request.form.get("mood",""))
+            flash("Entry updated successfully.")
+        except ValueError as e:
+            flash(str(e), "error") #catches the ValueError from journal_helpers.py and displays the message
         return redirect(url_for("journal.journal"))
     
     return render_template("journal_add_entry.html",
