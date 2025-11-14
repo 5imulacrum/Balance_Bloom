@@ -27,8 +27,8 @@
 
           <div id="moreMenu" class="nav__menu" role="menu">
           <a role="menuitem" href="{{ url_for('main.about') }}">About</a>
-          <a role="menuitem" href="{{ url_for('cycle.cycle') }}">Cycle Tracker</a>
           <a role="menuitem" href="{{ url_for('main.faq') }}">FAQ</a>
+          <a role="menuitem" href="{{ url_for('cycle.cycle') }}">Cycle Tracker</a>
           <a href="{{ url_for('journal.journal') }}">Mood Journal</a>
           <a href="/recipe" class="btn">🍴 Open Recipe App</a>
           <a role="menuitem" href="{{ url_for('account.settings') }}">Settings</a>
@@ -117,12 +117,14 @@
         <div class="popup-content login-card" role="dialog" aria-modal="true" aria-labelledby="fpwTitle">
             <div class="login-brand">
                 <img class="login-brand__logo" src="/static/img/login-logo.png" alt="Balance Bloom">
-                <h2 class="login-brand_title" id="fpwTitle">Reset your password</h2>
+                <h2 class="login-brand__title" id="fpwTitle">Reset your password</h2>
             </div>
             <div class="login-body">
                 <form id="fpwForm">
                     <label class="login-label" for="fpwEmail">Email address</label>
-                    <input class="login-input" id="fpwEmail" name="email" type="email" required>
+                    <input class="login-input" id="fpwEmail" name="email" type="email" required
+                    oninvalid="this.setCustomValidity('Please enter your account email address.')"
+                    oninput="this.setCustomValidity('')">
 
                     <div class="login-links" id="fpwMsg" hidden></div>
                     <div class="controls">
@@ -138,14 +140,16 @@
       <div class="popup-content login-card" role="dialog" aria-modal="true" aria-labelledby="feTitle">
           <div class="login-brand">
               <img class="login-brand__logo" src="{{ url_for('static', filename='img/login-logo.png') }}" alt="Balance Bloom">
-              <h2 class="login-brand_title" id="feTitle">Recover your email</h2>
+              <h2 class="login-brand__title" id="feTitle">Recover your email</h2>
+              <p class="login-brand__subtitle">Enter your <strong>recovery email</strong> and recieve the main email associated with that account.
+                  </p>
           </div>
           <div class="login-body">
               <form id="feForm" onsubmit="return false;">
-                  <p class="login-desc">Enter your <strong>recovery email</strong> and recieve the main email associated with that account.
-                  </p>
                   <label class="login-label" for="feEmail">Recovery Email</label>
-                  <input class="login-input" id="feEmail" name="email" type="email" required>
+                  <input class="login-input" id="feEmail" name="email" type="email" required
+                  oninvalid="this.setCustomValidity('Please enter your recovery email.')"
+                  oninput="this.setCustomValidity('')">
 
                   <div class="login-links" id="feMsg" hidden></div>
                   <div class="controls">

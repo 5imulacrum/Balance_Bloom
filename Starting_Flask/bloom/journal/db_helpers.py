@@ -38,3 +38,12 @@ class JournalDB:
         entry = self.get_daily_entry(user_id)
         if entry:
             self._collection.delete_one({'_id':entry['_id']})
+
+
+class PastEntriesDB(JournalDB):
+
+    def get_all_entries(self,user_id):
+        return list(
+            self._collection.find({"user_id": self.user_filter(user_id)}).sort("created_at", -1)
+        )
+    

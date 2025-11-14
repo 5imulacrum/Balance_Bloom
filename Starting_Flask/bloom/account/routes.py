@@ -8,6 +8,7 @@ from pathlib import Path
 from bson.objectid import ObjectId
 import uuid
 from werkzeug.security import generate_password_hash, check_password_hash
+from pymongo import MongoClient
 
 account_bp = Blueprint("account", __name__, url_prefix="")
 
@@ -15,7 +16,10 @@ def users():
     return get_db()["users"]
 
 def cycle_entries():
-    return get_db()["Cycle_Tracker"]["Cycle_entry"]
+    uri = current_app.config.get("MONGO_URI")
+    client = MongoClient(uri, tz_aware=True)
+    db_cycle = client["Cycle_Tracker"]
+    return db_cycle["Cycle_entry"]
 
 @account_bp.route("/account", methods=["GET"])
 def account():
@@ -81,6 +85,18 @@ def account_update_avatar():
     )
     flash("Profile image updated!", "success")
     return redirect(url_for("account.account"))
+
+@account_bp.context_processor
+def inject_globals():
+    user = get_user_by_id(current_user_id())
+    placeholder = url_for("static", filename="img/account-placeholder-image.png")
+
+    avatar_url_header = placeholder
+    if user and user.get("avatar_url"):
+        v = user.get("avatar_version", 0)
+        avatar_url_header = f'{user["avatar_url"]}?v={v}'
+
+    return {"user": user, "avatar_url_header": avatar_url_header}
 
 @account_bp.post("/account/password", endpoint="account_update_password")
 def account_update_password():

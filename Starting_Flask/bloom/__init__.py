@@ -1,16 +1,15 @@
 #This will be for initializing the Flask app.
 #Also for registering blueprints and extensions.
-from flask import Flask
+from flask import Flask, url_for
 from .config import Config
 from .extensions import init_extensions
 from .utils import current_user_id, get_user_by_id
-from .auth.routes import auth_bp
-from .account.routes import account_bp
-from .journal.routes import journal_bp
-from .cycle.routes import cycle_bp
-from .main.routes import main_bp
+from .auth.create_routes import auth_bp
+from .account.account_routes import account_bp
+from .journal.journal_routes import journal_bp
+from .cycle.cycle_tracker_routes import cycle_bp
+from .main.main_routes import main_bp
 from .reciperoute.routesrecipe import api_bp
-
 def create_app(config_object=None):
     app = Flask(
         __name__,
@@ -29,6 +28,17 @@ def create_app(config_object=None):
         user = get_user_by_id(uid)
         return {"user": user}
     #init_db_collections(app)
+    @app.context_processor
+    def inject_globals():
+        user = get_user_by_id(current_user_id())
+        placeholder = url_for("static", filename="img/account-placeholder-image.png")
+
+        avatar_url_header = placeholder
+        if user and user.get("avatar_url"):
+            v = user.get("avatar_version", 0)
+            avatar_url_header = f'{user["avatar_url"]}?v={v}'
+
+        return {"user": user, "avatar_url_header": avatar_url_header}
 
     #registering blueprints.
     app.register_blueprint(main_bp)
