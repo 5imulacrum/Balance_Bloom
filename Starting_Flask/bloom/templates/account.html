@@ -171,7 +171,9 @@
         <div class="field">
             <label for="confirm_password">Confirm new password</label>
             <input id="confirm_password" name="confirm_password" type="password" pattern="[A-Za-z0-9_.@]*" required
-            minlength="8">
+            minlength="8"
+            oninvalid="this.setCustomValidity('Passwords do not match.')"
+            oninput="this.setCustomValidity('')">
         </div>
 
         <div class="controls">
