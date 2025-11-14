@@ -72,9 +72,20 @@
     </div>
 
     <footer class="account-bottomline account-meta --footer">
-        <span>Member since {{ member_since }}</span>
+        <span>Member since 
+            <span data-utc="{{ member_since.isoformat() if member_since else '' }}"
+                  data-format="medium">
+                {{ member_since.strftime("%b %d, %Y") if member_since else '' }}
+            </span>
+        </span>
         <span class="dot">•</span>
-        <span>Last seen {{ last_seen }}</span>
+        <span>Last seen 
+            <span id="last-seen-updater"
+                  data-utc="{{ last_seen.isoformat() if last_seen else '' }}"
+                  data-format="medium">
+                {{ last_seen.strftime("%b %d, %Y") if last_seen else '' }}
+            </span>
+        </span>
     </footer>
 
 </main>
