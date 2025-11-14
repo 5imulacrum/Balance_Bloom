@@ -1,6 +1,6 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session, jsonify, abort, current_app
 from ..extensions import get_db
-from ..utils import (current_user_id, get_csrf_token, check_csrf, humanize, 
+from ..utils import (current_user_id, get_csrf_token, check_csrf, 
                      allowed, _hash_token, _now_utc, send_real_email,
                      get_user_by_id, get_user_by_email)
 from werkzeug.utils import secure_filename
@@ -30,8 +30,8 @@ def account():
     user = users().find_one({"_id": uid, "deactivated": {"$ne": True}})
     return render_template("account.html",
                            user=user,
-                           member_since=humanize(user.get("created_at")),
-                           last_seen=humanize(user.get("last_login_at")),
+                           member_since=user.get("created_at"),
+                           last_seen=user.get("last_login_at"),
                            csrf_token=get_csrf_token())
 
 @account_bp.post("/account/profile")

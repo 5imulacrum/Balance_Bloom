@@ -162,11 +162,12 @@
   </div>
 
     <script defer src="{{ url_for('static', filename='js/nav.js') }}"></script>
+    <script defer src="{{ url_for('static', filename='js/timezone.js') }}"></script>
     <script defer src="{{ url_for('static', filename='js/popup.js') }}"></script>
     <script defer src="{{ url_for('static', filename='js/reset.js') }}"></script>
     <script defer src="{{ url_for('static', filename='js/recover_email.js') }}"></script>
     <script defer src="{{ url_for('static', filename='js/login.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/flower_fall.js') }}"></script> 
+    <script src="{{ url_for('static', filename='js/flower_fall.js') }}"></script>
     {% block scripts %}{% endblock %}
   </body>
 </html>
