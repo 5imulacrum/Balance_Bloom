@@ -22,6 +22,7 @@ def journal():
     
     entry = service.get_daily_entry(uid)
     all_entries = service.get_all_entries(uid)
+    total_entries = service.count_entries(uid)
     if entry is not None:
         # if entry is not none it will render the template and passes 
         # the info in the entry dictionary to the template 
@@ -31,7 +32,8 @@ def journal():
                            current_content=entry["content"],
                            current_mood=entry["mood"],
                            mood_filename=entry["mood_filename"],
-                            all_entries= all_entries )
+                            all_entries= all_entries,
+                            total_entries= total_entries )
     
     return render_template("journal_entries.html",
                            current_title="No Entry for today",
@@ -39,7 +41,8 @@ def journal():
                            current_content="",
                            current_mood="",
                            mood_filename="emotionDefault.png",
-                           all_entries= all_entries)
+                           all_entries= all_entries,
+                           total_entries = total_entries)
 
 @journal_bp.route("/journal/new-entry", methods=["GET","POST"])
 def create_new_entry():

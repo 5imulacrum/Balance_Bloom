@@ -77,8 +77,11 @@ class JournalLogic:
         self.db.delete_daily_entry(user_id)
 
 
-class PastEntriesLogic(JournalLogic):
+class PastEntriesLogic(JournalLogic,PastEntriesDB):
 
     def get_all_entries(self,user_id):
         entries = self.db.get_all_entries(user_id)
         return [self.format_entry(entry) for entry in entries if entry]
+    
+    def count_entries(self,user_id):
+        return self.db.count_entries(user_id)
