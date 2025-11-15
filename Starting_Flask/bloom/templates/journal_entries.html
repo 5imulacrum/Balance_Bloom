@@ -32,9 +32,15 @@
     <!--Previous entries, collapsible-->
     <div class="collapsible"> {{ total_entries or ' ' }} Previous Entries <small id="createdAt" data-utc="{{ latest_date}}"> {{ latest_date or ' ' }}</small></div>
     <div class="content">
-        <p>This is the content of the previous entry 2, hidden by default and can be expanded by a click.</p>
         {% for entry in all_entries %}
-            <li>{{ entry['title'] or '(Untitled)' }} — {{ entry['created_at'][:10] }}</li>
+            <div class = "entry-card">
+                <div class = "entry-title">
+                    {{ entry['title'] or '(Untitled)' }}
+                </div>
+                <div class = "entry-date">
+                    {{ entry['created_at'][:10] }}
+                </div>
+            </div>
         {% endfor %}
     </div>
 
