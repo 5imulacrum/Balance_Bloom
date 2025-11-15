@@ -17,7 +17,7 @@
     </header>
 
     <!--latest entry-->
-    <div class ="latest-entry">
+    <div class ="latest-entry" data-mood="{{ current_mood or '' }}">
         <div class="selected-mood">
             <img class="entry-mood"
                 src="{{ url_for('static', filename='img/' + (mood_filename or 'emotionDefault.png')) }}"
