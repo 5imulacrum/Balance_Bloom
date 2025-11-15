@@ -61,7 +61,42 @@
   padding: 20px;
   border-radius: 5px;
   margin-bottom: 30px;
+  border: 2px solid var(--latest-accent, transparent);
   box-shadow: 0 2px 8px var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Mood-specific mappings (adjust image paths and colors) */
+.latest-entry[data-mood="great"] {
+  --bg: #b9ffc2;
+  --latest-accent: #7be495;
+  --shadow: rgba(123,228,149,0.12);
+}
+
+
+.latest-entry[data-mood="alright"] {
+  --bg: #cfffc5;
+  --latest-accent: #9bde8d;
+  --shadow: rgba(255,211,107,0.10);
+}
+
+.latest-entry[data-mood="ok"] {
+  --bg: #ffe8bb;
+  --latest-accent: #eccc8c;
+  --shadow: rgba(158,193,255,0.10);
+}
+
+.latest-entry[data-mood="not_great"] {
+  --bg: #ffd4c9;
+  --latest-accent: #dea090;
+  --shadow: rgba(244,141,180,0.08);
+}
+
+.latest-entry[data-mood="bad"] {
+  --bg: #ffd5d5;
+  --latest-accent: #ff8c8c;
+  --shadow: rgba(255,107,107,0.10);
 }
 
 .current-date {
