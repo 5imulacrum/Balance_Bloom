@@ -77,9 +77,6 @@
   --latest-bg: #b9ffc2;
   --latest-accent: #7be495;
   --latest-shadow: rgba(123,228,149,0.12);
-  background-repeat: no-repeat;
-  background-position: top right;
-  background-size: 64px;
 }
 
 
@@ -87,36 +84,24 @@
   --latest-bg: #cfffc5;
   --latest-accent: #9bde8d;
   --latest-shadow: rgba(255,211,107,0.10);
-  background-repeat: no-repeat;
-  background-position: top right;
-  background-size: 64px;
 }
 
 .latest-entry[data-mood="ok"] {
   --latest-bg: #ffe8bb;
   --latest-accent: #eccc8c;
   --latest-shadow: rgba(158,193,255,0.10);
-  background-repeat: no-repeat;
-  background-position: top right;
-  background-size: 64px;
 }
 
 .latest-entry[data-mood="not_great"] {
   --latest-bg: #ffd4c9;
   --latest-accent: #dea090;
   --latest-shadow: rgba(244,141,180,0.08);
-  background-repeat: no-repeat;
-  background-position: top right;
-  background-size: 64px;
 }
 
 .latest-entry[data-mood="bad"] {
   --latest-bg: #ffd5d5;
   --latest-accent: #ff8c8c;
   --latest-shadow: rgba(255,107,107,0.10);
-  background-repeat: no-repeat;
-  background-position: top right;
-  background-size: 64px;
 }
 
 .current-date {
