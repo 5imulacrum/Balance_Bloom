@@ -61,7 +61,26 @@
   padding: 20px;
   border-radius: 5px;
   margin-bottom: 30px;
+  border: 2px solid var(--latest-accent, transparent);
   box-shadow: 0 2px 8px var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+/* reserve room for mood icon if you also use a background-image */
+.latest-entry .current-content {
+  padding-right: 72px;
+}
+
+/* Mood-specific mappings (adjust image paths and colors) */
+.latest-entry[data-mood="great"] {
+  --latest-bg: #00a843;
+  --latest-accent: #7be495;
+  --latest-shadow: rgba(123,228,149,0.12);
+  background-image: url('/static/img/emotion1.png');
+  background-repeat: no-repeat;
+  background-position: top right;
+  background-size: 64px;
 }
 
 .current-date {
