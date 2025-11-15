@@ -30,7 +30,7 @@
     </div>
 
     <!--Previous entries, collapsible-->
-    <div class="collapsible"> {{ total_entries or ' ' }} Previous Entries <small>(2025-09-30)</small></div>
+    <div class="collapsible"> {{ total_entries or ' ' }} Previous Entries <small id="createdAt" data-utc="{{ latest_date}}"> {{ latest_date or ' ' }}</small></div>
     <div class="content">
         <p>This is the content of the previous entry 2, hidden by default and can be expanded by a click.</p>
         {% for entry in all_entries %}

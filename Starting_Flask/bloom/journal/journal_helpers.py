@@ -85,3 +85,12 @@ class PastEntriesLogic(JournalLogic,PastEntriesDB):
     
     def count_entries(self,user_id):
         return self.db.count_entries(user_id)
+    
+    def last_date(self, user_id):
+        last_entry = self.db.last_date(user_id)
+        if last_entry:
+            date = last_entry.get("created_at").isoformat()
+        else:
+            date = None    
+        return date
+         
