@@ -48,7 +48,7 @@ class PastEntriesDB(JournalDB):
         )
     
     def count_entries(self,user_id):
-        return (self._collection.count_documents({"user_id": self.user_filter(user_id)}) - 1)
+        return self._collection.count_documents({"user_id": self.user_filter(user_id)})
     
     def last_date(self,user_id):
         return self._collection.find_one({"user_id": self.user_filter(user_id)}, sort=[("created_at",-1)] )

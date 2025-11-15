@@ -126,7 +126,7 @@
 
 .entry-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+  box-shadow: 0 4px 10px #f48db55c;
 }
 
 /* Past entry title */
