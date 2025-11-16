@@ -15,6 +15,10 @@
     --settingsbg: #fff0f5;
     --settborder: #ffb6c1;
 
+    /* nav specific */
+    --navbg: #c9356c;
+    --nav-text: #333333;
+
 }
 
 @media (prefers-color-scheme: dark){
@@ -34,6 +38,10 @@
         /* settings specific */
         --settingsbg: #5f152e;
         --settborder: var(--card-border);
+
+        /* nav specific */
+        --navbg: #ac2858;
+        --nav-text: #eeeeee;
 
     }
 }
