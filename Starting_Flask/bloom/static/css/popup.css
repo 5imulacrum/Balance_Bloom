@@ -75,6 +75,14 @@
     text-align: center;
 }
 
+.popup .popup-content h2-account{
+    margin: 8px 0px;
+    font-family: "Indie Flower", cursive;
+    font-size: 25px;
+    color: var(--text);
+    text-align: center;
+}
+
 .popup .popup-content form{
     max-width: none;
     margin: 0 auto;

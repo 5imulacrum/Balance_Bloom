@@ -30,7 +30,7 @@
     <div class="popup" id="modalAvatar" aria-hidden="true">
     <div class="overlay"></div>
     <div class="popup-content">
-    <h2>Upload profile image</h2>
+    <h2-account>Upload profile image</h2-account>
 
         <form action="{{ url_for('account.account_update_avatar') }}" method="post" enctype="multipart/form-data">
             <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
@@ -82,7 +82,7 @@
 <div class="popup" id="modalProfile" aria-hidden="true">
     <div class="overlay"></div>
     <div class="popup-content">
-        <h2>Personal info</h2>
+        <h2-account>Personal info</h2-account>
         <form action="{{ url_for('account.account_update_profile') }}" method="post">
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
         
@@ -115,7 +115,7 @@
 <div class="popup" id="modalSecurity" aria-hidden="true">
     <div class="overlay"></div>
     <div class="popup-content">
-        <h2>Security</h2>
+        <h2-account>Security</h2-account>
         <form action="{{ url_for('account.account_update_password') }}" method="post">
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
         
