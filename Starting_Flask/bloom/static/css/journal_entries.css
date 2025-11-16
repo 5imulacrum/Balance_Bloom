@@ -67,11 +67,6 @@
   overflow: hidden;
 }
 
-/* reserve room for mood icon if you also use a background-image */
-.latest-entry .current-content {
-  padding-right: 72px;
-}
-
 /* Mood-specific mappings (adjust image paths and colors) */
 .latest-entry[data-mood="great"] {
   --latest-bg: #b9ffc2;
