@@ -10,20 +10,30 @@
     --link:#9c0c54;
     --read-only:#b9b9b9;
     --read-only-text:rgba(0, 0, 0, 0.5);
+
+    /* settings specific */
+    --settingsbg: #fff0f5;
+    --settborder: #ffb6c1;
+
 }
 
 @media (prefers-color-scheme: dark){
     :root{
-    --bg:#292929;
-    --text:#ffffff;
-    --otherText:#b7b6b6;
-    --card:#9c0c54;
-    --card-border:#ff69b4;
-    --shadow:rgba(255, 255, 255, 0.25);
-    --input-border:#3a4150;
-    --click:#d03382;
-    --link:#ff69b4;
-    --read-only:#5a5a5a;
-    --read-only-text:rgba(255, 255, 255, 0.5);
+        --bg:#292929;
+        --text:#ffffff;
+        --otherText:#b7b6b6;
+        --card:#9c0c54;
+        --card-border:#ff69b4;
+        --shadow:rgba(255, 255, 255, 0.25);
+        --input-border:#3a4150;
+        --click:#d03382;
+        --link:#ff69b4;
+        --read-only:#5a5a5a;
+        --read-only-text:rgba(255, 255, 255, 0.5);
+
+        /* settings specific */
+        --settingsbg: #fff0f5;
+        --settborder: #ffb6c1;
+
     }
 }

@@ -1,24 +1,24 @@
 /* General page styling */
 body {
-    background-color: #fff8fc;
+    background-color: var(--bg);
     font-family: "Pacifico", Helvetica, sans-serif;
-    color: #444;
+    color: var(--otherText);
     padding: 2rem;
     text-align: center;
 }
 
 .logo {
     font-size: 2rem;
-    color: #ff69b4;
+    color: var(--card);
     margin: 0;
 }
 
 /* Form styling */
 form {
-    background-color: #fff0f5;
+    background-color: var(--settingsbg);
     border-radius: 15px;
     padding: 20px;
-    box-shadow: 0 0 15px rgba(255, 182, 193, 0.4);
+    box-shadow: 0 0 15px var(--shadow);
     max-width: 600px;
     margin: 2rem auto;
     text-align: left;
@@ -31,13 +31,16 @@ input[type= "password"]{
     width: 95%;
     padding: 0.6rem;
     margin-bottom: 1rem;
-    border: 1px solid #ffb6c1;
+    color: var(--text);
+    border: 1px solid var(--settborder);
     border-radius: 8px;
-    background-color: #fff;
+    background-color: var(--bg);
 }
 
 /* Checkbox styling */
 input[type="checkbox"] {
+    background-color: var(--bg);
+    border: 1px solid var(--settborder);
     margin-right: 0.5rem;
 }
 
@@ -46,12 +49,18 @@ label {
     display: block;
     margin-bottom: 0.5rem;
     font-weight: bold;
-    color: #d63384;
+    color: var(--card);
+}
+
+form :is(input, select, textarea) {
+    background-color: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--settborder);
 }
 
 /* Button styling */
 button {
-    background-color: #ff69b4;
+    background-color: var(--card);
     color: white;
     border: none;
     padding: 0.7rem 1.2rem;
@@ -62,5 +71,5 @@ button {
 }
 
 button:hover {
-    background-color: #ff85c1;
+    filter: brightness(1.2);
 }
