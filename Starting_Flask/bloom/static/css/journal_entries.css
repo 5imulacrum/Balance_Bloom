@@ -8,8 +8,8 @@
 /* Page Setup */
 .journal-page {
   padding: 40px 20px;
-  background-color: #f9f9f9;
-  color: #333;
+  background-color: var(--bg);
+  color: var(--otherText);
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   font-size: 1rem;
 }
@@ -22,6 +22,7 @@
 /* Header */
 .journal-page header {
   display: flex;
+  background-color: var(--navbg);
   justify-content: space-between;
   align-items: center;
   margin-bottom: 30px;
@@ -30,12 +31,12 @@
 .journal-page header h1 {
   font-size: 2rem;
   margin: 10px;
-  color:#000000;
+  color:#ffffff;
 }
 
 .button {
   text-decoration: none;
-  background-color: #28a745;
+  background-color: var(--card-border);
   color: white;
   padding: 10px 15px;
   border-radius: 4px;
@@ -44,7 +45,7 @@
 }
 
 .button:hover {
-  background-color: #218838;
+  background-color: var(--click);
 }
 
 .btns {
@@ -56,16 +57,16 @@
 .latest-entry {
   display: flex;
   flex-direction: column;
-  background-color: white;
+  background-color: var(--bg);
   padding: 20px;
   border-radius: 5px;
   margin-bottom: 30px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 8px var(--shadow);
 }
 
 .current-date {
   text-align: center;
-  color: #666;
+  color: var(--otherText);
   font-weight: normal;
   margin-bottom: 1.5rem;
 }
@@ -76,7 +77,7 @@
 }
 
 .current-content{
-  border: 2px solid #f48db4;
+  border: 2px solid var(--jour-border);
   border-radius: 10px;           
   padding: 1.5rem;
   max-width: 1000px;              
@@ -87,26 +88,26 @@
 /* Collapsible Entries */
 .collapsible {
   cursor: pointer;
-  background-color: #eee;
+  background-color: var(--bg);
   padding: 15px;
   border-radius: 5px;
   margin-bottom: 10px;
   user-select: none;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  box-shadow: 0 1px 3px var(--shadow);
   display: flex;
   justify-content: space-between;
   align-items: center;
   font-weight: 600;
-  color: #333;
+  color: var(--otherText);
 }
 
 .collapsible:hover,
 .collapsible.active {
-  background-color: #ccc;
+  background-color: var(--journalbg);
 }
 
 .collapsible small {
-  color: #666;
+  color: var(--otherText);
   font-weight: normal;
 }
 
@@ -148,10 +149,10 @@
   max-height: 0;
   overflow: hidden;
   transition: max-height 0.3s ease-out;
-  background: white;
+  background: var(--bg);
   padding: 0 15px;
   border-radius: 0 0 5px 5px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  box-shadow: 0 1px 3px var(--shadow);
   margin-bottom: 15px;
 }
 

@@ -19,6 +19,10 @@
     --navbg: #c9356c;
     --nav-text: #333333;
 
+    /* journal entry */
+    --journalbg: #cccccc;
+    --jour-border: #f48db4;
+
 }
 
 @media (prefers-color-scheme: dark){
@@ -42,6 +46,10 @@
         /* nav specific */
         --navbg: #ac2858;
         --nav-text: #eeeeee;
+ 
+        /* journal entry */
+        --journalbg: #413e3e;
+        --jour-border: #d85c8c;
 
     }
 }
