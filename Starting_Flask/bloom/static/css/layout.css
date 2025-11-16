@@ -32,8 +32,8 @@
         --read-only-text:rgba(255, 255, 255, 0.5);
 
         /* settings specific */
-        --settingsbg: #fff0f5;
-        --settborder: #ffb6c1;
+        --settingsbg: #5f152e;
+        --settborder: var(--card-border);
 
     }
 }
