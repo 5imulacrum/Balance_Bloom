@@ -12,18 +12,18 @@ main {
     max-width: 1000px;
     margin: 0 auto;
     padding: 40px 20px;
-    background-color: #ffffff;
+    background-color: var(--bg);
     border-radius: 6px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 10px var(--shadow);
 }
 
 /* Section title */
 #faq-list h2 {
     font-size: 1.8em;
-    color: #e586e0;
+    color: var(--card-border);
     margin-bottom: 20px;
     text-align: left;
-    border-left: 6px solid #e586e0;
+    border-left: 6px solid var(--card-border);
     padding-left: 12px;
 }
 
@@ -36,7 +36,7 @@ dt {
     font-weight: bold;
     font-size: 1.2em;
     margin-top: 25px;
-    color: #000000;
+    color: var(--card);
     padding-left: 20px;
     position: relative;
 }
@@ -45,7 +45,7 @@ dt::before {
     content: "❯";
     position: absolute;
     left: 0;
-    color: #e586e0;
+    color: var(--card);
     font-size: 1em;
     top: 2px;
 }
@@ -54,18 +54,18 @@ dd {
     margin-left: 20px;
     margin-top: 8px;
     font-size: 1.05em;
-    color: #333333;
+    color: var(--nav-text);
     line-height: 1.5;
 }
 
 /* Links inside FAQ answers */
 dd a {
-    color: #dd3fe8;
+    color: var(--link);
     text-decoration: underline;
 }
 
 dd a:hover {
-    color: #ff98f3;
+    color: var(--click);
 }
 
 /* Responsive: Stack and shrink text sizes on smaller screens */
