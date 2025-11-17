@@ -1,16 +1,16 @@
 #This will be for initializing the Flask app.
 #Also for registering blueprints and extensions.
-from flask import Flask, url_for
-from .config import Config
-from .extensions import init_extensions
-from .utils import current_user_id, get_user_by_id
-from .auth.create_routes import auth_bp
-from .account.account_routes import account_bp
-from .journal.journal_routes import journal_bp
-from .cycle.cycle_tracker_routes import cycle_bp
-from .main.main_routes import main_bp
-from .reciperoute.routesrecipe import api_bp
 def create_app(config_object=None):
+    from flask import Flask, url_for
+    from .config import Config
+    from .extensions import init_extensions
+    from .utils import current_user_id, get_user_by_id
+    from .auth.create_routes import auth_bp
+    from .account.account_routes import account_bp
+    from .journal.journal_routes import journal_bp
+    from .cycle.cycle_tracker_routes import cycle_bp
+    from .main.main_routes import main_bp
+    from .reciperoute.routesrecipe import api_bp
     app = Flask(
         __name__,
         template_folder= "templates",  # let blueprints or global project/templates be used
