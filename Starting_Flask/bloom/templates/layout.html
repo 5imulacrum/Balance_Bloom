@@ -29,7 +29,9 @@
           <div id="moreMenu" class="nav__menu" role="menu">
           <a role="menuitem" href="{{ url_for('main.about') }}">About</a>
           <a role="menuitem" href="{{ url_for('main.faq') }}">FAQ</a>
+          {% if user.track_period_data %}
           <a role="menuitem" href="{{ url_for('cycle.cycle') }}">Cycle Tracker</a>
+          {% endif %}
           <a href="{{ url_for('journal.journal') }}">Mood Journal</a>
           <a href="/recipe" class="btn">🍴 Open Recipe App</a>
           <a role="menuitem" href="{{ url_for('account.settings') }}">Settings</a>

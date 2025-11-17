@@ -7,10 +7,12 @@ import {
 } from "./ct_ui.js";
 
 import { calcFertileDays, calcOvulationDays } from "./ct_fertility.js";
+import { sortDates, getMatchingEndDate, nextPredictionMessage } from "./ct_helpers.js";
 
 // DOM elements that will be manipulated throughout the program
 const projectionEL = document.querySelector('.projected_date');
 const countdownEL = document.querySelector('.days_countdown');
+const clearButtonEL = document.querySelector('.clear-button');
 
 let expStartDates = []; // stores marked start dates
 let expEndDates = []; // stores marked end dates
@@ -53,8 +55,9 @@ window.addEventListener("DOMContentLoaded", async () => {
 
         if (data.period_length) periodLength = data.period_length;
         if (data.cycle_length) cycleLength = data.cycle_length;
+        if (data.fertility_tracking !== undefined) fertilityTracking = data.fertility_tracking;
 
-        if (fertilityTracking == true) {
+        if (fertilityTracking) {
             ovulationDays = calcOvulationDays(cycleLength, predictedStart);
             fertileDays = calcFertileDays(cycleLength);
         } else { 
@@ -71,50 +74,44 @@ window.addEventListener("DOMContentLoaded", async () => {
     }
 });
 
-function sortDates(arr) {
-  return arr.sort((a, b) => {
-    const [am, ad, ay] = a.split("-").map(Number);
-    const [bm, bd, by] = b.split("-").map(Number);
-    const da = new Date(ay, am - 1, ad);
-    const db = new Date(by, bm - 1, bd);
-    return da - db; // if negative: a comes before b, if positive: a comes after b
-  });
-}
-
 function updateSummary() {
     if (!expStartDates.length || !cycleLength) return;
 
     const today = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
     const lastStart = expStartDates[expStartDates.length - 1];
     const [m, d, y] = lastStart.split("-").map(Number);
-    const lastStartDate = new Date(y, m - 1, d);
+    const cycleStart = new Date(y, m - 1, d);
 
-    // predicted next start
-    const nextStart = new Date(lastStartDate);
-    nextStart.setDate(lastStartDate.getDate() + cycleLength - 1);
+    // find corresponding end date (if any)
+    const cycleEnd = getMatchingEndDate(cycleStart, expEndDates);
 
-    // days left until next start
-    const daysDiff = (nextStart - lastStartDate) / (1000 * 3600 * 24);
-    const todayOffset = (today - lastStartDate) / (1000 * 3600 * 24);
-    const daysLeft = Math.floor(daysDiff - todayOffset);
+    // determine if period is ongoing
+    let dayOfCycle = Math.floor((today - cycleStart) / (1000 * 3600 * 24)) + 1;
+    let periodOngoing = !cycleEnd || cycleEnd >= today;
 
-    projectionEL.innerHTML = `Projected start date is ${dmObj.months[nextStart.getMonth()]} ${nextStart.getDate()}`;
-    
-    if (daysLeft < 0) { // accounts for negative numbers and late starts
-        if (daysLeft == -1) {
-            countdownEL.innerHTML = `1 day late`;
-        } else {
-            countdownEL.innerHTML = `${Math.abs(daysLeft)} days late`;
-        }
+    if (periodOngoing && (dayOfCycle > 0)) {
+        // mid-period
+        countdownEL.innerHTML = `Day ${dayOfCycle}`;
+        const nextStart = cyclePrediction(cycleStart);
+        projectionEL.innerHTML = `Projected start date is ${dmObj.months[nextStart.getMonth()]} ${nextStart.getDate()}`;
     } else {
-        if (daysLeft == 1) {
-            countdownEL.innerHTML = `1 day left`;
-        } else {
-            countdownEL.innerHTML = `${daysLeft} days left`;
-        }
+        // period over → next predicted start
+        const predictedStartDate = cyclePrediction(cycleStart);
+        predictedStart = predictedStartDate;
+        nextPredictionMessage(predictedStartDate, today, countdownEL, projectionEL, dmObj);
     }
 
-    predictedStart = nextStart; // ensures that predictedStart is the right date
+    // recalc fertility/ovulation for current cycleStart
+    if (fertilityTracking) {
+        ovulationDays = calcOvulationDays(cycleLength, cycleStart);
+        fertileDays = calcFertileDays(cycleLength);
+    } else {
+        ovulationDays = [];
+        fertileDays = [];
+        deleteFertilityMarks();
+    }
+
+    displayCalendar();
     markPrediction();
 }
 
@@ -257,6 +254,12 @@ function markPrediction() {
     })
 }
 
+function deleteFertilityMarks() {
+    document.querySelectorAll('.fertile, .ovulation').forEach(el => {
+        el.classList.remove('fertile', 'ovulation');
+    });
+}
+
 function handleToggle(toggleType, checked) {
     const selectedDay = document.querySelector('.selected');
     if (!selectedDay) {
@@ -280,17 +283,6 @@ function handleToggle(toggleType, checked) {
                 predictedStart = cyclePrediction(cycleStart);
                 
                 markExpected();
-
-                const dayCount = Math.floor((today - cycleStart) / (1000 * 3600 * 24)) + 1;
-                
-                if (today > cycleStart) {
-                    countdownEL.innerHTML = `Day ${dayCount}`;
-                } else {
-                    countdownEL.innerHTML = `Day --`
-                }
-                
-                projectionEL.innerHTML = `Projected start date is ${dmObj.months[predictedStart.getMonth()]} ${predictedStart.getDate()}`;
-                
                 markPrediction();
 
                 // log cycle start
@@ -304,8 +296,8 @@ function handleToggle(toggleType, checked) {
             }
         } else {
             // remove start/end and rebuild marked dates immediately
-            deleteExpected(selectedDay); // pass the clicked day
             selectedDay.classList.remove('start-marked');
+            deleteExpected(selectedDay); // pass the clicked day
 
             // remove cycle start
             deleteCycleEntry({
@@ -323,14 +315,6 @@ function handleToggle(toggleType, checked) {
                 expEndDates.push(dateKey);
                 selectedDay.classList.add('end-marked');
 
-                projectionEL.innerHTML = `Projected start date is ${dmObj.months[predictedStart.getMonth()]} ${predictedStart.getDate()}`;
-            
-                let daysDiff = (predictedStart - cycleStart) / (1000 * 3600 * 24);
-                let todayOffset = (today - cycleStart) / (1000 * 3600 * 24);
-                let daysLeft = Math.floor(daysDiff - todayOffset);
-
-                countdownEL.innerHTML = `${daysLeft} days left`;
-
                 // log cycle end
                 sendCycleEntry({
                     end_dates: expEndDates.slice(),
@@ -344,12 +328,6 @@ function handleToggle(toggleType, checked) {
             expEndDates = expEndDates.filter(d => d !== dateKey);
             selectedDay.classList.remove('end-marked');
 
-            if (cycleStart) {
-                const today = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
-                const dayCount = Math.floor((today - cycleStart) / (1000 * 3600 * 24)) + 1;
-                countdownEL.innerHTML = `Day ${dayCount}`;
-            }
-
             // remove cycle end
             deleteCycleEntry({
                 end_dates: dateKey,
@@ -360,7 +338,20 @@ function handleToggle(toggleType, checked) {
             });
         }
     }
+    updateSummary();
 }
+
+clearButtonEL.addEventListener('click', () => {
+    console.log("Button pressed");
+    clearAllEntries({
+        start_dates: [],
+        end_dates: [],
+        marked_dates: [],
+        period_length: periodLength,
+        cycle_length: cycleLength,
+        client_ts: new Date().toISOString()
+    });
+})
 
 // sends changed data based on additions
 async function sendCycleEntry(payload) {
@@ -387,6 +378,26 @@ async function sendCycleEntry(payload) {
 async function deleteCycleEntry(payload) {
     try {
         const url = window.CYCLE_DELETE || "/cycle_delete";
+        const res = await fetch(url, {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            credentials: "same-origin",
+            body: JSON.stringify(payload)
+        });
+        if (!res.ok) {
+            const err = await res.json().catch(()=>({}));
+            console.warn("cycle-delete error", err);
+        }
+        return res.ok;
+    } catch (e) {
+        console.error("deleteCycleEntry failed", e);
+        return false;
+    }
+}
+
+async function clearAllEntries(payload) {
+    try {
+        const url = window.CYCLE_clear || "/cycle_clear";
         const res = await fetch(url, {
             method: "POST",
             headers: {"Content-Type": "application/json"},

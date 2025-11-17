@@ -244,7 +244,7 @@ def account_save_recovery():
     return redirect(url_for("account.account"))
 
 #SETTINGS
-@account_bp.route("/settings", methods=['GET', 'POST'])
+@account_bp.route("/settings", methods=['GET', 'POST', 'DELETE'])
 def settings():
     uid = current_user_id()
     if not uid:
@@ -291,6 +291,7 @@ def settings():
 
         cycle_length = safe_int(request.form.get("cycle_length"))
         period_length = safe_int(request.form.get("period_length"))
+        fertility_tracking = bool(request.form.get("fertility"))
 
         updates = {}
         period_var = {}
@@ -327,21 +328,35 @@ def settings():
 
         # Update preferences
         updates["notifications_enabled"] = notifications
-        updates["track_period_data"] = period_tracking
         updates["pref_theme"] = bg_theme
 
         # Update period related info
-        if cycle_length is not None:
-            period_var["cycle_length"] = cycle_length
-        if period_length is not None:
-            period_var["period_length"] = period_length
+        #if period_tracking is not None:
 
-        if period_var:
-            cycle_entries().update_one(
-                {"user_id": uid},
-                {"$set": period_var},
-                upsert=True
+        confirm_delete = request.form.get('confirm_delete_period') == '1'
+
+        if confirm_delete:
+            period_tracking = False
+            
+        updates["track_period_data"] = period_tracking
+        if period_tracking == False:
+            cycle_entries().delete_one(
+                {"user_id": uid}
             )
+        else:
+            if cycle_length is not None:
+                period_var["cycle_length"] = cycle_length
+            if period_length is not None:
+                period_var["period_length"] = period_length
+            if fertility_tracking is not None:
+                period_var["fertility_tracking"] = fertility_tracking
+
+            if period_var:
+                cycle_entries().update_one(
+                    {"user_id": uid},
+                    {"$set": period_var},
+                    upsert=True
+                )
 
         if updates:
             users().update_one({"_id": user["_id"]}, {"$set": updates})

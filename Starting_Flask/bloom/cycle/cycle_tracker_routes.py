@@ -79,6 +79,33 @@ def cycle_delete():
         return jsonify({"ok": True}), 201
     except Exception as e:
         return jsonify({"error": str(e)}), 500
+    
+@cycle_bp.route("/cycle_clear", methods=["POST"])
+def cycle_clear():
+    uid = current_user_id()
+    if not uid:
+        return jsonify({"error": "auth required"}), 401
+    data = request.get_json(silent=True) or {}
+    try:
+        user_id = uid
+        cycle_entries().update_one(
+            {"user_id": user_id},
+            {
+                "$set": {
+                    "start_dates": data.get("start_dates"),
+                    "end_dates": data.get("end_dates"),
+                    "marked_dates": data.get("marked_dates"),
+                    "period_length": int(data.get("period_length")) if data.get("period_length") else None,
+                    "cycle_length": int(data.get("cycle_length")) if data.get("cycle_length") else None,
+                    "client_ts": data.get("client_ts"),
+                    "server_ts": datetime.now(timezone.utc)
+                }
+            },
+            upsert=False
+        )
+        return jsonify({"ok": True}), 201
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
 
 @cycle_bp.route("/get_cycle", methods=["GET"])
 def get_cycle():
