@@ -332,6 +332,8 @@ def settings():
         updates["pref_theme"] = bg_theme
 
         # Update period related info
+        if period_tracking is not None:
+            updates["track_period_data"] = period_tracking
         if cycle_length is not None:
             period_var["cycle_length"] = cycle_length
         if period_length is not None:
