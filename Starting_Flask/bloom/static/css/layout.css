@@ -28,6 +28,14 @@
     --jour-entry-bord: #f48db4;
     --maxchar: rgb(119, 5, 5);
 
+    /* period tracker */
+    --period-today:  #75b3f0;
+    --underline: #f8c8dc;
+    --dummyclr: #7a7a7a;
+    --ovulation: #b895ff;
+    --fertile: #ea8bc6;
+    --end: #d87093;
+
 }
 
 @media (prefers-color-scheme: dark){
@@ -61,5 +69,17 @@
         --jour-entry-bord: #c04876;
         --maxchar: rgb(129, 4, 4);
 
+        /* period tracker */
+        --period-today: #3391ef;
+        --underline: #ff83b7;
+        --dummyclr: #969696;
+        --ovulation: #9865fe;
+        --fertile: #ca5da1;
+        --end: #c2416c;
+
+    }
+
+    body::before {
+        filter: brightness(1) invert(1);
     }
 }

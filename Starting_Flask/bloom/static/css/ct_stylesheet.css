@@ -1,26 +1,29 @@
-:root {
-	--calendar-bg-color: snow; /*was #f7dce7*/
-	--calendar-font-color: #232323;
-	--weekdays-border-botton-color: #f8c8dc; 
-	--calendar-date-hover-color: #f0bcd0;
-	--calendar-dummy-color: #7a7a7a;
-	--calendar-current-date-color: #f48db4; /*was #c9356c*/
-	--calendar-today-color: #75b3f0;
-}
-
 * {
 	padding: 0;
 	margin: 0;
+    color: var(--text);
 	box-sizing: border-box;
 }
 
 body {
-	background-image: url(../img/cycle_tracker_bg.jpg);
 	background-repeat: no-repeat;
 	background-position: center top;
 	background-size: cover;
 	background-attachment: fixed;
-	background-color: #f0f0f0;
+	background-color: var(--bg);
+}
+
+body::before{
+	content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+
+	background-image: url(../img/cycle_tracker_bg.jpg);
+    transition: filter 0.3s ease;
 }
 
 .title {
@@ -31,7 +34,7 @@ body {
 	margin-top: 1em;
 	margin-bottom: 1em;
 	letter-spacing: normal;
-	color: #e55e99;
+	color: var(--navbg);
 }
 
 .projected_date {
@@ -39,7 +42,7 @@ body {
 	margin-top: 1em;
 	text-align: center;
 	letter-spacing: normal;
-	color: #e55e99;
+	color: var(--navbg);
 	font-weight: bold;
 }
 
@@ -48,7 +51,7 @@ body {
   margin-top: 0.83em;
   text-align: center;
   letter-spacing: normal;
-  color: #e55e99;
+  color: var(--navbg);
 }
 
 .outer_container {
@@ -83,9 +86,9 @@ body {
 }
 
 .calendar {
-	background-color: var(--calendar-bg-color);
-	color: var(--calendar-font-color);
-	border: 1px solid var(--calendar-current-date-color);
+	background-color: var(--bg);
+	color: var(--text);
+	border: 1px solid var(--jour-entrybg);
 	border-radius: 5px;
 	max-width: 450px;
 	min-width: 380px;
@@ -124,15 +127,15 @@ body {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	background-color: var(--calendar-current-date-color);
+	background-color: var(--jour-entrybg);
 	padding: 0.7rem;
 	margin-bottom: 1rem;
 	border-radius: 5px;
 }
 
 .current_datetime .daytxt {
-	background-color: var(--calendar-today-color);
-	color: var(--calendar-font-color);
+	background-color: var(--period-today);
+	color: var(--text);
 	border-radius: 5px;
 	padding: 0.5rem 1rem;
 }
@@ -156,7 +159,7 @@ body {
 }
 
 .days_date .days li {
-	border-bottom: 2px solid var(--weekdays-border-botton-color);
+	border-bottom: 2px solid var(--underline);
 	margin: 0 0.2rem;
 }
 
@@ -168,55 +171,57 @@ body {
 	justify-content: center;
 	cursor: pointer;
 	border-radius: 5px;
-	color: var(--calendar-font-color);
+	color: var(--text);
 }
 
 .dates li:hover {
-	background-color: var(--calendar-date-hover-color);
-	color: var(--calendar-bg-color)
+	background-color: var(--underline);
+	color: var(--bg)
 }
 
 .dates li.dummy {
-	color: var(--calendar-dummy-color);
+	color: var(--dummyclr);
 }
 
 .dates .predicted {
 	background-color: transparent;
 	border-bottom: 6px solid #a0a0a0;
 	padding-bottom: 6px;
+	background: var(--read-only);
 }
 
 .dates .ovulation {
 	background-color: transparent;
 	border-bottom: 6px solid mediumpurple;
 	padding-bottom: 6px;
+	background: var(--ovulation);
 }
 
 .dates .fertile {
-	background-color: transparent;
-	border-bottom: 6px solid plum;
-	padding-bottom: 6px;
+	background: plum;
 }
 
 .dates .today {
-	background: var(--calendar-today-color);
+	background: var(--period-today);
 }
 
 .dates .selected {
-	background: #3dbd3d;
-	box-shadow: 0 4.5px rgba(0, 0, 0, 0.15);
+	background: var(--navbg);
+	box-shadow: 0 4.5px var(--shadow);
 }
 
 .dates .marked {
 	background-color: transparent;
 	border-bottom: 6px solid pink;
 	padding-bottom: 6px;
+	background: var(--settborder);
 }
 
 .dates .start-marked, .dates .end-marked {
 	background-color: transparent;
 	border-bottom: 6px solid palevioletred;
 	padding-bottom: 6px;
+	background: var(--end);
 }
 
 .real-day {
@@ -300,7 +305,7 @@ fieldset legend {
 	left: 0;
 	right: 0;
 	bottom: 0;
-	background-color: #ccc;
+	background-color: var(--journalbg);
 	-webkit-transition: .4s;
 	transition: .4s;
 }
@@ -312,17 +317,17 @@ fieldset legend {
 	width: 26px;
 	left: 4px;
 	bottom: 4px;
-	background-color: white;
+	background-color: var(--bg);
 	-webkit-transition: .4s;
 	transition: .4s;
 }
 
 input:checked + .slider {
-	background-color: mediumvioletred;
+	background-color: var(--click);
 }
 
 input:focus + .slider {
-	box-shadow: 0 0 1px mediumvioletred;
+	box-shadow: 0 0 1px var(--click);
 }
 
 input:checked + .slider:before {
