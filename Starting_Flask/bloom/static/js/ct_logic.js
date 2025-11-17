@@ -53,8 +53,9 @@ window.addEventListener("DOMContentLoaded", async () => {
 
         if (data.period_length) periodLength = data.period_length;
         if (data.cycle_length) cycleLength = data.cycle_length;
+        if (data.fertility_tracking !== undefined) fertilityTracking = data.fertility_tracking;
 
-        if (fertilityTracking == true) {
+        if (fertilityTracking) {
             ovulationDays = calcOvulationDays(cycleLength, predictedStart);
             fertileDays = calcFertileDays(cycleLength);
         } else { 
@@ -87,34 +88,51 @@ function updateSummary() {
     const today = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
     const lastStart = expStartDates[expStartDates.length - 1];
     const [m, d, y] = lastStart.split("-").map(Number);
-    const lastStartDate = new Date(y, m - 1, d);
+    const cycleStart = new Date(y, m - 1, d);
 
-    // predicted next start
-    const nextStart = new Date(lastStartDate);
-    nextStart.setDate(lastStartDate.getDate() + cycleLength - 1);
+    // find corresponding end date (if any)
+    const lastEnd = expEndDates.length ? expEndDates[expEndDates.length - 1] : null;
+    let cycleEnd = lastEnd
+        ? new Date(...lastEnd.split("-").map((n, i) => i === 0 ? n - 1 : n)) // MM-DD-YYYY to Date
+        : null;
 
-    // days left until next start
-    const daysDiff = (nextStart - lastStartDate) / (1000 * 3600 * 24);
-    const todayOffset = (today - lastStartDate) / (1000 * 3600 * 24);
-    const daysLeft = Math.floor(daysDiff - todayOffset);
+    // determine if period is ongoing
+    let dayOfCycle = Math.floor((today - cycleStart) / (1000 * 3600 * 24)) + 1;
+    let periodOngoing = !cycleEnd || cycleEnd >= today;
 
-    projectionEL.innerHTML = `Projected start date is ${dmObj.months[nextStart.getMonth()]} ${nextStart.getDate()}`;
-    
-    if (daysLeft < 0) { // accounts for negative numbers and late starts
-        if (daysLeft == -1) {
-            countdownEL.innerHTML = `1 day late`;
-        } else {
-            countdownEL.innerHTML = `${Math.abs(daysLeft)} days late`;
-        }
+    if (periodOngoing && dayOfCycle > 0) {
+        // mid-period
+        countdownEL.innerHTML = `Day ${dayOfCycle}`;
+        const nextStart = cyclePrediction(cycleStart);
+        projectionEL.innerHTML = `Projected start date is ${dmObj.months[nextStart.getMonth()]} ${nextStart.getDate()}`;
     } else {
-        if (daysLeft == 1) {
+        // period over → next predicted start
+        const predictedStartDate = cyclePrediction(cycleStart);
+        predictedStart = predictedStartDate;
+
+        const daysUntilNext = Math.ceil((predictedStartDate - today) / (1000 * 3600 * 24));
+        if (daysUntilNext < 0) {
+            countdownEL.innerHTML = `${Math.abs(daysUntilNext)} days late`;
+        } else if (daysUntilNext === 1) {
             countdownEL.innerHTML = `1 day left`;
         } else {
-            countdownEL.innerHTML = `${daysLeft} days left`;
+            countdownEL.innerHTML = `${daysUntilNext} days left`;
         }
+
+        projectionEL.innerHTML = `Projected start date is ${dmObj.months[predictedStartDate.getMonth()]} ${predictedStartDate.getDate()}`;
     }
 
-    predictedStart = nextStart; // ensures that predictedStart is the right date
+    // recalc fertility/ovulation for current cycleStart
+    if (fertilityTracking) {
+        ovulationDays = calcOvulationDays(cycleLength, cycleStart);
+        fertileDays = calcFertileDays(cycleLength);
+    } else {
+        ovulationDays = [];
+        fertileDays = [];
+        deleteFertilityMarks();
+    }
+
+    displayCalendar();
     markPrediction();
 }
 
@@ -257,6 +275,12 @@ function markPrediction() {
     })
 }
 
+function deleteFertilityMarks() {
+    document.querySelectorAll('.fertile, .ovulation').forEach(el => {
+        el.classList.remove('fertile', 'ovulation');
+    });
+}
+
 function handleToggle(toggleType, checked) {
     const selectedDay = document.querySelector('.selected');
     if (!selectedDay) {
@@ -280,17 +304,6 @@ function handleToggle(toggleType, checked) {
                 predictedStart = cyclePrediction(cycleStart);
                 
                 markExpected();
-
-                const dayCount = Math.floor((today - cycleStart) / (1000 * 3600 * 24)) + 1;
-                
-                if (today > cycleStart) {
-                    countdownEL.innerHTML = `Day ${dayCount}`;
-                } else {
-                    countdownEL.innerHTML = `Day --`
-                }
-                
-                projectionEL.innerHTML = `Projected start date is ${dmObj.months[predictedStart.getMonth()]} ${predictedStart.getDate()}`;
-                
                 markPrediction();
 
                 // log cycle start
@@ -304,8 +317,8 @@ function handleToggle(toggleType, checked) {
             }
         } else {
             // remove start/end and rebuild marked dates immediately
-            deleteExpected(selectedDay); // pass the clicked day
             selectedDay.classList.remove('start-marked');
+            deleteExpected(selectedDay); // pass the clicked day
 
             // remove cycle start
             deleteCycleEntry({
@@ -323,14 +336,6 @@ function handleToggle(toggleType, checked) {
                 expEndDates.push(dateKey);
                 selectedDay.classList.add('end-marked');
 
-                projectionEL.innerHTML = `Projected start date is ${dmObj.months[predictedStart.getMonth()]} ${predictedStart.getDate()}`;
-            
-                let daysDiff = (predictedStart - cycleStart) / (1000 * 3600 * 24);
-                let todayOffset = (today - cycleStart) / (1000 * 3600 * 24);
-                let daysLeft = Math.floor(daysDiff - todayOffset);
-
-                countdownEL.innerHTML = `${daysLeft} days left`;
-
                 // log cycle end
                 sendCycleEntry({
                     end_dates: expEndDates.slice(),
@@ -344,12 +349,6 @@ function handleToggle(toggleType, checked) {
             expEndDates = expEndDates.filter(d => d !== dateKey);
             selectedDay.classList.remove('end-marked');
 
-            if (cycleStart) {
-                const today = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
-                const dayCount = Math.floor((today - cycleStart) / (1000 * 3600 * 24)) + 1;
-                countdownEL.innerHTML = `Day ${dayCount}`;
-            }
-
             // remove cycle end
             deleteCycleEntry({
                 end_dates: dateKey,
@@ -360,6 +359,7 @@ function handleToggle(toggleType, checked) {
             });
         }
     }
+    updateSummary();
 }
 
 // sends changed data based on additions

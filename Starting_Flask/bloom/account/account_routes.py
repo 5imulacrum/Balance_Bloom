@@ -291,6 +291,7 @@ def settings():
 
         cycle_length = safe_int(request.form.get("cycle_length"))
         period_length = safe_int(request.form.get("period_length"))
+        fertility_tracking = bool(request.form.get("fertility"))
 
         updates = {}
         period_var = {}
@@ -335,6 +336,8 @@ def settings():
             period_var["cycle_length"] = cycle_length
         if period_length is not None:
             period_var["period_length"] = period_length
+        if fertility_tracking is not None:
+            period_var["fertility_tracking"] = fertility_tracking
 
         if period_var:
             cycle_entries().update_one(
