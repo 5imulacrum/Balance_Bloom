@@ -278,6 +278,11 @@ def settings():
         period_tracking = bool(request.form.get("period"))
         bg_theme = request.form.get("pref_theme", "")
 
+        #Sets to default if nothing is saved for the user.
+        bg_theme = request.form.get("pref_theme")
+        if not bg_theme:
+            bg_theme = "system"
+        
         def safe_int(val, default=None):
             try:
                 return int(val) if val not in (None, "") else default
