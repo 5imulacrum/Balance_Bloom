@@ -3,6 +3,7 @@
 <div class="form-row">
     <label for="theme-select">⭐ Theme Preferences</label>
     <select id="theme-select" name="pref_theme">
+    <option value="system" {% if current_theme == 'system' %}selected{% endif %}>Default</option>
     <option value="light" {% if current_theme == 'light' %}selected{% endif %}>Light</option>
     <option value="dark" {% if current_theme == 'dark' %}selected{% endif %}>Dark</option>
     </select>
