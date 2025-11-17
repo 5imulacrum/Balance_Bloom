@@ -36,6 +36,9 @@
     --fertile: #ea8bc6;
     --end: #d87093;
 
+    /* about page */
+    --about-shadow: #f7fafc;
+
 }
 
 @media (prefers-color-scheme: dark){
@@ -76,6 +79,9 @@
         --ovulation: #9865fe;
         --fertile: #ca5da1;
         --end: #c2416c;
+
+        /* about page */
+        --about-shadow: #303030;
 
     }
 
