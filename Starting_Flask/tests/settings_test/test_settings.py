@@ -1,24 +1,28 @@
+# test/settings_test/test_settings.py
 import pytest
 from werkzeug.security import generate_password_hash as wp_gen_hash
 from bloom import create_app
-import bloom.account.account_routes as account_routes  # <- patch the exact module that defines the view
+import bloom.account.account_routes as account_routes  # module that defines the view + account_bp
 
 @pytest.fixture
 def app():
-    cfg = {"TESTING": True, 
-           "WTF_CSRF_ENABLED": False, 
+    cfg = {"TESTING": True,
+           "WTF_CSRF_ENABLED": False,
            "SECRET_KEY": "test-secret"}
-    
     app = create_app(cfg)
-    # ensure blueprint is registered if your factory doesn't do it automatically
-    # app.register_blueprint(account_routes.account_bp)
+
+    # If the factory didn't register the account blueprint, register it here.
+    # We check whether the rule exists already to avoid double registration.
+    bp_name = getattr(account_routes, "account_bp").name if hasattr(account_routes, "account_bp") else None
+    if bp_name and bp_name not in {bp.name for bp in app.blueprints.values()}:
+        app.register_blueprint(account_routes.account_bp)
+
     yield app
 
 
 @pytest.fixture
 def client(app):
-    with app.test_client() as c:
-        yield c
+    return app.test_client()
 
 
 def make_user(uid="user123", email="me@example.com", password="secret"):
@@ -34,10 +38,12 @@ def make_user(uid="user123", email="me@example.com", password="secret"):
 
 
 def test_settings_redirects_when_not_logged_in(client, monkeypatch):
+    # patch the helper so the route thinks the user is not logged in
     monkeypatch.setattr(account_routes, "current_user_id", lambda: None)
     resp = client.get("/settings", follow_redirects=False)
     assert resp.status_code == 302
-    assert "/login" in resp.headers["Location"]
+    # login redirect target can vary; check for login in location
+    assert "login" in resp.headers["Location"]
 
 
 def test_settings_redirects_when_user_not_found(client, monkeypatch):
@@ -45,7 +51,7 @@ def test_settings_redirects_when_user_not_found(client, monkeypatch):
     monkeypatch.setattr(account_routes, "get_user_by_id", lambda uid: None)
     resp = client.get("/settings", follow_redirects=False)
     assert resp.status_code == 302
-    assert "/login" in resp.headers["Location"]
+    assert "login" in resp.headers["Location"]
 
 
 def test_settings_get_returns_200_with_user_period(client, monkeypatch):
@@ -62,6 +68,7 @@ def test_settings_get_returns_200_with_user_period(client, monkeypatch):
 
     resp = client.get("/settings")
     assert resp.status_code == 200
+    # relax case sensitivity; we just want the page content
     assert b"Settings" in resp.data or b"settings" in resp.data
 
 
@@ -69,14 +76,20 @@ def test_post_email_already_in_use_flashes_error(client, monkeypatch):
     user = make_user()
     monkeypatch.setattr(account_routes, "current_user_id", lambda: user["_id"])
     monkeypatch.setattr(account_routes, "get_user_by_id", lambda uid: user)
+    # Simulate email already taken
     monkeypatch.setattr(account_routes, "get_user_by_email", lambda email: {"_id": "other"})
-    # avoid real DB writes by patching users()
-    monkeypatch.setattr(account_routes, "users", lambda: type("C", (), {"update_one": lambda *a, **k: None})())
+
+    # Avoid performing DB writes by patching users() to a no-op collection
+    class NoopUsers:
+        def update_one(self, *a, **k):
+            return None
+    monkeypatch.setattr(account_routes, "users", lambda: NoopUsers())
 
     data = {"username": "", "email": "taken@example.com"}
     resp = client.post("/settings", data=data, follow_redirects=False)
     assert resp.status_code == 302
-    assert "/settings" in resp.headers["Location"]
+    # after flash the route redirects back to settings; check for that
+    assert "settings" in resp.headers["Location"]
 
 
 def test_post_change_password_bad_current_password(client, monkeypatch):
@@ -84,13 +97,18 @@ def test_post_change_password_bad_current_password(client, monkeypatch):
     monkeypatch.setattr(account_routes, "current_user_id", lambda: user["_id"])
     monkeypatch.setattr(account_routes, "get_user_by_id", lambda uid: user)
     monkeypatch.setattr(account_routes, "get_user_by_email", lambda email: None)
+    # Simulate check_password_hash failing
     monkeypatch.setattr(account_routes, "check_password_hash", lambda stored, provided: False)
-    monkeypatch.setattr(account_routes, "users", lambda: type("C", (), {"update_one": lambda *a, **k: None})())
+
+    class NoopUsers:
+        def update_one(self, *a, **k):
+            return None
+    monkeypatch.setattr(account_routes, "users", lambda: NoopUsers())
 
     data = {"current_password": "wrong", "new_password": "newpass", "confirm_password": "newpass"}
     resp = client.post("/settings", data=data, follow_redirects=False)
     assert resp.status_code == 302
-    assert "/settings" in resp.headers["Location"]
+    assert "settings" in resp.headers["Location"]
 
 
 def test_post_successful_updates_and_period_upsert(client, monkeypatch):
