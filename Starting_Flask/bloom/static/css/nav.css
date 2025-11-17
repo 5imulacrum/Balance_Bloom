@@ -25,6 +25,10 @@
     margin-right: 40px;
 }
 
+header h1.logo:hover {
+    color: #f48db4;
+}
+
 .header-avatar{
   position:absolute; right:16px; top:50%; transform:translateY(-50%);
   width:36px; height:36px; border-radius:999px; overflow:hidden;

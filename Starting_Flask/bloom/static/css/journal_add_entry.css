@@ -1,9 +1,9 @@
 .entry-form{
     width: 100%;
     height: 100%;
-    border: 5px solid #f48db4;
-    background-color: #f48db4;
-    border: 5px solid #f48db4;
+    color: var(--text);
+    background-color: var(--jour-entrybg);
+    border: 5px solid var(--jour-entry-bord);
     border-radius: 10px;
 }
 .button-container{
@@ -17,7 +17,9 @@ input[type=text] {
     margin: 10px 0;
     font-size: 16px;
     box-sizing: border-box;
-    border: 5px solid #f48db4;
+    color: var(--text);
+    background-color: var(--bg);
+    border: 5px solid var(--jour-entry-bord);
     border-radius: 10px;
 }
 /* styling for the textbox*/
@@ -26,9 +28,10 @@ textarea {
     height: 400px;
     padding: 10px;
     box-sizing: border-box;
-    border: 5px solid #f48db4;
+    color: var(--text);
+    border: 5px solid var(--jour-entry-bord);
     border-radius: 15px;
-    background-color: #f8f8f8;
+    background-color: var(--bg);
     font-size: 16px;
 
     white-space: pre-wrap;
@@ -40,14 +43,17 @@ textarea {
 }
 /* styling for the buttons*/    
 .button {
+    color: #ffffff;
+    background-color: var(--navbg);
+    border: 5px solid var(--jour-entry-bord);
     width: 150px;
     height: 50px;
     padding: 15px 20px; 
     font-size: 16px;
 }
 .mood-selection:hover {
-    background-color: #c87394;
-  }
+  background-color: var(--jour-shadow);
+}
 
 .mood-selection {
   border: none;
@@ -69,16 +75,16 @@ textarea {
 }
 
 .mood-selection.selected {
-  border: 3px solid #4CAF50;
+  border: 3px solid var(--card-border);
   border-radius: 8px;
-  background-color: #f0fff0;
+  background-color: var(--bg);
 }
 .char-counter {
     font-size: 0.85rem;
-    color: #666;
+    color: var(--otherText);
     display: block;
     margin-top: 4px;
 }
 .char-counter.exceeded {
-    color: red;
+    color: var(--maxchar);
 }

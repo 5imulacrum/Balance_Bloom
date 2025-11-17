@@ -22,6 +22,10 @@
     /* journal entry */
     --journalbg: #cccccc;
     --jour-border: #f48db4;
+    --jour-shadow: #c87394;
+    --jour-entrybg: #f48db4;
+    --jour-entry-bord: #f48db4;
+    --maxchar: rgb(119, 5, 5);
 
 }
 
@@ -50,6 +54,10 @@
         /* journal entry */
         --journalbg: #413e3e;
         --jour-border: #d85c8c;
+        --jour-shadow: #c87394;
+        --jour-entrybg: #d63874;
+        --jour-entry-bord: #d63874;
+        --maxchar: rgb(129, 4, 4);
 
     }
 }
