@@ -54,9 +54,9 @@
         /* journal entry */
         --journalbg: #413e3e;
         --jour-border: #d85c8c;
-        --jour-shadow: #c87394;
-        --jour-entrybg: #d63874;
-        --jour-entry-bord: #d63874;
+        --jour-shadow: #a8325f;
+        --jour-entrybg: #c04876;
+        --jour-entry-bord: #c04876;
         --maxchar: rgb(129, 4, 4);
 
     }
