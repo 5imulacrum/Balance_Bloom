@@ -192,13 +192,13 @@ body::before{
 
 .dates .ovulation {
 	background-color: transparent;
-	border-bottom: 6px solid mediumpurple;
+	border-bottom: 6px solid var(--ovulation);
 	padding-bottom: 6px;
 	background: var(--ovulation);
 }
 
 .dates .fertile {
-	background: plum;
+	background: var(--fertile);
 }
 
 .dates .today {
@@ -212,14 +212,14 @@ body::before{
 
 .dates .marked {
 	background-color: transparent;
-	border-bottom: 6px solid pink;
+	border-bottom: 6px solid var(--settborder);
 	padding-bottom: 6px;
 	background: var(--settborder);
 }
 
 .dates .start-marked, .dates .end-marked {
 	background-color: transparent;
-	border-bottom: 6px solid palevioletred;
+	border-bottom: 6px solid var(--end);
 	padding-bottom: 6px;
 	background: var(--end);
 }
@@ -230,7 +230,7 @@ body::before{
 
 /* Formatting the legend */
 .legend fieldset {
-	background-color: snow;
+	background-color: var(--bg);
 	border: 1px solid var(--calendar-current-date-color);
 	border-radius: 5px;
 	padding: 0.5rem;
@@ -260,7 +260,7 @@ fieldset legend {
 	width: 15px;
 	height: 15px;
 	margin-right: 8px;
-	border: 1px solid #ccc;
+	border: 1px solid var(--journalbg);
 }
 
 /* Formatting individual entries in the legend */
@@ -269,19 +269,19 @@ fieldset legend {
 }
 
 .color-box.period {
-	background-color: pink;
+	background-color: var(--settborder);
 }
 
 .color-box.future {
-	background-color: #a0a0a0;
+	background-color: var(--read-only);
 }
 
 .color-box.ovulation {
-	background-color: mediumpurple;
+	background-color: var(--ovulation);
 }
 
 .color-box.fertile {
-	background-color: plum;
+	background-color: var(--fertile);
 }
 
 .switch {
