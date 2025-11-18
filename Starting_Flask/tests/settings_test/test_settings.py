@@ -6,16 +6,19 @@ import bloom.account.account_routes as account_routes  # module that defines the
 
 @pytest.fixture
 def app():
-    cfg = {"TESTING": True,
-           "WTF_CSRF_ENABLED": False,
-           "SECRET_KEY": "test-secret"}
-    app = create_app(cfg)
+    app = create_app()
 
+    app.config.update({
+        "TESTING": True,
+        "WTF_CSRF_ENABLED": False,
+        "SECRET_KEY": "test-secret",
+        # no need to set MONGO_URI here because conftest set it for Config; you can include it if you want
+    })
     # If the factory didn't register the account blueprint, register it here.
     # We check whether the rule exists already to avoid double registration.
-    bp_name = getattr(account_routes, "account_bp").name if hasattr(account_routes, "account_bp") else None
-    if bp_name and bp_name not in {bp.name for bp in app.blueprints.values()}:
-        app.register_blueprint(account_routes.account_bp)
+    bp = getattr(account_routes, "account_bp", None)
+    if bp and bp.name not in app.blueprints:
+        app.register_blueprint(bp)
 
     yield app
 
