@@ -1,8 +1,9 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./index.css"; // Assuming this is your main CSS
 
 // Import Data
 import { RecommendedRecipes } from "./data/constants";
+import { captureFavorites } from "./components/DatabaseConnection";
 
 // Import Components
 import FoodPyramid from "./components/FoodPyramid";
@@ -27,6 +28,11 @@ function App() {
       setFavorites([...favorites, recipe]);
     }
   };
+
+  useEffect(() => {
+    console.log("🔥 favorites changed:", favorites);
+    captureFavorites(favorites, { pretty: true }); // optional
+  }, [favorites]);
   
   // Decide which list to show
   const showPopular = !hasSearched && recipes.length === 0;
