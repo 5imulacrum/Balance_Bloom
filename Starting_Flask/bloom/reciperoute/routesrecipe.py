@@ -10,6 +10,7 @@ api_bp = Blueprint("api", __name__, url_prefix="/api")
 def api_recipes():
     diet = request.args.get("diet", "")
     time = request.args.get("maxReadyTime", "")
+    mealType = request.args.get("type", "")  
     api_key = current_app.config.get("SPOONACULAR_KEY") or None
     if not api_key:
         api_key = os.environ.get("SPOONACULAR_KEY")
@@ -20,6 +21,8 @@ def api_recipes():
         url += f"&diet={diet}"
     if time:
         url += f"&maxReadyTime={time}"
+    if mealType:
+        url += f"&type={mealType}"
     try:
         r = requests.get(url)
         r.raise_for_status()
