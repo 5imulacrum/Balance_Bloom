@@ -1,32 +1,7 @@
 # test/settings_test/test_settings.py
 import pytest
 from werkzeug.security import generate_password_hash as wp_gen_hash
-from bloom import create_app
 import bloom.account.account_routes as account_routes  # module that defines the view + account_bp
-
-@pytest.fixture
-def app():
-    app = create_app()
-
-    app.config.update({
-        "TESTING": True,
-        "WTF_CSRF_ENABLED": False,
-        "SECRET_KEY": "test-secret",
-        # no need to set MONGO_URI here because conftest set it for Config; you can include it if you want
-    })
-    # If the factory didn't register the account blueprint, register it here.
-    # We check whether the rule exists already to avoid double registration.
-    bp = getattr(account_routes, "account_bp", None)
-    if bp and bp.name not in app.blueprints:
-        app.register_blueprint(bp)
-
-    yield app
-
-
-@pytest.fixture
-def client(app):
-    return app.test_client()
-
 
 def make_user(uid="user123", email="me@example.com", password="secret"):
     return {
