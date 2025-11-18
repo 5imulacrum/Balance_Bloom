@@ -48,13 +48,7 @@ class JournalLogic:
             "mood": mood.strip()
         }
         self.db.create_entry(entry)
-        MAX_TITLE_LENGTH = 100
-        MAX_CONTENT_LENGTH = 5000
-        if len(title.strip()) > MAX_TITLE_LENGTH:
-            raise ValueError(f"Title exceeds maximum length of {MAX_TITLE_LENGTH} characters.")
-        if len(content.strip()) > MAX_CONTENT_LENGTH:
-            raise ValueError(f"Content exceeds maximum length of {MAX_CONTENT_LENGTH} characters.")
-
+        
 
     # updates existing daily entry baised on user input
     def update_daily_entry(self, user_id, title, content, mood):
@@ -64,13 +58,7 @@ class JournalLogic:
             "last_edit": datetime.now(timezone.utc),
             "mood": mood.strip()
         })
-        MAX_TITLE_LENGTH = 100
-        MAX_CONTENT_LENGTH = 5000
-        if len(title.strip()) > MAX_TITLE_LENGTH:
-            raise ValueError(f"Title exceeds maximum length of {MAX_TITLE_LENGTH} characters.")
-        if len(content.strip()) > MAX_CONTENT_LENGTH:
-            raise ValueError(f"Content exceeds maximum length of {MAX_CONTENT_LENGTH} characters.")
-
+        
     
     # deletes a daily entry
     def delete_daily_entry(self,user_id):
