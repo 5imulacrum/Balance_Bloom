@@ -2,8 +2,15 @@ from flask import Blueprint, request, jsonify, current_app
 import os
 import requests
 from flask_cors import cross_origin
+from pymongo import MongoClient
 
 api_bp = Blueprint("api", __name__, url_prefix="/api")
+
+def send_favorites():
+    uri = current_app.config.get("MONGO_URI")
+    client = MongoClient(uri, tz_aware=True)
+    db_recipe = client["Recipes"]
+    return db_recipe["Favorites"]
 
 @api_bp.route("/recipe", methods=["GET"])
 @cross_origin(origin="http://localhost:3000")
@@ -30,3 +37,7 @@ def api_recipes():
         return jsonify(data.get("results", []))
     except Exception as e:
         return jsonify({"error": str(e)}), 500
+    
+@api_bp.route("/recipe/fetch-favorites", methods=["GET", "POST"])
+def update_favorites(): # will be expanded upon to handle updates to database
+    pass
