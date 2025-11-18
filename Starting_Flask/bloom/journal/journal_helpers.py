@@ -10,6 +10,9 @@ mood_to_file = {
     "bad": "emotion5.png"
 }
 class JournalLogic:
+    MAX_TITLE_LENGTH = 100
+    MAX_CONTENT_LENGTH = 5000
+
     # 
     def __init__(self, db: JournalDB):
         self.db = db
@@ -28,6 +31,14 @@ class JournalLogic:
             "last_edit": entry.get("last_edit").isoformat() if entry.get("last_edit") else ""
         }
     
+    #Validation helper funtion for title and content length
+    def validate_entry_length(self, title, content):
+        if len(title.strip()) > self.MAX_TITLE_LENGTH:
+            raise ValueError(f"Title exceeds maximum length of {self.MAX_TITLE_LENGTH} characters.")
+        if len(content.strip()) > self.MAX_CONTENT_LENGTH:
+            raise ValueError(f"Content exceeds maximum length of {self.MAX_CONTENT_LENGTH} characters.")
+        
+
     # retrives the daily entry and formats it 
     def get_daily_entry(self,user_id):
         entry = self.db.get_daily_entry(user_id)
@@ -35,6 +46,12 @@ class JournalLogic:
 
     # adds new entry based on user input
     def create_entry(self, user_id, title, content, mood):
+        title = title.strip()
+        content = content.strip()
+
+        # validate title and content length
+        self.validate_entry_length(title, content)
+
         existing_entry = self.db.get_daily_entry(user_id)
         if existing_entry:
             raise ValueError("Entry for today already exists")
@@ -48,29 +65,23 @@ class JournalLogic:
             "mood": mood.strip()
         }
         self.db.create_entry(entry)
-        MAX_TITLE_LENGTH = 100
-        MAX_CONTENT_LENGTH = 5000
-        if len(title.strip()) > MAX_TITLE_LENGTH:
-            raise ValueError(f"Title exceeds maximum length of {MAX_TITLE_LENGTH} characters.")
-        if len(content.strip()) > MAX_CONTENT_LENGTH:
-            raise ValueError(f"Content exceeds maximum length of {MAX_CONTENT_LENGTH} characters.")
-
+        
 
     # updates existing daily entry baised on user input
     def update_daily_entry(self, user_id, title, content, mood):
+        title = title.strip()
+        content = content.strip()
+
+        # validate title and content length
+        self.validate_entry_length(title, content)
+
         self.db.update_daily_entry(user_id, {
             "title": title.strip(),
             "content": content.strip(),
             "last_edit": datetime.now(timezone.utc),
             "mood": mood.strip()
         })
-        MAX_TITLE_LENGTH = 100
-        MAX_CONTENT_LENGTH = 5000
-        if len(title.strip()) > MAX_TITLE_LENGTH:
-            raise ValueError(f"Title exceeds maximum length of {MAX_TITLE_LENGTH} characters.")
-        if len(content.strip()) > MAX_CONTENT_LENGTH:
-            raise ValueError(f"Content exceeds maximum length of {MAX_CONTENT_LENGTH} characters.")
-
+        
     
     # deletes a daily entry
     def delete_daily_entry(self,user_id):
