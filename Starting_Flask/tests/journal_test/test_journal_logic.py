@@ -58,7 +58,22 @@ class TestJournalLogic(unittest.TestCase):
         # Should not create entry if validation fails
         self.mock_db.create_entry.assert_not_called()
 
-    
+    def test_create_entry_content_too_long(self):
+        """Test that content exceeding max length raises ValueError."""
+        self.mock_db.get_daily_entry.return_value = None
+        long_content = "C" * 5001  # exceeds 5000 characters
+
+        with self.assertRaises(ValueError) as context:
+            self.logic.create_entry(self.user_id, "Valid Title", long_content, "ok")
+
+        self.assertIn("Content exceeds maximum length", str(context.exception))
+        self.mock_db.create_entry.assert_not_called()
+
+    def test_delete_daily_entry_calls_db(self):
+        """Test that deleting an entry calls the DB method."""
+        self.logic.delete_daily_entry(self.user_id)
+        self.mock_db.delete_daily_entry.assert_called_once_with(self.user_id)
+
 
 if __name__ == "__main__":
     unittest.main()
