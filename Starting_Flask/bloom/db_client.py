@@ -28,8 +28,12 @@ def init_db_collections(app):
     dbCYCLE = client["Cycle_Tracker"]
     cycle_entries = dbCYCLE["Cycle_entry"]
 
+    dbRECIPE = client["Recipes"]
+    favorites = dbRECIPE["Favorites"]
+
     # expose collections on app for simple access
     app.mongo_client = client
     app.users = users
     app.journal_entries = journal_entries
     app.cycle_entries = cycle_entries
+    app.favorites = favorites

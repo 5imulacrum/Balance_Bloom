@@ -1,9 +1,17 @@
 from flask import Blueprint, request, jsonify, current_app
+from ..utils import current_user_id
 import os
 import requests
 from flask_cors import cross_origin
+from pymongo import MongoClient
 
 api_bp = Blueprint("api", __name__, url_prefix="/api")
+
+def favorites_entries():
+    uri = current_app.config.get("MONGO_URI")
+    client = MongoClient(uri, tz_aware=True)
+    db_recipe = client["Recipes"]
+    return db_recipe["Favorites"]
 
 @api_bp.route("/recipe", methods=["GET"])
 @cross_origin(origin="http://localhost:3000")
@@ -29,4 +37,55 @@ def api_recipes():
         data = r.json()
         return jsonify(data.get("results", []))
     except Exception as e:
+        return jsonify({"error": str(e)}), 500
+    
+@api_bp.route("/recipe/get-favorites", methods=["GET"])
+def get_favorites():
+    uid = current_user_id()
+    if not uid:
+        return jsonify({"error": "auth required"}), 401
+    
+    doc = favorites_entries().find_one(
+        {"user_id": uid},
+        {"_id": 0, "recipes": 1}
+    )
+    return jsonify(doc.get("recipes", []))
+    
+@api_bp.route("/recipe/add-favorite", methods=["POST"])
+def update_favorites(): # will be expanded upon to handle updates to database
+    uid = current_user_id()
+    if not uid:
+        return jsonify({"error": "auth required"}), 401
+    
+    data = request.get_json(silent=True) or {}
+    fav = data
+    
+    try:
+        favorites_entries().update_one(
+            {"user_id": uid},
+            {"$addToSet": { "recipes": fav}},
+            upsert=True
+        )
+        return jsonify({"ok": True}), 201
+    except Exception as e:
+        print("🔥 SERVER ERROR:", e)
+        return jsonify({"error": str(e)}), 500
+    
+@api_bp.route("/recipe/remove-favorite", methods=["POST"])
+def remove_favorite():
+    uid = current_user_id()
+    if not uid:
+        return jsonify({"error": "auth required"}), 401
+
+    data = request.get_json(silent=True) or {}
+    fav = data
+
+    try:
+        favorites_entries().update_one(
+            {"user_id": uid},
+            {"$pull": {"recipes": {"id": fav["id"]}}}  # remove by id
+        )
+        return jsonify({"ok": True}), 201
+    except Exception as e:
+        print("🔥 SERVER ERROR:", e)
         return jsonify({"error": str(e)}), 500

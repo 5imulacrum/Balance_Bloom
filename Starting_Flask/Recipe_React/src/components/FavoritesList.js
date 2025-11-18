@@ -1,6 +1,6 @@
 import React from 'react';
 
-function FavoritesList({ favorites }) {
+function FavoritesList({ favorites, onToggleFavorite, isFavorite }) {
   return (
     <div className="favorites-section" style={{ marginTop: "40px" }}>
       <h2>My Favorite Recipes</h2>
@@ -18,6 +18,15 @@ function FavoritesList({ favorites }) {
                   style={{ width: "120px", borderRadius: "10px" }}
                 />
               )}
+              <button
+                onClick={() => onToggleFavorite(fav)}
+                className={`favorite-btn ${isFavorite ? "active" : ""}`}
+              >
+                {isFavorite ? "🤍" : "💖" } 
+              </button>
+              <a href={fav.sourceUrl} target="_blank" rel="noopener noreferrer">
+                View Recipe →
+              </a>
             </div>
           ))}
         </div>
