@@ -36,8 +36,29 @@ class TestJournalLogic(unittest.TestCase):
         self.assertIsInstance(entry_created["created_at"], datetime)
         self.assertIsInstance(entry_created["last_edit"], datetime)
 
-    
+    def test_create_entry_duplicate_raises(self):
+        """Test that creating a duplicate entry raises ValueError."""
+        self.mock_db.get_daily_entry.return_value = {"title": "Existing Entry"}
 
+        with self.assertRaises(ValueError) as context:
+            self.logic.create_entry(self.user_id, "New Title", "Some content", "ok")
+
+        self.assertIn("Entry for today already exists", str(context.exception))
+        self.mock_db.create_entry.assert_not_called()
+
+    def test_create_entry_title_too_long(self):
+        """Test that a title exceeding max length raises ValueError."""
+        self.mock_db.get_daily_entry.return_value = None
+        long_title = "A" * 101  # exceeds 100 characters
+
+        with self.assertRaises(ValueError) as context:
+            self.logic.create_entry(self.user_id, long_title, "Valid content", "ok")
+
+        self.assertIn("Title exceeds maximum length", str(context.exception))
+        # Should not create entry if validation fails
+        self.mock_db.create_entry.assert_not_called()
+
+    
 
 if __name__ == "__main__":
     unittest.main()
