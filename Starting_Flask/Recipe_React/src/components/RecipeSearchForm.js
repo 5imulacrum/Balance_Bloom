@@ -3,10 +3,11 @@ import React, { useState } from "react";
 function RecipeSearchForm({ onSearch }) {
   const [diet, setDiet] = useState("");
   const [time, setTime] = useState("");
+  const [mealType, setmealType] =useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    onSearch(diet, time);
+    onSearch(diet, time, mealType);
   };
 
   return (
@@ -19,6 +20,21 @@ function RecipeSearchForm({ onSearch }) {
         <option value="gluten free">Gluten-Free</option>
       </select>
 
+      <label htmlFor="mealType">Meal Type:</label>
+      <select
+        id="mealType"
+        value={mealType}
+        onChange={(e) => setmealType(e.target.value)}
+      >
+        <option value="">Any</option>
+        <option value="breakfast">Breakfast</option>
+        <option value="lunch">Lunch</option>
+        <option value="dinner">Dinner</option>
+        <option value="snack">Snacks</option>
+        <option value="drink">Drinks</option>
+      </select>
+
+
       <label htmlFor="time">Max Prep Time:</label>
       <input
         type="number"
@@ -27,7 +43,7 @@ function RecipeSearchForm({ onSearch }) {
         value={time}
         onChange={(e) => setTime(e.target.value)}
       />
-      <button typeT="submit">Search</button>
+      <button type="submit">Search</button>
     </form>
   );
 }
