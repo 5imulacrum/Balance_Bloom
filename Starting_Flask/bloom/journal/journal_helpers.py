@@ -105,3 +105,5 @@ class PastEntriesLogic(JournalLogic,PastEntriesDB):
             date = None    
         return date
          
+    def get_entry_by_id(self, entry_id):
+        return self.db.get_entry_by_id(entry_id)

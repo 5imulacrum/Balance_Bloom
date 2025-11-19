@@ -38,6 +38,7 @@ document.addEventListener("DOMContentLoaded", function() {
   }
 });
 
+// used for clickable past entries
 document.addEventListener("DOMContentLoaded", () => {
   const cards = document.querySelectorAll(".entry-card");
 
