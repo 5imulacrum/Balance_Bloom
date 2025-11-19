@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h1>Welcome back!</h1>
+
+<h2>Today's Journal Entry</h2>
+
+{% if todays_entry %}
+    <div class="journal-box">
+        <p>{{ todays_entry["content"] }}</p>
+        <p><small>Created at: {{ todays_entry["created_at"] }}</small></p>
+    </div>
+{% else %}
+    <p>No entry for today yet.</p>
+{% endif %}
+
+{% endblock %}
