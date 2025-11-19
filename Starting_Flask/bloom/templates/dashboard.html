@@ -14,6 +14,12 @@
               <div class="journal-content">
                  <h2>{{ todays_entry["title"] }}</h2>
                  <p>{{ todays_entry["content"] }}</p>
+                   <div class="selected-mood mood-{{ (todays_entry.get('mood') or current_mood or 'unknown')|replace(' ', '_') }}">
+                <img class="entry-mood"
+                src="{{ url_for('static', filename='img/' + (mood_filename or 'emotionDefault.png')) }}"
+                alt="{{ todays_entry.get('mood') or current_mood or 'mood' }}" title="{{ todays_entry.get('mood') or current_mood or 'mood' }}"
+                width="128" height="128">
+            </div>
               </div>
           </div>
     {% else %}
