@@ -89,3 +89,8 @@
 .cute-link:hover {
     text-decoration: underline;
 }
+
+.selected-mood{ 
+  float: right;
+  margin-left: auto;
+}
