@@ -43,6 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const cards = document.querySelectorAll(".entry-card");
   const buttonsDiv = document.getElementById("btns");
   const backButton = document.getElementById("back_Button");
+  const entryColor = document.querySelector(".latest-entry");
 
   cards.forEach(card => {
       card.style.cursor = "pointer";
@@ -69,6 +70,8 @@ document.addEventListener("DOMContentLoaded", () => {
             `/static/img/${data.mood_filename}`;
         document.querySelector(".current-date p").textContent =
             data.created_at.slice(0, 10)
+        
+        entryColor.dataset.mood = data.mood;
         
         buttonsDiv.style.display = "none";
         backButton.style.display = "flex";
