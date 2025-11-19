@@ -3,7 +3,7 @@ import "./index.css"; // Assuming this is your main CSS
 
 // Import Data
 import { RecommendedRecipes } from "./data/constants";
-import { captureFavorites } from "./components/DatabaseConnection";
+import { add_recipe, delete_recipe } from "./components/DatabaseConnection";
 
 // Import Components
 import FoodPyramid from "./components/FoodPyramid";
@@ -20,20 +20,28 @@ function App() {
   const [error, setError] = useState("");
   const [hasSearched, setHasSearched] = useState(false);
 
+  useEffect(() => {
+    async function fetchFavorites() {
+      const res = await fetch("/api/recipe/get-favorites", { credentials: "same-origin" });
+      if (res.ok) {
+        const data = await res.json();
+        setFavorites(data); // now your state is populated
+      }
+    }
+    fetchFavorites();
+}, []);
+
   // Favorite logic stays here, as it's shared state
   const toggleFavorite = (recipe) => {
     if (favorites.find((fav) => fav.id === recipe.id)) {
+      delete_recipe(recipe);
       setFavorites(favorites.filter((fav) => fav.id !== recipe.id));
     } else {
+      add_recipe(recipe);
       setFavorites([...favorites, recipe]);
     }
   };
 
-  useEffect(() => {
-    console.log("🔥 favorites changed:", favorites);
-    captureFavorites(favorites, { pretty: true }); // optional
-  }, [favorites]);
-  
   // Decide which list to show
   const showPopular = !hasSearched && recipes.length === 0;
   const showSearchResults = hasSearched && recipes.length > 0;
