@@ -59,7 +59,7 @@ class UTCFormatter {
     }
 
     static initializeFormatters() {
-        const elementsToFormat = document.querySelectorAll('[data-utc]');
+        const elementsToFormat = document.querySelectorAll('[data-utc]:not(#last-seen-updater)');
         
         elementsToFormat.forEach(el => {
             const utcString = el.dataset.utc;

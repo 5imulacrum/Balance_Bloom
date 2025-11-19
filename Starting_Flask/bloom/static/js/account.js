@@ -65,6 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
     
+    updateLastSeen();
     pollingInterval = setInterval(updateLastSeen, 30000);
 
 });

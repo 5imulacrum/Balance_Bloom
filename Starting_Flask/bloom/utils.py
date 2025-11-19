@@ -63,6 +63,13 @@ def login_required(f):
         if uid is None:
             flash("Please log in to access this page.", "error")
             return redirect(url_for("auth.login"))
+        
+        now = datetime.now(timezone.utc)
+        
+        _users_collection().update_one(
+            {"_id": uid},
+            {"$set": {"last_seen": now}}
+        )
 
         user = get_user_by_id(uid)
         if not user:
