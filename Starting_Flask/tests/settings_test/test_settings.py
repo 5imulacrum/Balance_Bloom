@@ -1,5 +1,5 @@
 # test/settings_test/test_settings.py
-""" SCRUM-150: Testing Plan for settings.py
+""" SCRUM-150: Testing Plan for settings routes
 
 Feature: The account settings view and related handlers (GET /settings and POST /settings) that show and update user profile, password, email, notification preferences, and cycle/period data.
 

@@ -1,3 +1,35 @@
+
+"""
+SCRUM-150: Testing Plan for login routes
+
+Feature: The login view and related authentication helpers (GET /login and POST /login) handling user credential validation, session creation, last-login updates, and flash/redirect behavior.
+
+Unit test targets:
+- GET /login page: verify the page renders successfully for unauthenticated requests.
+- Missing fields validation: verify POST without email or password flashes an appropriate error and redirects.
+- Nonexistent user: verify POST with an unknown email flashes an account-not-found message and redirects.
+- Missing password hash: verify POST for a user without a stored password_hash flashes an instructive message and redirects.
+- Incorrect password: verify POST with wrong password flashes an invalid-credentials message and redirects.
+- Successful login: verify POST with valid credentials sets session['user_id'], flashes success, and updates last_login_at in the users collection (timestamp is recent, UTC-aware or normalized).
+- Flash handling: assert flashes are produced (use session inspection via client.session_transaction when follow_redirects=False).
+- DB interactions: verify user lookup by email and last_login_at update are performed against the users collection.
+
+Tests operate at the unit level using mongomock and Flask test/request contexts to isolate behavior without external side effects.
+
+Test Implementation Notes
+- Use fixtures in tests/conftest.py (app, client, db) to provide the Flask app and mongomock-backed DB.
+- Create test user documents with deterministic password_hash values using werkzeug.security.generate_password_hash and insert directly into the test DB.
+- Post with follow_redirects=False and inspect session['_flashes'] via client.session_transaction() to assert flashed messages reliably.
+- For time assertions, normalize datetimes returned by the DB to UTC-aware before comparing to datetime.now(timezone.utc).
+- Keep each test focused on one behavior; use helpers (make_user_doc, get_flash_messages_from_session) to reduce duplication.
+- Avoid network I/O and external dependencies; tests should only use the fake mongomock DB and in-process Flask contexts.
+
+Assertions and Coverage Expectations
+- Each test asserts a single logical outcome to simplify failure diagnosis (status code, flash content, session entry, or DB update).
+- Cover both negative and positive branches for the login flow.
+- Ensure tests are deterministic and fast so they are suitable for CI runs.
+"""
+
 from werkzeug.security import generate_password_hash
 from bson import ObjectId
 from datetime import datetime, timezone
