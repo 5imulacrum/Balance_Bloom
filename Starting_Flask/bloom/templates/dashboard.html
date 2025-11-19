@@ -1,17 +1,33 @@
 {% extends "layout.html" %}
+
+
 {% block content %}
 
-<h1>Welcome back!</h1>
+<div class="dashboard-container">
+    <h1> Welcome back, {{ user.display_name or user.first_name }} ! 🌸</h1>
+</div>
+        {% if todays_entry %}
+    
+          <div class='journal-box'>
+              <p>Today's Current Journal Entry:</p>
+              <p class="timestamp">{{ todays_entry["created_at"].strftime("%A, %B %d, %Y  🌷")}}</p>
+              <div class="journal-content">
+                 <h2>{{ todays_entry["title"] }}</h2>
+                 <p>{{ todays_entry["content"] }}</p>
+              </div>
+          </div>
+    {% else %}
+        <div class="no-entry-container">
+            <p class="no-entry">
+            You currently have no journal entry for today yet..  
+            </p>
+            <a href="/journal" class="cute-link" aria-label="Write a journal entry">
+                Write one now! 😊
+            </a>
+        </div>
+        
+    {% endif %}
 
-<h2>Today's Journal Entry</h2>
-
-{% if todays_entry %}
-    <div class="journal-box">
-        <p>{{ todays_entry["content"] }}</p>
-        <p><small>Created at: {{ todays_entry["created_at"] }}</small></p>
-    </div>
-{% else %}
-    <p>No entry for today yet.</p>
-{% endif %}
-
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+<script defer src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
 {% endblock %}
