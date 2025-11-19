@@ -1,5 +1,38 @@
 # test/settings_test/test_settings.py
-import pytest
+""" SCRUM-150: Testing Plan for settings.py
+
+Feature: The account settings view and related handlers (GET /settings and POST /settings) that show and update user profile, password, email, notification preferences, and cycle/period data.
+
+Unit test targets:
+- Authentication guard: verify the route redirects when no user is logged in or when the user record cannot be found.
+- GET settings page: verify route returns 200 for a valid logged-in user and renders expected page content.
+- Email uniqueness check: verify POST rejects an already-used email and redirects with a flash.
+- Password change flow: verify POST rejects incorrect current password and accepts correct current password, updating stored hash.
+- Profile update flow: verify display_name and notification flags are persisted via the users collection update.
+- Period/cycle handling: verify cycle_entries find_one and update_one/upsert behavior when period toggles or cycle fields change.
+- DB interaction: verify update queries (query and $set contents) and upsert flags sent to collections.
+
+Flash and redirect behavior: verify routes flash expected messages and issue appropriate redirects (login/settings/home).
+Tests operate at the unit level using monkeypatch to isolate the view logic and avoid external side effects:
+Use fixtures in tests/conftest.py (app, client, db) so the Flask app and mongomock DB are available.
+Monkeypatch helpers imported by the view (current_user_id, get_user_by_id, get_user_by_email, check_password_hash, generate_password_hash) to control control-flow branches.
+Replace DB collection factories with lightweight fake/nop coll objects that record calls (update_one, find_one) to assert queries and update payloads.
+Use client to exercise routes and check responses, Location headers, and session flashes when appropriate.
+
+Test Implementation Notes
+- Keep each test focused on one behavior (authorization, validation, DB update, or redirect).
+- Make assertions on:
+   - Response status and redirect Location substring (e.g., "login" or "settings").
+   - Recorded DB query and update payload structure (e.g., users_calls["query"], users_calls["update"]["$set"]).
+   - Whether cycle_entries.update_one was called with upsert=True where expected.
+   - Session changes and flashed messages when necessary (use client.session_transaction()).
+   - Use small helper functions to reduce repetition (e.g., setup_logged_in_user(monkeypatch, user)).
+
+Assertions and Coverage Expectations
+- Each test asserts a single logical outcome to make failures easy to diagnose.
+- Cover both success and failure branches: missing login, missing user, invalid input, conflict (email taken), invalid password, and successful update with cycle upsert.
+- Ensure tests are deterministic and fast by avoiding network or real DB I/O (use mongomock and monkeypatched SMTP/IO if needed). 
+"""
 from werkzeug.security import generate_password_hash as wp_gen_hash
 import bloom.account.account_routes as account_routes  # module that defines the view + account_bp
 
