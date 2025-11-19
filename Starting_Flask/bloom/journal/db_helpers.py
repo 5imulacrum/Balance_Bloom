@@ -41,14 +41,19 @@ class JournalDB:
 
 
 class PastEntriesDB(JournalDB):
-
+    # returns all of a users entries sorted by date created
     def get_all_entries(self,user_id):
         return list(
             self._collection.find({"user_id": self.user_filter(user_id)}).sort("created_at", -1)
         )
     
+    # returns the total number of entries a user has
     def count_entries(self,user_id):
         return self._collection.count_documents({"user_id": self.user_filter(user_id)})
     
+    # returns the latest entry created, used for the past entries date 
     def last_date(self,user_id):
         return self._collection.find_one({"user_id": self.user_filter(user_id)}, sort=[("created_at",-1)] )
+    
+    def get_entry_by_id(self,entry_id):
+        return self._collection.find_one({"_id": entry_id })

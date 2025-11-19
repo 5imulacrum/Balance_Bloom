@@ -9,7 +9,7 @@
 <div class="journal-page">
     <header>
         <h1>My Journal</h1>
-        <div class="btns"> 
+        <div class="btns" id="btns"> 
             <a href="{{url_for('journal.edit_entry')}}" class="button" id="edit_btn">+ Edit</a>
             <a href="{{url_for('journal.create_new_entry')}}" class="button">+ New Entry</a>
         </div>
@@ -18,11 +18,16 @@
 
     <!--latest entry-->
     <div class ="latest-entry" data-mood="{{ current_mood or '' }}">
-        <div class="selected-mood">
-            <img class="entry-mood"
-                src="{{ url_for('static', filename='img/' + (mood_filename or 'emotionDefault.png')) }}"
-                alt="{{ current_mood or 'mood' }}"
-                width="128" height="128">
+        <div class = "PE-format">
+            <div class="btns" id="back_btn">
+                <a href="{{url_for('journal.journal')}}" class="button" id="back_Button" style="display: none;">Back</a>
+            </div>
+            <div class="selected-mood">
+                <img class="entry-mood"
+                    src="{{ url_for('static', filename='img/' + (mood_filename or 'emotionDefault.png')) }}"
+                    alt="{{ current_mood or 'mood' }}"
+                    width="128" height="128">
+            </div>
         </div>
         <div class="current-title"> <h2> {{ current_title or 'No Entry for today' }}</h2></div>  
         <div class="current-date"> <p id="createdAt" data-utc="{{ current_created_at }}" > ({{ current_created_at or ' ' }}) </p> </div>
@@ -33,7 +38,7 @@
     <div class="collapsible"> {{ total_entries or ' ' }} Previous Entries <small id="createdAt" data-utc="{{ latest_date}}"> {{ latest_date or ' ' }}</small></div>
     <div class="content">
         {% for entry in all_entries %}
-            <div class = "entry-card">
+            <div class = "entry-card" data-id="{{ entry['_id'] }}">
                 <div class = "entry-title">
                     {{ entry['title'] or '(Untitled)' }}
                 </div>

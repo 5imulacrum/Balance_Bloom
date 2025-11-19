@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, redirect, url_for, flash
+from flask import Blueprint, render_template, request, redirect, url_for, flash, jsonify
 from datetime import datetime, timezone, time, timedelta
 from ..utils import current_user_id
 from bson.objectid import ObjectId
@@ -121,3 +121,31 @@ def delete_entry():
 
     flash("Entry deleted successfully.")
     return redirect(url_for("journal.journal"))
+
+@journal_bp.route("/journal/get-entry", methods=["POST"])
+def get_entry():
+
+    service = PastEntriesLogic(PastEntriesDB())
+
+    uid = current_user_id()
+    if not uid:
+        flash("Please log in first.", "error")
+        return redirect(url_for("auth.login"))
+    
+    data = request.get_json()
+    entry_id = data.get("entry_id")
+
+    if not entry_id:
+        return {"error": "missing_entry_id"}, 400
+
+    try:
+        entry = service.get_entry_by_id( ObjectId(entry_id))
+    except:
+        return {"error": "bad_id"}, 400
+
+    if not entry:
+        return {"error": "not_found"}, 404
+
+    entry["_id"] = str(entry["_id"])
+    return jsonify(entry)
+    
