@@ -37,3 +37,19 @@ document.addEventListener("DOMContentLoaded", function() {
     }
   }
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const cards = document.querySelectorAll(".entry-card");
+
+  cards.forEach(card => {
+      card.style.cursor = "pointer";
+
+      card.addEventListener("click", () => {
+          const entryId = card.dataset.id;
+          console.log("Card clicked:", entryId);
+
+          // Example action (you can replace this with fetch request):
+          alert("You clicked entry: " + entryId);
+      });
+  });
+});
