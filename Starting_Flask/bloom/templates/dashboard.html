@@ -4,7 +4,8 @@
 {% block content %}
 
 <div class="dashboard-container">
-    <h1> Welcome back, {{ user.display_name or user.first_name }} ! 🌸</h1>
+   <h1 class="welcome">Welcome back, {{ user.display_name or user.first_name }} ! 🌸</h1>
+
 </div>
         {% if todays_entry %}
     
