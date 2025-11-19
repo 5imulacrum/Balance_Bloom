@@ -3,6 +3,7 @@ from ..utils import current_user_id, get_user_by_id
 from pathlib import Path
 import os
 from bloom.journal.db_helpers import JournalDB #import todays journal entry db helper
+from bloom.journal.journal_helpers import mood_to_file
 from datetime import datetime
 
 main_bp = Blueprint("main", __name__, url_prefix="")
@@ -22,7 +23,16 @@ def home():
     today = datetime.now().date()
     todays_entry = journal_db.get_daily_entry(current_user_id())
 
-    return render_template("dashboard.html", user=user, todays_entry=todays_entry)
+    # compute mood filename and current mood for template rendering
+    if todays_entry:
+        current_mood = todays_entry.get("mood", "")
+        mood_filename = mood_to_file.get(current_mood, "emotionDefault.png")
+    else:
+        current_mood = ""
+        mood_filename = "emotionDefault.png"
+
+    return render_template("dashboard.html", user=user, todays_entry=todays_entry,
+                           current_mood=current_mood, mood_filename=mood_filename)
 
 @main_bp.route("/about")
 def about():
