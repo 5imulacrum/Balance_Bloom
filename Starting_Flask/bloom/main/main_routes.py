@@ -1,13 +1,28 @@
-from flask import Blueprint, render_template, send_from_directory, current_app, url_for, abort
-from ..utils import current_user_id
+from flask import Blueprint, render_template, redirect, send_from_directory, current_app, url_for, abort
+from ..utils import current_user_id, get_user_by_id
 from pathlib import Path
 import os
+from bloom.journal.db_helpers import JournalDB #import todays journal entry db helper
+from datetime import datetime
 
 main_bp = Blueprint("main", __name__, url_prefix="")
 
 @main_bp.route("/")
 def home():
-    return render_template("home.html")
+    #check if user logged in, if not show home page
+    uid = current_user_id()
+    if not uid:
+        return render_template("home.html")
+    
+    #if logged in, show dashboard with today's journal entry
+    
+    user = get_user_by_id(uid)
+
+    journal_db = JournalDB()
+    today = datetime.now().date()
+    todays_entry = journal_db.get_daily_entry(current_user_id())
+
+    return render_template("dashboard.html", user=user, todays_entry=todays_entry)
 
 @main_bp.route("/about")
 def about():
