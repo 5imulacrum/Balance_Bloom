@@ -1,9 +1,9 @@
-from flask import Blueprint, render_template, request, redirect, url_for, flash, session, jsonify
+from flask import Blueprint, render_template, request, redirect, url_for, flash, session, jsonify, g
 from bson.objectid import ObjectId
 from datetime import datetime, timezone
 from ..extensions import get_db
 from ..utils import (get_csrf_token, _make_reset_token, _hash_token, _now_utc,
-                     send_real_email, humanize, current_user_id, get_user_by_id, 
+                     send_real_email, login_required, current_user_id, get_user_by_id, 
                      RESET_TTL, RECOVERY_TTL, RECOVERY_SEND_COOLDOWN)
 import secrets
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -80,6 +80,15 @@ def login():
         flash("Logged in.", "success")
         return redirect(url_for("main.home"))
     return render_template("login.html")
+
+@auth_bp.route('/auth/get_last_seen')
+@login_required
+def get_last_seen():
+    if g.user and "last_seen" in g.user:
+        last_seen_iso = g.user["last_seen"].isoformat()
+        return jsonify(success=True, last_seen=last_seen_iso)
+    
+    return jsonify(success=False, error="User data not found."), 404
 
 @auth_bp.post("/auth/reset-password/start")
 def reset_password_start():

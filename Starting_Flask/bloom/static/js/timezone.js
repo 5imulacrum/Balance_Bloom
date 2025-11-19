@@ -26,7 +26,7 @@ class UTCFormatter {
                 options.hour = '2-digit';
                 options.minute = '2-digit';
                 break;
-                
+
             case 'date_only':
                 //Ex: Nov 17, 2025
                 options.year = 'numeric';

@@ -1,7 +1,8 @@
+from functools import wraps
 import os, secrets, ssl, smtplib, traceback, hashlib
 from datetime import datetime, timezone, timedelta
 from email.message import EmailMessage
-from flask import session, request, url_for, abort, current_app
+from flask import flash, g, redirect, session, request, url_for, abort, current_app
 from werkzeug.utils import secure_filename
 from werkzeug.security import generate_password_hash, check_password_hash
 from pathlib import Path
@@ -54,6 +55,25 @@ def get_csrf_token():
 
 def check_csrf():
     return request.form.get("csrf_token") == session.get("csrf_token")
+
+def login_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        uid = current_user_id()
+        if uid is None:
+            flash("Please log in to access this page.", "error")
+            return redirect(url_for("auth.login"))
+
+        user = get_user_by_id(uid)
+        if not user:
+            session.clear()
+            flash("Your user session was invalid. Please log in again.", "error")
+            return redirect(url_for("auth.login"))
+            
+        g.user = user
+        
+        return f(*args, **kwargs)
+    return decorated_function
 
 def _hash_token(raw: str) -> str:
     return hashlib.sha256(raw.encode('utf-8')).hexdigest()

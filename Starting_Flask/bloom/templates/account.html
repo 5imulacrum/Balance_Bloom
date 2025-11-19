@@ -80,7 +80,8 @@
         </span>
         <span class="dot">•</span>
         <span>Last seen 
-            <span data-utc="{{ last_seen.isoformat() if last_seen else '' }}"
+            <span id="last-seen-updater"
+                  data-utc="{{ last_seen.isoformat() if last_seen else '' }}"
                   data-format="medium">
                 {{ last_seen.strftime("%b %d, %Y") if last_seen else '' }}
             </span>
