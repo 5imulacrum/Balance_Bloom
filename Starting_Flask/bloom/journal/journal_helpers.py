@@ -28,7 +28,8 @@ class JournalLogic:
             "mood": entry.get("mood"),
             "mood_filename": mood_file,
             "created_at": entry.get("created_at").isoformat() if entry.get("created_at") else "",
-            "last_edit": entry.get("last_edit").isoformat() if entry.get("last_edit") else ""
+            "last_edit": entry.get("last_edit").isoformat() if entry.get("last_edit") else "",
+            "_id": str(entry.get("_id"))
         }
     
     #Validation helper funtion for title and content length
@@ -106,4 +107,5 @@ class PastEntriesLogic(JournalLogic,PastEntriesDB):
         return date
          
     def get_entry_by_id(self, entry_id):
-        return self.db.get_entry_by_id(entry_id)
+        entry = self.db.get_entry_by_id(entry_id)
+        return self.format_entry(entry)
