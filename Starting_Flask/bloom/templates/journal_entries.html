@@ -18,11 +18,16 @@
 
     <!--latest entry-->
     <div class ="latest-entry" data-mood="{{ current_mood or '' }}">
-        <div class="selected-mood">
-            <img class="entry-mood"
-                src="{{ url_for('static', filename='img/' + (mood_filename or 'emotionDefault.png')) }}"
-                alt="{{ current_mood or 'mood' }}"
-                width="128" height="128">
+        <div class = "PE-format">
+            <div class="btns" id="back_btn">
+                <a href="{{url_for('journal.journal')}}" class="button" id="back_Button" style="display: none;">Back</a>
+            </div>
+            <div class="selected-mood">
+                <img class="entry-mood"
+                    src="{{ url_for('static', filename='img/' + (mood_filename or 'emotionDefault.png')) }}"
+                    alt="{{ current_mood or 'mood' }}"
+                    width="128" height="128">
+            </div>
         </div>
         <div class="current-title"> <h2> {{ current_title or 'No Entry for today' }}</h2></div>  
         <div class="current-date"> <p id="createdAt" data-utc="{{ current_created_at }}" > ({{ current_created_at or ' ' }}) </p> </div>

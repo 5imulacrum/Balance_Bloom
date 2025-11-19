@@ -42,6 +42,7 @@ document.addEventListener("DOMContentLoaded", function() {
 document.addEventListener("DOMContentLoaded", () => {
   const cards = document.querySelectorAll(".entry-card");
   const buttonsDiv = document.getElementById("btns");
+  const backButton = document.getElementById("back_Button");
 
   cards.forEach(card => {
       card.style.cursor = "pointer";
@@ -70,6 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
             data.created_at.slice(0, 10)
         
         buttonsDiv.style.display = "none";
+        backButton.style.display = "flex";
           
       });
   });

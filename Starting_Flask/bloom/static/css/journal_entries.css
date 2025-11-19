@@ -53,6 +53,7 @@
   justify-content: flex-end;
   gap: 20px;
 }
+
 /* Latest Entry Styling */
 .latest-entry {
   display: flex;
@@ -97,6 +98,13 @@
   --bg: #ffd5d5;
   --latest-accent: #ff8c8c;
   --shadow: rgba(255,107,107,0.10);
+}
+
+.PE-format{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
 }
 
 .current-date {
