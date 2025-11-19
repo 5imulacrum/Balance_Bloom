@@ -1,40 +1,61 @@
 {% extends "layout.html" %}
 
-
 {% block content %}
 
 <div class="dashboard-container">
-   <h1 class="welcome">Welcome back, {{ user.display_name or user.first_name }} ! 🌸</h1>
-
+    <h1 class="welcome">Welcome back, {{ user.display_name or user.first_name }}! 🌸</h1>
 </div>
-        {% if todays_entry %}
+
+{% if todays_entry %}
+
+<div class="journal-box">
     
-          <div class='journal-box'>
-              <p>Today's Current Journal Entry:</p>
-              <p class="timestamp">{{ todays_entry["created_at"].strftime("%A, %B %d, %Y  🌷")}}</p>
-              <div class="journal-content">
-                 <h2>{{ todays_entry["title"] }}</h2>
-                 <p>{{ todays_entry["content"] }}</p>
-                   <div class="selected-mood mood-{{ (todays_entry.get('mood') or current_mood or 'unknown')|replace(' ', '_') }}">
-                <img class="entry-mood"
-                src="{{ url_for('static', filename='img/' + (mood_filename or 'emotionDefault.png')) }}"
-                alt="{{ todays_entry.get('mood') or current_mood or 'mood' }}" title="{{ todays_entry.get('mood') or current_mood or 'mood' }}"
-                width="128" height="128">
-            </div>
-              </div>
-          </div>
-    {% else %}
-        <div class="no-entry-container">
-            <p class="no-entry">
-            You currently have no journal entry for today yet..  
-            </p>
-            <a href="/journal" class="cute-link" aria-label="Write a journal entry">
-                Write one now! 😊
-            </a>
+    <p class="section-label">Today's Current Journal Entry:</p>
+    <p class="timestamp">
+        {{ todays_entry["created_at"].strftime("%A, %B %d, %Y  🌷") }}
+    </p>
+
+    <div class="journal-content">
+
+        <!-- Mood icon -->
+        <div class="selected-mood mood-{{ (todays_entry.get('mood') or current_mood or 'unknown')|replace(' ', '_') }}">
+            <img class="entry-mood"
+                 src="{{ url_for('static', filename='img/' + (mood_filename or 'emotionDefault.png')) }}"
+                 alt="{{ todays_entry.get('mood') or current_mood }}"
+                 title="{{ todays_entry.get('mood') or current_mood }}"
+                 width="128" height="128">
         </div>
+
+        <!-- Title -->
+        <div class="journal-title-section">
+            <h2 class="journal-title">{{ todays_entry["title"] }}</h2>
+        </div>
+
+        <!-- Divider -->
+        <hr class="journal-divider">
+
+        <!-- Content -->
+        <div class="journal-text-section">
+            <p class="journal-text">{{ todays_entry["content"] }}</p>
+        </div>
+
         
-    {% endif %}
+
+    </div>
+</div>
+
+{% else %}
+
+<div class="no-entry-container">
+    <p class="no-entry">You currently have no journal entry for today yet..</p>
+    <a href="/journal" class="cute-link" aria-label="Write a journal entry">
+        Write one now! 😊
+    </a>
+</div>
+
+{% endif %}
 
 <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
 <script defer src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
 {% endblock %}
