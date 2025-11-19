@@ -1,4 +1,32 @@
 # tests/utils_test/test_utils.py
+"""
+SCRUM-150: Testing Plan for util.py
+
+Feature: The utility helpers used across the app (session helpers, DB lookups, token helpers, time helpers, email sending, and filename/extension validation).
+
+Unit test targets:
+- current_user_id: verify correct ObjectId conversion and safe failure when missing or invalid.
+- get_user_by_id / get_user_by_email: verify lookup behavior for ObjectId and string inputs, and empty/invalid inputs.
+- humanize: verify formatting and handling of None values.
+- CSRF helpers (get_csrf_token, check_csrf): verify token generation, persistence in session, and validation logic.
+- Token functions (_make_reset_token, _hash_token) and _now_utc: verify uniqueness, deterministic hashing, and timezone-awareness.
+- send_real_email: monkeypatch SMTP to assert correct usage and environment handling (success and failure paths).
+- allowed: verify extension checks and use of current_app.config override.
+
+Tests operate at the unit level using mongomock and Flask test/request contexts to isolate behavior without external side effects.
+
+Test Implementation Notes
+- Use fixtures in tests/conftest.py (app, client, db) to provide a test Flask app and a mongomock-backed DB.
+- Use app.test_request_context and client.session_transaction to exercise session- and request-dependent functions.
+- Monkeypatch standard library modules (smtplib, os.environ) are used to avoid network I/O and to simulate environment conditions.
+- Normalize datetime comparisons to handle datetimes for portability across environments.
+
+Assertions and Coverage Expectations
+- Each unit test asserts one focused behavior (one logical condition) to keep failures easy to interpret.
+- Tests assert return values and side effects (e.g., session changes, DB updates) where applicable.
+- Aim to cover both success and failure branches for each helper function (e.g., missing env vars, invalid input, empty values).
+"""
+
 import hashlib
 from datetime import datetime, timezone
 
