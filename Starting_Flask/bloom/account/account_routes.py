@@ -128,7 +128,7 @@ def account_update_password():
 @account_bp.post("/account/logout")
 def account_logout():
     session.clear()
-    flash("You've been logged out.", "success")
+    flash("You've been logged out.", "debug")
     return redirect(url_for("main.home"))
 
 @account_bp.post("/account/deactivate")

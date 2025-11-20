@@ -1,6 +1,7 @@
 {% extends "layout.html" %}
 {% block head %}
     <link rel="stylesheet" href="{{ url_for('static', filename='css/journal_entries.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/popup.css') }}">
     <script src="{{ url_for('static', filename='js/prev_journal_entry.js') }}"></script>
 {% endblock %}
 
@@ -77,5 +78,7 @@
     </div>
 
 </div>  
-    
+
+{% include 'j_popup.html' %}
+
 {% endblock %}

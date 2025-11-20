@@ -17,7 +17,7 @@ def journal():
 
     uid = current_user_id()
     if not uid:
-        flash("Please log in first.", "error")
+        flash("Please log in first.", "debug")
         return redirect(url_for("auth.login"))
     
     entry = service.get_daily_entry(uid)
@@ -35,7 +35,8 @@ def journal():
                            mood_filename=entry["mood_filename"],
                             all_entries= all_entries,
                             total_entries= total_entries,
-                            latest_date= latest_date)
+                            latest_date= latest_date,
+                            current_user_exists=bool(current_user_id()))
     
     return render_template("journal_entries.html",
                            current_title="No Entry for today",
@@ -45,7 +46,8 @@ def journal():
                            mood_filename="emotionDefault.png",
                            all_entries= all_entries,
                            total_entries = total_entries,
-                           latest_date = latest_date)
+                           latest_date = latest_date,
+                           current_user_exists=bool(current_user_id()))
 
 @journal_bp.route("/journal/new-entry", methods=["GET","POST"])
 def create_new_entry():
@@ -54,7 +56,7 @@ def create_new_entry():
 
     uid = current_user_id()
     if not uid:
-        flash("Please log in first.", "error")
+        flash("Please log in first.", "debug")
         return redirect(url_for("auth.login"))
     
     existing_entry = service.get_daily_entry(uid)
@@ -82,12 +84,12 @@ def edit_entry():
 
     uid = current_user_id()
     if not uid:
-        flash("Please log in first.", "error")
+        flash("Please log in first.", "debug")
         return redirect(url_for("auth.login"))
     
     entry = service.get_daily_entry(uid)
     if not entry:
-        flash("No entry exists. Please create one first.")
+        flash("No entry exists. Please create one first.", "error")
         return redirect(url_for("journal.journal"))
     
     if request.method == "POST":
@@ -96,7 +98,7 @@ def edit_entry():
             return redirect(url_for("journal.journal"))
         try:
             service.update_daily_entry(uid, request.form.get("title",""), request.form.get("content",""), request.form.get("mood",""))
-            flash("Entry updated successfully.")
+            flash("Entry updated successfully.", "success")
         except ValueError as e:
             flash(str(e), "error") #catches the ValueError from journal_helpers.py and displays the message
         return redirect(url_for("journal.journal"))
@@ -114,12 +116,12 @@ def delete_entry():
 
     uid = current_user_id()
     if not uid:
-        flash("Please log in first.", "error")
+        flash("Please log in first.", "debug")
         return redirect(url_for("auth.login"))
     
     service.delete_daily_entry(uid)
 
-    flash("Entry deleted successfully.")
+    flash("Entry deleted successfully.", "success")
     return redirect(url_for("journal.journal"))
 
 @journal_bp.route("/journal/get-entry", methods=["POST"])
@@ -129,7 +131,7 @@ def get_entry():
 
     uid = current_user_id()
     if not uid:
-        flash("Please log in first.", "error")
+        flash("Please log in first.")
         return redirect(url_for("auth.login"))
     
     data = request.get_json()
