@@ -3,12 +3,11 @@
 
   <div class="popup-content" role="document" style="--design-w:640;">
     <header class="popup-header">
-      <h2 id="messagePopupTitle">Message</h2>
-      <button class="cancel-btn" aria-label="Close">&times;</button>
+      <h3 id="messagePopupTitle">Message</h3>
     </header>
 
     <div class="popup-body">
-      <p id="messagePopupText"></p>
+      <h4 id="messagePopupText"></h4>
     </div>
 
     <footer class="popup-footer">
@@ -52,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
           setTimeout(() => {
             const p = window.AppPopups && window.AppPopups.get && window.AppPopups.get('messagePopup');
             if (p && typeof p.close === 'function') p.close();
-          }, 3500);
+          }, 2000);
         }
         return;
       }
