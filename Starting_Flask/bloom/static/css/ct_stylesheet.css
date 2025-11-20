@@ -352,6 +352,28 @@ input:checked + .slider:before {
 	margin: 5px 0;
 }
 
+.clear-button {
+	cursor: pointer;
+	padding: 15px 25px;
+	font-size: 24px;
+	outline: none;
+	color: white;
+	background-color: palevioletred;
+	border: none;
+	border-radius: 15px;
+	box-shadow: 0 9px lightpink;
+	}
+	
+.clear-button:hover {
+	background-color: #bf4a70;
+}
+
+.clear-button:active {
+	background-color: #bf4a70;
+	box-shadow: 0 5px #ef6f82;
+	transform: translateY(4px);
+}
+
 @media (max-width: 650px) {
 	.inner_container {
 		flex-direction: column;

@@ -11,6 +11,7 @@ import { calcFertileDays, calcOvulationDays } from "./ct_fertility.js";
 // DOM elements that will be manipulated throughout the program
 const projectionEL = document.querySelector('.projected_date');
 const countdownEL = document.querySelector('.days_countdown');
+const clearButtonEL = document.querySelector('.clear-button');
 
 let expStartDates = []; // stores marked start dates
 let expEndDates = []; // stores marked end dates
@@ -98,9 +99,9 @@ function updateSummary() {
 
     // determine if period is ongoing
     let dayOfCycle = Math.floor((today - cycleStart) / (1000 * 3600 * 24)) + 1;
-    let periodOngoing = !cycleEnd || cycleEnd >= today;
+    let periodOngoing = !cycleEnd || lastEnd >= today;
 
-    if (periodOngoing && dayOfCycle > 0) {
+    if (periodOngoing && (dayOfCycle > 0)) {
         // mid-period
         countdownEL.innerHTML = `Day ${dayOfCycle}`;
         const nextStart = cyclePrediction(cycleStart);
@@ -362,6 +363,18 @@ function handleToggle(toggleType, checked) {
     updateSummary();
 }
 
+clearButtonEL.addEventListener('click', () => {
+    console.log("Button pressed");
+    clearAllEntries({
+        start_dates: [],
+        end_dates: [],
+        marked_dates: [],
+        period_length: periodLength,
+        cycle_length: cycleLength,
+        client_ts: new Date().toISOString()
+    });
+})
+
 // sends changed data based on additions
 async function sendCycleEntry(payload) {
     try {
@@ -387,6 +400,26 @@ async function sendCycleEntry(payload) {
 async function deleteCycleEntry(payload) {
     try {
         const url = window.CYCLE_DELETE || "/cycle_delete";
+        const res = await fetch(url, {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            credentials: "same-origin",
+            body: JSON.stringify(payload)
+        });
+        if (!res.ok) {
+            const err = await res.json().catch(()=>({}));
+            console.warn("cycle-delete error", err);
+        }
+        return res.ok;
+    } catch (e) {
+        console.error("deleteCycleEntry failed", e);
+        return false;
+    }
+}
+
+async function clearAllEntries(payload) {
+    try {
+        const url = window.CYCLE_clear || "/cycle_clear";
         const res = await fetch(url, {
             method: "POST",
             headers: {"Content-Type": "application/json"},
