@@ -1,0 +1,74 @@
+<div id="messagePopup" class="popup" aria-hidden="true" role="dialog" aria-labelledby="messagePopupTitle">
+  <div class="overlay" data-close></div>
+
+  <div class="popup-content" role="document" style="--design-w:640;">
+    <header class="popup-header">
+      <h2 id="messagePopupTitle">Message</h2>
+      <button class="cancel-btn" aria-label="Close">&times;</button>
+    </header>
+
+    <div class="popup-body">
+      <p id="messagePopupText"></p>
+    </div>
+
+    <footer class="popup-footer">
+      <button class="cancel-btn" data-close>Close</button>
+    </footer>
+  </div>
+</div>
+
+{% set _flashes = get_flashed_messages(with_categories=True) %}
+{% if _flashes %}
+<script id="flashes-json" type="application/json">{{ _flashes | tojson }}</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    console.log('flash-glue running, flashes-json:', document.getElementById('flashes-json')?.textContent);
+    const node = document.getElementById('flashes-json');
+    if (!node) return;
+    const flashes = JSON.parse(node.textContent || '[]');
+    if (!Array.isArray(flashes) || flashes.length === 0) return;
+
+    const catToTitle = { error:'Error', warning:'Warning', info:'Info', success:'Success', '':'Message' };
+    const [category, message] = flashes[0] || ['',''];
+    const title = catToTitle[category] || 'Message';
+
+    const timeoutMs = 2000;
+    const intervalMs = 50;
+    let waited = 0;
+
+    const tryShow = () => {
+      const msgPopup = window.AppPopups && window.AppPopups.get && window.AppPopups.get('messagePopup');
+      if (msgPopup && typeof window.showMessage === 'function') {
+        const popupEl = document.getElementById('messagePopup');
+        if (popupEl) {
+          popupEl.classList.remove('popup--error','popup--warning','popup--success','popup--info');
+          popupEl.classList.add('popup--' + (category || 'info'));
+        }
+
+        window.showMessage(message, title);
+
+        if (category !== 'error') {
+          setTimeout(() => {
+            const p = window.AppPopups && window.AppPopups.get && window.AppPopups.get('messagePopup');
+            if (p && typeof p.close === 'function') p.close();
+          }, 3500);
+        }
+        return;
+      }
+
+      waited += intervalMs;
+      if (waited < timeoutMs) {
+        setTimeout(tryShow, intervalMs);
+      } else {
+        console.warn('Timed out waiting for #messagePopup registration; flash not shown:', message);
+      }
+    };
+
+    tryShow();
+  } catch (err) {
+    console.error('Flash popup error', err);
+  }
+});
+</script>
+{% endif %}
