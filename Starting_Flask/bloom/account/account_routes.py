@@ -244,7 +244,7 @@ def account_save_recovery():
     return redirect(url_for("account.account"))
 
 #SETTINGS
-@account_bp.route("/settings", methods=['GET', 'POST'])
+@account_bp.route("/settings", methods=['GET', 'POST', 'DELETE'])
 def settings():
     uid = current_user_id()
     if not uid:
@@ -334,19 +334,24 @@ def settings():
         # Update period related info
         if period_tracking is not None:
             updates["track_period_data"] = period_tracking
-        if cycle_length is not None:
-            period_var["cycle_length"] = cycle_length
-        if period_length is not None:
-            period_var["period_length"] = period_length
-        if fertility_tracking is not None:
-            period_var["fertility_tracking"] = fertility_tracking
+            if period_tracking == False:
+                cycle_entries().delete_one(
+                    {"user_id": uid}
+                )
+            else:
+                if cycle_length is not None:
+                    period_var["cycle_length"] = cycle_length
+                if period_length is not None:
+                    period_var["period_length"] = period_length
+                if fertility_tracking is not None:
+                    period_var["fertility_tracking"] = fertility_tracking
 
-        if period_var:
-            cycle_entries().update_one(
-                {"user_id": uid},
-                {"$set": period_var},
-                upsert=True
-            )
+                if period_var:
+                    cycle_entries().update_one(
+                        {"user_id": uid},
+                        {"$set": period_var},
+                        upsert=True
+                    )
 
         if updates:
             users().update_one({"_id": user["_id"]}, {"$set": updates})
