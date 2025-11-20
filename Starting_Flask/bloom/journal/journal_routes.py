@@ -68,7 +68,7 @@ def create_new_entry():
             return redirect(url_for("journal.journal"))
         try: 
             service.create_entry(uid, request.form.get("title",""), request.form.get("content",""),request.form.get("mood",""))
-            flash("New entry created.")
+            flash("New entry created.", "success") #EDIT
         except ValueError as e:
             flash(str(e), "error")
         return redirect(url_for("journal.journal"))
@@ -87,7 +87,7 @@ def edit_entry():
     
     entry = service.get_daily_entry(uid)
     if not entry:
-        flash("No entry exists. Please create one first.")
+        flash("No entry exists. Please create one first.", "error") #EDIT
         return redirect(url_for("journal.journal"))
     
     if request.method == "POST":
@@ -96,7 +96,7 @@ def edit_entry():
             return redirect(url_for("journal.journal"))
         try:
             service.update_daily_entry(uid, request.form.get("title",""), request.form.get("content",""), request.form.get("mood",""))
-            flash("Entry updated successfully.")
+            flash("Entry updated successfully.", "success") #EDIT
         except ValueError as e:
             flash(str(e), "error") #catches the ValueError from journal_helpers.py and displays the message
         return redirect(url_for("journal.journal"))
@@ -119,7 +119,7 @@ def delete_entry():
     
     service.delete_daily_entry(uid)
 
-    flash("Entry deleted successfully.")
+    flash("Entry deleted successfully.", "success") #EDIT
     return redirect(url_for("journal.journal"))
 
 @journal_bp.route("/journal/get-entry", methods=["POST"])
