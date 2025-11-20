@@ -19,6 +19,8 @@ def api_recipes():
     diet = request.args.get("diet", "")
     time = request.args.get("maxReadyTime", "")
     mealType = request.args.get("type", "")  
+    nutrient = request.args.get("nutrient", "")   # NEW
+    cycle = request.args.get("cycle", "")
     api_key = current_app.config.get("SPOONACULAR_KEY") or None
     if not api_key:
         api_key = os.environ.get("SPOONACULAR_KEY")
@@ -31,6 +33,28 @@ def api_recipes():
         url += f"&maxReadyTime={time}"
     if mealType:
         url += f"&type={mealType}"
+    # 🔥 Optional: filter by nutrient with a minimum threshold
+    # --- Nutrient thresholds ---
+
+        # --- Nutrient thresholds ---
+    nutrient_thresholds = {
+        "protein": 10,      # grams
+        "fiber": 5,         # grams
+        "iron": 5,          # mg
+        "calcium": 100,     # mg
+        "magnesium": 50     # mg
+    }
+
+    if nutrient.lower() in nutrient_thresholds:
+        threshold = nutrient_thresholds[nutrient.lower()]
+        url += f"&min{nutrient.capitalize()}={threshold}"
+
+
+    # Cycle is optional — frontend can use it for labeling/highlighting
+    # If you want, you could implement custom logic here later
+    if cycle:
+        pass
+
     try:
         r = requests.get(url)
         r.raise_for_status()

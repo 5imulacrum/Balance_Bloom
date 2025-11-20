@@ -46,7 +46,7 @@ function App() {
   const showPopular = !hasSearched && recipes.length === 0;
   const showSearchResults = hasSearched && recipes.length > 0;
 
-  const searchRecipes = async (diet, time, mealType) => {
+  const searchRecipes = async (diet, time, mealType,nutrient, cycle) => {
     setHasSearched(true);
     setLoading(true);
     setError("");
@@ -54,9 +54,12 @@ function App() {
 
     try {
       // 🌐 Direct call to Spoonacular API
-      const url = `/api/recipe?addRecipeNutrition=true${diet ? `&diet=${encodeURIComponent(diet)}` : ""}${time ? `&maxReadyTime=${encodeURIComponent(time)}` : ""}${mealType ? `&type=${encodeURIComponent(mealType)}` : ""
-      }`;
-
+      const url = `/api/recipe?addRecipeNutrition=true`
+        + (diet ? `&diet=${encodeURIComponent(diet)}` : "")
+        + (time ? `&maxReadyTime=${encodeURIComponent(time)}` : "")
+        + (mealType ? `&type=${encodeURIComponent(mealType)}` : "")
+        + (nutrient ? `&nutrient=${encodeURIComponent(nutrient)}` : "")
+        + (cycle ? `&cycle=${encodeURIComponent(cycle)}` : "");
 
         // ⚡ Fetch directly
         const response = await fetch(url);
