@@ -2,7 +2,7 @@
 {% block head %}
     <link rel="stylesheet" href="{{ url_for('static', filename='css/journal_entries.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/popup.css') }}">
-    <script src="{{ url_for('static', filename='js/prev_journal_entry.js') }}"></script>
+    <script type="module" src="{{ url_for('static', filename='js/prev_journal_entry.js') }}" defer></script>
 {% endblock %}
 
 {% block content %}
@@ -63,15 +63,25 @@
     </div>
 
     <!--Previous entries, collapsible-->
-    <div class="collapsible"> {{ total_entries or ' ' }} Previous Entries <small id="createdAt" data-utc="{{ latest_date}}"> {{ latest_date or ' ' }}</small></div>
+    <div class="collapsible"> 
+        <span><span class="entry-count">{{ total_entries or ' ' }}</span> Previous Entries</span>
+        <span><small id="createdAt" data-utc="{{ latest_date}}"> {{ latest_date or ' ' }}</small></span>
+    </div>
     <div class="content">
         {% for entry in all_entries %}
-            <div class = "entry-card" data-id="{{ entry['_id'] }}">
+            <div class = "entry-card" data-id="{{ entry['_id'] }}" data-mood="{{ entry['mood'] }}">
                 <div class = "entry-title">
                     {{ entry['title'] or '(Untitled)' }}
                 </div>
-                <div class = "entry-date">
-                    {{ entry['created_at'][:10] }}
+                <div class = "end-contnent">
+                    <div class="entry-card-mood">
+                        <img src="{{ url_for('static', filename='img/' + entry['mood_filename']) }}"
+                             alt="{{ entry['mood'] }}"
+                             class="entry-card-mood-icon">
+                    </div>
+                    <div class = "entry-date">
+                        {{ entry['created_at'][:10] }}
+                    </div>
                 </div>
             </div>
         {% endfor %}
