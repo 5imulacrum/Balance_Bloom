@@ -106,7 +106,7 @@ function App() {
       )}
 
       {/* --- Other Sections --- */}
-      <FavoritesList favorites={favorites} />
+      <FavoritesList favorites={favorites} onToggleFavorite={toggleFavorite} />
       <TipOfTheDay />
       <FoodPyramid />
     </div>
