@@ -70,8 +70,15 @@
                 <div class = "entry-title">
                     {{ entry['title'] or '(Untitled)' }}
                 </div>
-                <div class = "entry-date">
-                    {{ entry['created_at'][:10] }}
+                <div class = "end-contnent">
+                    <div class="entry-card-mood">
+                        <img src="{{ url_for('static', filename='img/' + entry['mood_filename']) }}"
+                             alt="{{ entry['mood'] }}"
+                             class="entry-card-mood-icon">
+                    </div>
+                    <div class = "entry-date">
+                        {{ entry['created_at'][:10] }}
+                    </div>
                 </div>
             </div>
         {% endfor %}

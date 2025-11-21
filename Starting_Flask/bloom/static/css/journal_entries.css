@@ -180,6 +180,17 @@
   font-weight: 600;
 }
 
+.end-content{
+  display:flex;
+  justify-content: end;
+}
+
+/* Past entry mood */
+.entry-card-mood-icon {
+  width: 60px;
+  height: 60px;
+}
+
 /* Past entry Date */
 .entry-date {
   color: #777;
