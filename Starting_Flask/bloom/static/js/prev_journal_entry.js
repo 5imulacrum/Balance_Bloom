@@ -79,3 +79,40 @@ document.addEventListener("DOMContentLoaded", () => {
       });
   });
 });
+
+// Clear button: reset filters and show all entries
+document.addEventListener("DOMContentLoaded", () => {
+  const clearBtn = document.getElementById("filter-clear");
+  if (!clearBtn) return;
+
+  const fromInput = document.getElementById("filter-from");
+  const toInput = document.getElementById("filter-to");
+  const moodSelect = document.getElementById("filter-mood");
+  const entryCards = Array.from(document.querySelectorAll(".entry-card"));
+  const collapsibleHeader = document.querySelector(".collapsible");
+  const noResultsEl = document.getElementById("no-results");
+
+  function resetControls() {
+    if (fromInput) fromInput.value = "";
+    if (toInput) toInput.value = "";
+    if (moodSelect) moodSelect.value = "";
+  }
+
+  function showAllEntries() {
+    entryCards.forEach(card => card.style.display = "");
+    if (noResultsEl) noResultsEl.style.display = "none";
+    if (collapsibleHeader) collapsibleHeader.textContent = `${entryCards.length} Previous Entries`;
+  }
+
+  clearBtn.addEventListener("click", () => {
+    resetControls();
+    showAllEntries();
+
+    // Remove filter params from URL without reloading
+    if (window.location.search) {
+      const url = new URL(window.location);
+      url.search = "";
+      window.history.replaceState({}, "", url.toString());
+    }
+  });
+});
