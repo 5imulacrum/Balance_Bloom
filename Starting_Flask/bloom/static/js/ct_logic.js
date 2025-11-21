@@ -6,7 +6,7 @@ import {
     displayCalendar
 } from "./ct_ui.js";
 
-import { calcFertileDays, calcOvulationDays } from "./ct_fertility.js";
+import { calcFertileWindow, calcOvulationDays } from "./ct_fertility.js";
 import { sortDates, getMatchingEndDate, nextPredictionMessage } from "./ct_helpers.js";
 
 // DOM elements that will be manipulated throughout the program
@@ -59,7 +59,7 @@ window.addEventListener("DOMContentLoaded", async () => {
 
         if (fertilityTracking) {
             ovulationDays = calcOvulationDays(cycleLength, predictedStart);
-            fertileDays = calcFertileDays(cycleLength);
+            fertileDays = calcFertileWindow(cycleLength, new Date(ovulationDays[0]));
         } else { 
             ovulationDays = [];
             fertileDays = [];
@@ -104,7 +104,7 @@ function updateSummary() {
     // recalc fertility/ovulation for current cycleStart
     if (fertilityTracking) {
         ovulationDays = calcOvulationDays(cycleLength, cycleStart);
-        fertileDays = calcFertileDays(cycleLength);
+        fertileDays = calcFertileWindow(cycleLength, new Date(ovulationDays[0]));
     } else {
         ovulationDays = [];
         fertileDays = [];
