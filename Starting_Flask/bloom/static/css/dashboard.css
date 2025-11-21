@@ -269,3 +269,55 @@
     font-size: 1.1rem;
     color: #292929;
 }
+
+/* Dashboard two-column layout */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px; /* main column and sidebar width */
+  gap: 24px;
+  align-items: start;
+}
+
+/* Make it responsive on small screens */
+@media (max-width: 900px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Sidebar inner spacing */
+.dashboard-sidebar {
+  padding: 0 8px;
+}
+
+/* Compact mode for the cycle tracker (applies only inside .ct-compact) */
+.ct-compact { font-size: 0.85rem; max-width: 320px; }
+.ct-compact .outer_container { max-width: none; padding: 0.5rem; }
+.ct-compact .calendar { max-width: 300px; min-width: unset; border-radius: 6px; }
+.ct-compact .calendar_inner { padding: 1rem; }
+.ct-compact .title { font-size: 1.2rem; margin-bottom: 0.5rem; }
+.ct-compact .month_year { display: none !important }
+.ct-compact .calendar_headings { display: none !important;}
+.ct-compact .fa-solid.fa-arrow-left,
+.ct-compact .fa-solid.fa-arrow-right { display: none !important }
+.ct-compact .current_datetime .daytxt { padding: 0.3rem 0.6rem; }
+.ct-compact .dates li { padding: 0.3rem; margin: 0.1rem; font-size: 0.85rem; }
+.ct-compact .legend { display: none; } /* hide legend to save vertical space */
+.ct-compact .below { display: none; }  /* hide projection/toggles; show later on click if desired */
+
+/* Prevent ct_stylesheet from changing the whole page background */
+body {
+  background-image: none !important;
+  background-color: var(--bg) !important; /* keep the normal background variable */
+  background-repeat: initial !important;
+  background-position: initial !important;
+  background-size: initial !important;
+  background-attachment: initial !important;
+}
+
+/* Hide any global pseudo-element injected on body/html by the cycle stylesheet */
+body::before,
+html::before {
+  display: none !important;
+  content: none !important;
+}

@@ -73,6 +73,19 @@
     <p class="no-favorites">You have no favorite recipes yet 💕</p>
 {% endif %}
 
+<div class="dashboard-grid">
+  <aside class="dashboard-sidebar">
+    <div class="ct-outer ct-compact">  {# ct-outer must wrap the calendar fragment; ct-compact enables compact styling #}
+      {% include "_cycle_calendar.html" %}
+    </div>
+  </aside>
+</div>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ct_stylesheet.css') }}">
+<script>window.CYCLE_ENTRY_API = "{{ url_for('cycle.cycle_entry') }}";</script> 
+<script defer src="https://kit.fontawesome.com/0e1f7d564f.js" crossorigin="anonymous"></script>
+<script type="module" defer src="{{ url_for('static', filename='js/ct_ui.js') }}"></script>
+
 <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
 <script defer src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
 
