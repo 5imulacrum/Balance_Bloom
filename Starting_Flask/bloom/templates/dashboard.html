@@ -38,21 +38,39 @@
         <div class="journal-text-section">
             <p class="journal-text">{{ todays_entry["content"] }}</p>
         </div>
-
-        
-
     </div>
 </div>
-
 {% else %}
-
 <div class="no-entry-container">
     <p class="no-entry">You currently have no journal entry for today yet..</p>
     <a href="/journal" class="cute-link" aria-label="Write a journal entry">
         Write one now! 😊
     </a>
 </div>
+{% endif %}
 
+{% if recent_favorites %}
+
+<div class="favorites-section">
+    <h2 class="favorite-title">Your Recent Favorite Entries 🍓:</h2>
+    
+    <div class="favorites-grid">
+        {% for entry in recent_favorites %}
+        <div class="recipe-container">
+            <img class="recipe-image" src="{{ entry.image }}" alt="{{ entry.title}}">
+                
+            <p class="recipe-name">{{ entry.title }}</p>
+                <a class="recipe-link" href="{{ entry.sourceUrl }}" target="_blank" rel="noopener noreferrer">
+                    View Recipe →
+                </a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% else %}
+<div class="no-favorites-container"></div>
+    <p class="no-favorites">You have no favorite recipes yet 💕</p>
 {% endif %}
 
 <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">

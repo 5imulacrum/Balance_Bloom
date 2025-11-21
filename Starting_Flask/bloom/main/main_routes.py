@@ -5,6 +5,7 @@ import os
 from bloom.journal.db_helpers import JournalDB #import todays journal entry db helper
 from bloom.journal.journal_helpers import mood_to_file
 from datetime import datetime
+from bloom.reciperoute.routesrecipe import favorites_entries
 
 main_bp = Blueprint("main", __name__, url_prefix="")
 
@@ -31,8 +32,24 @@ def home():
         current_mood = ""
         mood_filename = "emotionDefault.png"
 
-    return render_template("dashboard.html", user=user, todays_entry=todays_entry,
-                           current_mood=current_mood, mood_filename=mood_filename)
+    #fetch favorite recipes for user
+    favorites_col = favorites_entries()
+    fav_doc = favorites_col.find_one(
+        {"user_id": uid},
+        {"_id": 0, "recipes": 1}
+        )
+    
+    recipes_list = fav_doc.get("recipes", []) if fav_doc else []
+    recent_favorites = recipes_list[-3:]   # last 3 recipes only
+   
+    return render_template(
+        "dashboard.html",
+        user=user,
+        todays_entry=todays_entry,
+        current_mood=current_mood,
+        mood_filename=mood_filename,
+        recent_favorites=recent_favorites
+        )
 
 @main_bp.route("/about")
 def about():

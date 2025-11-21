@@ -155,3 +155,117 @@
     justify-content: right;
     float: none;
 }
+
+
+
+/* FAVORITE RECIPES (NEW SECTION) */
+.favorite-section {
+    margin-top: 3rem;
+    text-align: center;
+}
+
+.favorite-title {
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.25px;
+    margin-bottom: 1.2rem;
+    color: var(--text);
+    text-align: center;
+}
+
+/* Grid: 3 cute recipe cards side by side */
+.favorites-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.3rem;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Individual recipe card */
+.recipe-container {
+    background: linear-gradient(145deg, #fff1f7, #ffe3ef);
+    border-radius: 19px;
+    padding: 1rem;
+    text-align: center;
+    box-shadow: 0px 5px 15px rgba(255, 182, 193, 0.25);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+/* Hover effect */
+.recipe-container:hover {
+    transform: translateY(-6px);
+    box-shadow: 0px 10px 25px rgba(255, 150, 170, 0.35);
+}
+
+/* Dark mode compatibility */
+@media (prefers-color-scheme: dark) {
+    .recipe-container {
+        background: linear-gradient(145deg, #692040, #8c2f58);
+        border: 1px solid rgba(255, 200, 220, 0.35);
+        box-shadow: 0px 5px 15px rgba(255, 180, 190, 0.2);
+    }
+    .recipe-container:hover {
+        box-shadow: 0px 10px 25px rgba(255, 200, 215, 0.3);
+    }
+}
+
+/* Recipe image */
+.recipe-image {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 14px;
+    margin-bottom: 0.8rem;
+}
+
+/* Recipe name */
+.recipe-name {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+    padding: 0 0.3rem;
+}
+
+/* Link to view recipe */
+.recipe-link {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 14px;
+  background: #ffdde1;
+  border-radius: 12px;
+  color: #444;
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+  
+}
+
+.recipe-link:hover {
+    background: #ff8fc1;
+    color: white;
+}
+
+/* When there are no favorites */
+.no-favorites {
+    width: calc(100% - 2rem);
+    max-width: 480px;
+    margin: 2rem auto 0;
+    padding: 1rem 1.25rem;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fff7fb 0%, #fff0f6 100%);
+    border: 1px solid rgba(255, 182, 193, 0.6);
+    box-shadow: 0 8px 20px rgba(255, 182, 193, 0.12), inset 0 -4px 8px rgba(255, 240, 250, 0.6);
+    text-align: center;
+    position: relative;
+    transition: transform .18s ease, box-shadow .18s ease;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    font-size: 1.1rem;
+    color: #292929;
+}
