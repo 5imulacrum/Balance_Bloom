@@ -13,7 +13,7 @@ export const RecommendedRecipes = [
       image: "https://food.fnr.sndimg.com/content/dam/images/food/fullset/2018/1/10/0/DV2802_Nepali-Momo_s4x3.jpg.rend.hgtvcom.826.620.suffix/1515644556794.webp",
       readyInMinutes: 160,
       servings: 4,
-      sourceUrl: "https://www.foodnetwork.com/recipes/nepali-momo-recipe-2119882"
+      sourceUrl: "https://www.foodpleasureandhealth.com/nepali-chicken-momo/"
     },
     {
       id: "rec3",
@@ -21,7 +21,7 @@ export const RecommendedRecipes = [
       image: "https://food.fnr.sndimg.com/content/dam/images/food/fullset/2011/4/12/1/VM0106_Chocoflan_s4x3.jpg.rend.hgtvcom.1280.720.suffix/1485536949757.webp",
       readyInMinutes: 140,
       servings: 10,
-      sourceUrl: "https://www.foodnetwork.com/recipes/chocoflan-recipe-1915012"
+      sourceUrl: "https://mxriyum.com/chocoflan/"
     },
     {
       id: "rec4",
@@ -34,10 +34,10 @@ export const RecommendedRecipes = [
     {
       id: "rec5",
       title: "Strawberry Horchata",
-      image: "https://www.mamalatinatips.com/wp-content/uploads/2017/07/strawberry-horchata-mamalatinatips-v2.jpg.webp",
+      image: "https://i0.wp.com/chicanoeats.com/wp-content/uploads/2021/08/strawberry-horchata-13760.jpg?resize=2048%2C2048&ssl=1",
       readyInMinutes: 15,
       servings: 10,
-      sourceUrl: "https://www.mamalatinatips.com/strawberry-horchata-recipe.html"
+      sourceUrl: "https://chicanoeats.com/strawberry-horchata/"
     },
     {
       id: "rec6",

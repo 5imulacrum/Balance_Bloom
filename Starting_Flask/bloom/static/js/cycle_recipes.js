@@ -36,12 +36,30 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
 
-        // Only show first 3 recipes
-        const recipeCards = recipes.slice(0, 3).map(recipe => {
+        // Only show  5 recipes, if user wants more they can click through to recipe page
+        const recipeCards = recipes.slice(0, 5).map(recipe => {
+             // Ensure nutrients array exists
+            const nutrients = (recipe.nutrition && recipe.nutrition.nutrients) ? recipe.nutrition.nutrients : [];
+
+
+            // Helper to get nutrient amount by name
+            // Define getNutrient inside map callback
+            const getNutrient = (name) => {
+                const item = nutrients.find(n => n.name === name);
+                return item ? `${item.amount} ${item.unit}` : "N/A";
+            };
             return `
                 <div class="recipe-container">
                     <img class="recipe-image" src="${recipe.image}" alt="${recipe.title}">
                     <p class="recipe-name">${recipe.title}</p>
+                    
+                <div class="nutrition-info">
+                    <p>🔥 Calories: ${getNutrient("Calories")}</p>
+                    <p>🥩 Protein: ${getNutrient("Protein")}</p>
+                    <p>🥑 Fat: ${getNutrient("Fat")}</p>
+                    <p>🍞 Carbs: ${getNutrient("Carbohydrates")}</p>
+                    <p>🧂 Sodium: ${getNutrient("Sodium")}</p>
+                </div>
                     <a class="recipe-link" href="${recipe.sourceUrl}" target="_blank" rel="noopener noreferrer">
                         View Recipe →
                     </a>

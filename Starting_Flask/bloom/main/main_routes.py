@@ -6,6 +6,7 @@ from bloom.journal.db_helpers import JournalDB #import todays journal entry db h
 from bloom.journal.journal_helpers import mood_to_file
 from datetime import datetime
 from bloom.reciperoute.routesrecipe import favorites_entries
+from flask import jsonify
 
 main_bp = Blueprint("main", __name__, url_prefix="")
 
@@ -94,3 +95,18 @@ def serve_react(path):
     if index.exists():
         return send_from_directory(build_dir, "index.html")
     abort(404, "index.html not found")
+
+@main_bp.route("/api/current-user")
+def current_user_api():
+    uid = current_user_id()
+    if not uid:
+        return jsonify(None)  # no user logged in
+
+    user = get_user_by_id(uid)
+
+    return jsonify({
+        "first_name": user.get("first_name"),
+        "display_name": user.get("display_name"),
+        "track_period_data": user.get("track_period_data", False),
+        "avatar_url": user.get("avatar_url", "/static/img/account-placeholder-image.png")
+    })
