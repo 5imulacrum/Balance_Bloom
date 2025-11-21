@@ -83,6 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
 // Clear button: reset filters and show all entries
 document.addEventListener("DOMContentLoaded", () => {
   const clearBtn = document.getElementById("filter-clear");
+  const applyBtn = document.getElementById("filter-apply");
   if (!clearBtn) return;
 
   const fromInput = document.getElementById("filter-from");
@@ -103,6 +104,33 @@ document.addEventListener("DOMContentLoaded", () => {
     if (noResultsEl) noResultsEl.style.display = "none";
     if (collapsibleHeader) collapsibleHeader.textContent = `${entryCards.length} Previous Entries`;
   }
+
+  function applyFilters() {
+    const selectedMood = moodSelect.value;
+
+    let visibleCount = 0;
+
+    entryCards.forEach(card => {
+      const cardMood = card.dataset.mood || "";
+
+      let show = true;
+
+      // Mood filter
+      if (selectedMood && cardMood !== selectedMood) {
+        show = false;
+      }
+
+      card.style.display = show ? "" : "none";
+      if (show) visibleCount++;
+    });
+
+    // Update collapsible header count
+    if (collapsibleHeader) {
+        collapsibleHeader.innerHTML = `${visibleCount} Previous Entries`;
+    }
+  }
+
+  applyBtn.addEventListener("click", applyFilters);
 
   clearBtn.addEventListener("click", () => {
     resetControls();
