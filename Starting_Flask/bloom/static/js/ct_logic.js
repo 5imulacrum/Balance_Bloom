@@ -7,6 +7,7 @@ import {
 } from "./ct_ui.js";
 
 import { calcFertileDays, calcOvulationDays } from "./ct_fertility.js";
+import { sortDates, getMatchingEndDate, nextPredictionMessage } from "./ct_helpers.js";
 
 // DOM elements that will be manipulated throughout the program
 const projectionEL = document.querySelector('.projected_date');
@@ -73,16 +74,6 @@ window.addEventListener("DOMContentLoaded", async () => {
     }
 });
 
-function sortDates(arr) {
-  return arr.sort((a, b) => {
-    const [am, ad, ay] = a.split("-").map(Number);
-    const [bm, bd, by] = b.split("-").map(Number);
-    const da = new Date(ay, am - 1, ad);
-    const db = new Date(by, bm - 1, bd);
-    return da - db; // if negative: a comes before b, if positive: a comes after b
-  });
-}
-
 function updateSummary() {
     if (!expStartDates.length || !cycleLength) return;
 
@@ -92,14 +83,11 @@ function updateSummary() {
     const cycleStart = new Date(y, m - 1, d);
 
     // find corresponding end date (if any)
-    const lastEnd = expEndDates.length ? expEndDates[expEndDates.length - 1] : null;
-    let cycleEnd = lastEnd
-        ? new Date(...lastEnd.split("-").map((n, i) => i === 0 ? n - 1 : n)) // MM-DD-YYYY to Date
-        : null;
+    const cycleEnd = getMatchingEndDate(cycleStart, expEndDates);
 
     // determine if period is ongoing
     let dayOfCycle = Math.floor((today - cycleStart) / (1000 * 3600 * 24)) + 1;
-    let periodOngoing = !cycleEnd || lastEnd >= today;
+    let periodOngoing = !cycleEnd || cycleEnd >= today;
 
     if (periodOngoing && (dayOfCycle > 0)) {
         // mid-period
@@ -110,17 +98,7 @@ function updateSummary() {
         // period over → next predicted start
         const predictedStartDate = cyclePrediction(cycleStart);
         predictedStart = predictedStartDate;
-
-        const daysUntilNext = Math.ceil((predictedStartDate - today) / (1000 * 3600 * 24));
-        if (daysUntilNext < 0) {
-            countdownEL.innerHTML = `${Math.abs(daysUntilNext)} days late`;
-        } else if (daysUntilNext === 1) {
-            countdownEL.innerHTML = `1 day left`;
-        } else {
-            countdownEL.innerHTML = `${daysUntilNext} days left`;
-        }
-
-        projectionEL.innerHTML = `Projected start date is ${dmObj.months[predictedStartDate.getMonth()]} ${predictedStartDate.getDate()}`;
+        nextPredictionMessage(predictedStartDate, today, countdownEL, projectionEL, dmObj);
     }
 
     // recalc fertility/ovulation for current cycleStart
