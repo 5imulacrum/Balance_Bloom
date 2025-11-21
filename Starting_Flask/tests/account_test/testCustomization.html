@@ -1,34 +1,35 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>Theme Toggle Auto Test</title>
-<style>
+{% extends "layout.html" %}
 
-    body {
-        background: var(--bg);
-        color: var(--text);
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        height: 100vh;
-        margin: 0;
-        font-family: Arial, sans-serif;
-        transition: background 0.4s ease, color 0.4s ease;
-    }
+{% block title %}Theme Test{% endblock %}
 
-    .timer {
-        font-size: 3rem;
-        margin-bottom: 20px;
-        font-weight: bold;
-    }
+{% block content %}
+<div class="theme-test-container" style="padding: 20px; max-width: 600px; margin: auto;">
 
-    .mode-label {
-        font-size: 1.5rem;
+    <h2>Theme Switch Timer Test</h2>
+    <p>This page will automatically switch between dark and light mode after the timer reaches zero.</p>
+
+    <div style="margin: 20px 0; font-size: 1.2rem;">
+        <strong>Switching theme in:</strong> 
+        <span id="countdown">10</span> seconds
+    </div>
+
+    <textarea 
+        placeholder="Description..."
+        style="
+            width: 100%;
+            height: 150px;
+            padding: 10px;
+            background: var(--color-bg);
+            color: var(--color-text);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+        ">
+    </textarea>
+
         padding: 8px 18px;
-        border-radius: 12px;
+
         background: rgba(0,0,0,0.1);
     }
 </style>
 </head>
+{% endblock %}
