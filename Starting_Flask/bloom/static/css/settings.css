@@ -14,10 +14,8 @@ body {
 }
 
 /* Form styling */
-form {
+.settings-form {
     background-color: var(--settingsbg);
-.settings {
-    background-color: #fff0f5;
     border-radius: 15px;
     padding: 20px;
     box-shadow: 0 0 15px var(--shadow);

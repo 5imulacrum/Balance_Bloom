@@ -328,7 +328,6 @@ def settings():
 
         # Update preferences
         updates["notifications_enabled"] = notifications
-        updates["track_period_data"] = period_tracking
         updates["pref_theme"] = bg_theme
 
         # Update period related info
