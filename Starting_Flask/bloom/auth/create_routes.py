@@ -77,7 +77,7 @@ def login():
         #Successful login
         session["user_id"] = str(user["_id"])
         users().update_one({"_id": user["_id"]}, {"$set": {"last_login_at": datetime.now(timezone.utc)}})
-        flash("Logged in.", "success")
+        flash("Logged in.", "debug")
         return redirect(url_for("main.home"))
     return render_template("login.html")
 

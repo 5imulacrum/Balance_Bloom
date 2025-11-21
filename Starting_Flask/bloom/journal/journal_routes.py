@@ -17,7 +17,7 @@ def journal():
 
     uid = current_user_id()
     if not uid:
-        flash("Please log in first.")
+        flash("Please log in first.", "debug")
         return redirect(url_for("auth.login"))
     
     entry = service.get_daily_entry(uid)
@@ -35,7 +35,8 @@ def journal():
                            mood_filename=entry["mood_filename"],
                             all_entries= all_entries,
                             total_entries= total_entries,
-                            latest_date= latest_date)
+                            latest_date= latest_date,
+                            current_user_exists=bool(current_user_id()))
     
     return render_template("journal_entries.html",
                            current_title="No Entry for today",
@@ -45,7 +46,8 @@ def journal():
                            mood_filename="emotionDefault.png",
                            all_entries= all_entries,
                            total_entries = total_entries,
-                           latest_date = latest_date)
+                           latest_date = latest_date,
+                           current_user_exists=bool(current_user_id()))
 
 @journal_bp.route("/journal/new-entry", methods=["GET","POST"])
 def create_new_entry():
@@ -54,7 +56,7 @@ def create_new_entry():
 
     uid = current_user_id()
     if not uid:
-        flash("Please log in first.")
+        flash("Please log in first.", "debug")
         return redirect(url_for("auth.login"))
     
     existing_entry = service.get_daily_entry(uid)
@@ -82,7 +84,7 @@ def edit_entry():
 
     uid = current_user_id()
     if not uid:
-        flash("Please log in first.")
+        flash("Please log in first.", "debug")
         return redirect(url_for("auth.login"))
     
     entry = service.get_daily_entry(uid)
@@ -114,7 +116,7 @@ def delete_entry():
 
     uid = current_user_id()
     if not uid:
-        flash("Please log in first.")
+        flash("Please log in first.", "debug")
         return redirect(url_for("auth.login"))
     
     service.delete_daily_entry(uid)
