@@ -332,26 +332,32 @@ def settings():
         updates["pref_theme"] = bg_theme
 
         # Update period related info
-        if period_tracking is not None:
-            updates["track_period_data"] = period_tracking
-            if period_tracking == False:
-                cycle_entries().delete_one(
-                    {"user_id": uid}
-                )
-            else:
-                if cycle_length is not None:
-                    period_var["cycle_length"] = cycle_length
-                if period_length is not None:
-                    period_var["period_length"] = period_length
-                if fertility_tracking is not None:
-                    period_var["fertility_tracking"] = fertility_tracking
+        #if period_tracking is not None:
 
-                if period_var:
-                    cycle_entries().update_one(
-                        {"user_id": uid},
-                        {"$set": period_var},
-                        upsert=True
-                    )
+        confirm_delete = request.form.get('confirm_delete_period') == '1'
+
+        if confirm_delete:
+            period_tracking = False
+            
+        updates["track_period_data"] = period_tracking
+        if period_tracking == False:
+            cycle_entries().delete_one(
+                {"user_id": uid}
+            )
+        else:
+            if cycle_length is not None:
+                period_var["cycle_length"] = cycle_length
+            if period_length is not None:
+                period_var["period_length"] = period_length
+            if fertility_tracking is not None:
+                period_var["fertility_tracking"] = fertility_tracking
+
+            if period_var:
+                cycle_entries().update_one(
+                    {"user_id": uid},
+                    {"$set": period_var},
+                    upsert=True
+                )
 
         if updates:
             users().update_one({"_id": user["_id"]}, {"$set": updates})
