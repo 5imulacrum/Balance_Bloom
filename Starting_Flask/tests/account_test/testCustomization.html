@@ -26,10 +26,35 @@
         ">
     </textarea>
 
-        padding: 8px 18px;
+</div>
 
-        background: rgba(0,0,0,0.1);
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    let seconds = 10;
+    const display = document.getElementById("countdown");
+
+    function toggleTheme() {
+        const root = document.documentElement;
+        const current = root.getAttribute("data-theme");
+
+        if (current === "dark") {
+            root.setAttribute("data-theme", "light");
+        } else {
+            root.setAttribute("data-theme", "dark");
+        }
     }
-</style>
-</head>
+
+    setInterval(() => {
+        seconds--;
+        display.textContent = seconds;
+
+        if (seconds <= 0) {
+            toggleTheme();
+            seconds = 10;
+        }
+    }, 1000);
+
+});
+</script>
 {% endblock %}
