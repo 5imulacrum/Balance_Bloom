@@ -15,6 +15,9 @@ function RecipeCard({ recipe, onToggleFavorite, isFavorite }) {
         <div className="nutrition-info">
           <p>🔥 Calories: {recipe.nutrition.nutrients.find(n => n.name === "Calories")?.amount} kcal</p>
           <p>🥩 Protein: {recipe.nutrition.nutrients.find(n => n.name === "Protein")?.amount} g</p>
+          <p>🥑 Fat: {recipe.nutrition.nutrients.find(n => n.name === "Fat")?.amount} g</p>
+          <p>🍞 Carbs: {recipe.nutrition.nutrients.find(n => n.name === "Carbohydrates")?.amount} g</p>
+          <p>🧂 Sodium: {recipe.nutrition.nutrients.find(n => n.name === "Sodium")?.amount} mg</p>
         </div>
       )}
       

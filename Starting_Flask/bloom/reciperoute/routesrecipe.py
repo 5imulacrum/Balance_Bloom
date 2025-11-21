@@ -38,12 +38,36 @@ def api_recipes():
 
         # --- Nutrient thresholds ---
     nutrient_thresholds = {
-        "protein": 10,      # grams
-        "fiber": 5,         # grams
-        "iron": 5,          # mg
-        "calcium": 100,     # mg
-        "magnesium": 50     # mg
+        "protein": 15,
+        "fiber": 8,
+        "iron": 10,
+        "magnesium": 60,
     }
+
+    # --- Adjust thresholds based on cycle phase ---
+    cycle_adjustments = {
+        "menstrual": {
+            "iron": 12,
+            "magnesium": 80,
+            "protein": 15
+        },
+        "follicular": {
+            # leave default
+        },
+        "ovulation": {
+            "zinc": 10,   # if you decide to add zinc later
+            "protein": 12
+        },
+        "luteal": {
+            "fiber": 8,
+            "magnesium": 80
+        }
+    }
+
+# Apply cycle adjustments
+    if cycle.lower() in cycle_adjustments:
+        for key, val in cycle_adjustments[cycle.lower()].items():
+            nutrient_thresholds[key] = val
 
     if nutrient.lower() in nutrient_thresholds:
         threshold = nutrient_thresholds[nutrient.lower()]
