@@ -2,7 +2,7 @@ from flask import Flask, render_template
 
 app = Flask(__name__)
 
-@app.route("/theme-test")
+@app.route("/")
 def theme_test():
     return render_template("testCustomization.html")
 
