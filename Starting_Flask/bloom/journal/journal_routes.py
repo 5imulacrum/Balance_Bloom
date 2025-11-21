@@ -17,7 +17,7 @@ def journal():
 
     uid = current_user_id()
     if not uid:
-        flash("Please log in first.", "error")
+        flash("Please log in first.")
         return redirect(url_for("auth.login"))
     
     entry = service.get_daily_entry(uid)
@@ -54,7 +54,7 @@ def create_new_entry():
 
     uid = current_user_id()
     if not uid:
-        flash("Please log in first.", "error")
+        flash("Please log in first.")
         return redirect(url_for("auth.login"))
     
     existing_entry = service.get_daily_entry(uid)
@@ -68,7 +68,7 @@ def create_new_entry():
             return redirect(url_for("journal.journal"))
         try: 
             service.create_entry(uid, request.form.get("title",""), request.form.get("content",""),request.form.get("mood",""))
-            flash("New entry created.", "success")
+            flash("New entry created.")
         except ValueError as e:
             flash(str(e), "error")
         return redirect(url_for("journal.journal"))
@@ -82,7 +82,7 @@ def edit_entry():
 
     uid = current_user_id()
     if not uid:
-        flash("Please log in first.", "error")
+        flash("Please log in first.")
         return redirect(url_for("auth.login"))
     
     entry = service.get_daily_entry(uid)
@@ -114,7 +114,7 @@ def delete_entry():
 
     uid = current_user_id()
     if not uid:
-        flash("Please log in first.", "error")
+        flash("Please log in first.")
         return redirect(url_for("auth.login"))
     
     service.delete_daily_entry(uid)
@@ -129,7 +129,7 @@ def get_entry():
 
     uid = current_user_id()
     if not uid:
-        flash("Please log in first.", "error")
+        flash("Please log in first.")
         return redirect(url_for("auth.login"))
     
     data = request.get_json()
