@@ -22,14 +22,35 @@
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   try {
-    console.log('flash-glue running, flashes-json:', document.getElementById('flashes-json')?.textContent);
+    const IGNORED_CATEGORIES = new Set(["debug"]);
+    const IGNORED_MESSAGES = new Set([
+      'New entry created.',
+      'You are not logged in',
+      "You've been logged out."
+    ]);
+
     const node = document.getElementById('flashes-json');
+    console.log('flash-glue running, flashes-json:', node?.textContent);
     if (!node) return;
+
     const flashes = JSON.parse(node.textContent || '[]');
     if (!Array.isArray(flashes) || flashes.length === 0) return;
 
+    // Filter flashes first (category + exact-message checks)
+    const allowedFlashes = flashes.filter(([category = '', message = '']) => {
+      const cat = String(category || '');
+      const msg = String(message || '').trim();
+      if (!msg) return false;
+      if (IGNORED_CATEGORIES.has(cat)) return false;
+      if (IGNORED_MESSAGES.has(msg)) return false;
+      return true;
+    });
+
+    if (allowedFlashes.length === 0) return;
+
+    // Use the first allowed flash (not flashes[0])
+    const [category, message] = allowedFlashes[0] || ['',''];
     const catToTitle = { error:'Error', warning:'Warning', info:'Info', success:'Success', '':'Message' };
-    const [category, message] = flashes[0] || ['',''];
     const title = catToTitle[category] || 'Message';
 
     const timeoutMs = 2000;
@@ -45,7 +66,11 @@ document.addEventListener('DOMContentLoaded', () => {
           popupEl.classList.add('popup--' + (category || 'info'));
         }
 
-        window.showMessage(message, title);
+        try {
+          window.showMessage(message, title);
+        } catch (err) {
+          console.error('showMessage threw', err);
+        }
 
         if (category !== 'error') {
           setTimeout(() => {
