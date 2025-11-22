@@ -63,7 +63,10 @@
     </div>
 
     <!--Previous entries, collapsible-->
-    <div class="collapsible"> {{ total_entries or ' ' }} Previous Entries <small id="createdAt" data-utc="{{ latest_date}}"> {{ latest_date or ' ' }}</small></div>
+    <div class="collapsible"> 
+        <span class="entry-count">{{ total_entries or ' ' }}</span> Previous Entries
+        <span><small id="createdAt" data-utc="{{ latest_date}}"> {{ latest_date or ' ' }}</small></span>
+    </div>
     <div class="content">
         {% for entry in all_entries %}
             <div class = "entry-card" data-id="{{ entry['_id'] }}" data-mood="{{ entry['mood'] }}">

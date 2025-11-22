@@ -10,7 +10,7 @@ export function FilteringEntries(){
     const toInput = document.getElementById("filter-to");
     const moodSelect = document.getElementById("filter-mood");
     
-    const collapsibleHeader = document.querySelector(".collapsible");
+    const collapsibleHeader = document.querySelector(".collapsible .entry-count");
     const noResultsEl = document.getElementById("no-results");
 
     function getCards(){
