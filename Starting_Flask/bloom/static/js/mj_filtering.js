@@ -44,6 +44,10 @@ export function FilteringEntries(){
     function applyFilters() {
         const entryCards=getCards();
         const selectedMood = moodSelect.value.toLowerCase();
+
+        const fromDate = fromInput.value ? new Date(fromInput.value) : null;
+        const toDate = toInput.value ? new Date(toInput.value) : null;
+
         let visibleCount = 0;
         entryCards.forEach(card => {
             const cardMood = (card.dataset.mood || "").toLowerCase();
@@ -52,6 +56,14 @@ export function FilteringEntries(){
             if (selectedMood && cardMood !== selectedMood) {
                 show = false;
             }
+
+            // --- Date filtering ---
+            const cardDateRaw = card.dataset.date;   // "2025-02-09"
+            const cardDate = cardDateRaw ? new Date(cardDateRaw) : null;
+
+            if (fromDate && cardDate < fromDate) show = false;
+            if (toDate && cardDate > toDate) show = false;
+            
             card.style.display = show ? "" : "none";
             if (show) visibleCount++;
         });

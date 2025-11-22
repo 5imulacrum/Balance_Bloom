@@ -69,7 +69,7 @@
     </div>
     <div class="content">
         {% for entry in all_entries %}
-            <div class = "entry-card" data-id="{{ entry['_id'] }}" data-mood="{{ entry['mood'] }}">
+            <div class = "entry-card" data-id="{{ entry['_id'] }}" data-mood="{{ entry['mood'] }}" data-date="{{ entry['created_at'][:10] }}">
                 <div class = "entry-title">
                     {{ entry['title'] or '(Untitled)' }}
                 </div>
