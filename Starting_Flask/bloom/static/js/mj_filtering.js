@@ -1,7 +1,7 @@
 // holds the function for filtering previous journal entries
 
 export function FilteringEntries(){
-    
+
     const clearBtn = document.getElementById("filter-clear");
     const applyBtn = document.getElementById("filter-apply");
     if (!clearBtn) return;
@@ -9,9 +9,13 @@ export function FilteringEntries(){
     const fromInput = document.getElementById("filter-from");
     const toInput = document.getElementById("filter-to");
     const moodSelect = document.getElementById("filter-mood");
-    const entryCards = Array.from(document.querySelectorAll(".entry-card"));
+    
     const collapsibleHeader = document.querySelector(".collapsible");
     const noResultsEl = document.getElementById("no-results");
+
+    function getCards(){
+        return Array.from(document.querySelectorAll(".entry-card"));
+    }
   
     function resetControls() {
       if (fromInput) fromInput.value = "";
@@ -20,16 +24,18 @@ export function FilteringEntries(){
     }
   
     function showAllEntries() {
-      entryCards.forEach(card => card.style.display = "");
-      if (noResultsEl) noResultsEl.style.display = "none";
-      if (collapsibleHeader) collapsibleHeader.textContent = `${entryCards.length} Previous Entries`;
+        const entryCards = getCards();
+        entryCards.forEach(card => card.style.display = "");
+        if (noResultsEl) noResultsEl.style.display = "none";
+        if (collapsibleHeader) collapsibleHeader.textContent = `${entryCards.length} Previous Entries`;
     }
   
     function applyFilters() {
-        const selectedMood = moodSelect.value;
+        const entryCards=getCards();
+        const selectedMood = moodSelect.value.toLowerCase();
         let visibleCount = 0;
         entryCards.forEach(card => {
-            const cardMood = card.dataset.mood || "";
+            const cardMood = (card.dataset.mood || "").toLowerCase();
             let show = true;
             // Mood filter
             if (selectedMood && cardMood !== selectedMood) {
