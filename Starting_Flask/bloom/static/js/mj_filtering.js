@@ -22,12 +22,23 @@ export function FilteringEntries(){
       if (toInput) toInput.value = "";
       if (moodSelect) moodSelect.value = "";
     }
+
+    function expandCollapsible() {
+        const collapsible = document.querySelector(".collapsible");
+        if (!collapsible) return;
+        // Only click if not already active
+        if (!collapsible.classList.contains("active")) {
+            collapsible.click();
+        }
+    }
   
     function showAllEntries() {
         const entryCards = getCards();
         entryCards.forEach(card => card.style.display = "");
         if (noResultsEl) noResultsEl.style.display = "none";
-        if (collapsibleHeader) collapsibleHeader.textContent = `${entryCards.length} Previous Entries`;
+        const countEl = document.querySelector(".collapsible .entry-count");
+        if (countEl) countEl.textContent = entryCards.length;
+        expandCollapsible();
     }
   
     function applyFilters() {
@@ -45,9 +56,9 @@ export function FilteringEntries(){
             if (show) visibleCount++;
         });
         // Update collapsible header count
-        if (collapsibleHeader) {
-            collapsibleHeader.innerHTML = `${visibleCount} Previous Entries`;
-        }
+        const countEl = document.querySelector(".collapsible .entry-count");
+        if (countEl) countEl.textContent = visibleCount;
+        expandCollapsible();
     }
   
     applyBtn.addEventListener("click", applyFilters);
