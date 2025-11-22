@@ -304,3 +304,20 @@
 .ct-compact .dates li { padding: 0.3rem; margin: 0.1rem; font-size: 0.85rem; }
 .ct-compact .legend { display: none; } /* hide legend to save vertical space */
 .ct-compact .below { display: none; }  /* hide projection/toggles; show later on click if desired */
+
+/* Prevent ct_stylesheet from changing the whole page background */
+body {
+  background-image: none !important;
+  background-color: var(--bg) !important; /* keep the normal background variable */
+  background-repeat: initial !important;
+  background-position: initial !important;
+  background-size: initial !important;
+  background-attachment: initial !important;
+}
+
+/* Hide any global pseudo-element injected on body/html by the cycle stylesheet */
+body::before,
+html::before {
+  display: none !important;
+  content: none !important;
+}
