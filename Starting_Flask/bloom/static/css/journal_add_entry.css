@@ -1,5 +1,6 @@
 header {
     background-color: var(--navbg);
+    color: var(--text);
 }
 
 .entry-form{
@@ -86,7 +87,7 @@ textarea {
 }
 .char-counter {
     font-size: 0.85rem;
-    color: var(--otherText);
+    color: var(--text);
     display: block;
     margin-top: 4px;
 }

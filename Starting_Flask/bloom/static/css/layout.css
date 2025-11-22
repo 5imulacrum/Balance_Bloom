@@ -30,7 +30,29 @@
     --jour-shadow: #c87394;
     --jour-entrybg: #f48db4;
     --jour-entry-bord: #f48db4;
+    --jour-pst-entrybg:#fafafa;
+    --jour-pst-entry-shadow: #f48db55c;
     --maxchar: rgb(119, 5, 5);
+
+    --mood-great-bg: #a7f1b1;
+    --mood-great-accent: #82cb8d;
+    --mood-great-shadow: rgba(62, 119, 76, 0.665);
+
+    --mood-alright-bg: #bef1b5;
+    --mood-alright-accent: #afdca7;
+    --mood-alright-shadow: rgba(123, 228, 149, 0.345);
+
+    --mood-ok-bg: #fce1b0;
+    --mood-ok-accent: #eccc8c;
+    --mood-ok-shadow: rgba(99, 101, 62, 0.548);
+
+    --mood-not-great-bg: #fac9bc;
+    --mood-not-great-accent: #e7b2a3;
+    --mood-not-great-shadow: rgba(183, 126, 83, 0.503);
+
+    --mood-bad-bg: #f1b5b5;
+     --mood-bad-accent: #e59b9b;
+    --mood-bad-shadow: rgba(203, 87, 87, 0.624);
 
     /* period tracker */
     --period-today:  #75b3f0;
@@ -80,6 +102,7 @@
     --jour-shadow: #c87394;
     --jour-entrybg: #f48db4;
     --jour-entry-bord: #f48db4;
+    --jour-pst-entry-shadow: #f48db55c;
 }
 
 [data-accent-color="blue"] {
@@ -98,6 +121,7 @@
     --jour-shadow: #739dc8;
     --jour-entrybg: #8dbdf4;
     --jour-entry-bord: #8dbbf4;
+    --jour-pst-entry-shadow: #8dc2f45c;
 }
 
 [data-accent-color="green"] {
@@ -114,8 +138,9 @@
     --navhl: #8df48d;
     --jour-border: #8df494;
     --jour-shadow: #73c876;
-    --jour-entrybg: #8df494;
-    --jour-entry-bord: #8df494;
+    --jour-entrybg: #89d68e;
+    --jour-entry-bord: #89d68e;
+    --jour-pst-entry-shadow: #8df4bb5c;
 }
 
 [data-accent-color="red"] {
@@ -134,6 +159,7 @@
     --jour-shadow: #c87373;
     --jour-entrybg: #f48d8d;
     --jour-entry-bord: #f48d8d;
+    --jour-pst-entry-shadow: #f48d8d5c;
 }
 
 [data-accent-color="purple"] {
@@ -152,6 +178,7 @@
     --jour-shadow: #a673c8;
     --jour-entrybg: #c48df4;
     --jour-entry-bord: #c78df4;
+    --jour-pst-entry-shadow: #e38df45c;
 }
 
 [data-accent-color="orange"] {
@@ -170,6 +197,7 @@
     --jour-shadow: #c89973;
     --jour-entrybg: #f4bb8d;
     --jour-entry-bord: #f4b58d;
+    --jour-pst-entry-shadow: #f4c28d5c;
 }
 
 [data-accent-color="yellow"] {
@@ -188,6 +216,7 @@
     --jour-shadow: #c8bf73;
     --jour-entrybg: #f4e38d;
     --jour-entry-bord: #f4e38d;
+    --jour-pst-entry-shadow: #f4e18d5c;
 }
 
 @media (prefers-color-scheme: dark){
@@ -223,7 +252,29 @@
         --jour-shadow: #a8325f;
         --jour-entrybg: #c04876;
         --jour-entry-bord: #c04876;
+        --jour-pst-entrybg: #565454;
+        --jour-pst-entry-shadow: #f48db58d;
         --maxchar: rgb(129, 4, 4);
+
+        --mood-great-bg: #88cf92;
+        --mood-great-accent: #7dbe86;
+        --mood-great-shadow: rgba(123, 228, 149, 0.345);
+
+        --mood-alright-bg: #aed9a6;
+        --mood-alright-accent: #9ec597;
+        --mood-alright-shadow: rgba(255,211,107,0.10);
+
+        --mood-ok-bg: #e2cb9f;
+        --mood-ok-accent: #eccc8c;
+        --mood-ok-shadow: rgba(158,193,255,0.20);
+
+        --mood-not-great-bg: #e8bbaf;
+        --mood-not-great-accent: #dca99b;
+        --mood-not-great-shadow: rgba(244,141,180,0.15);
+
+        --mood-bad-bg: #f1b5b5;
+        --mood-bad-accent: #e59b9b;
+        --mood-bad-shadow: rgba(255,107,107,0.20);
 
         /* period tracker */
         --period-today: #3391ef;
@@ -255,6 +306,7 @@
         --jour-shadow: #a8325f;
         --jour-entrybg: #c04876;
         --jour-entry-bord: #c04876;
+        --jour-pst-entry-shadow: #f48db58d;
     }
 
     [data-accent-color="blue"] {
@@ -273,6 +325,7 @@
         --jour-shadow: #3273a8;
         --jour-entrybg: #488cc0;
         --jour-entry-bord: #4884c0;
+        --jour-pst-entry-shadow: #8dc2f493;
     }
 
     [data-accent-color="green"] {
@@ -289,8 +342,9 @@
         --navhl: #8df48d;
         --jour-border: #5cd873;
         --jour-shadow: #32a83a;
-        --jour-entrybg: #48c050;
-        --jour-entry-bord: #48c05a;
+        --jour-entrybg: #5ead64;
+        --jour-entry-bord: #5ead64;
+        --jour-pst-entry-shadow: #8df4bb7c;
     }
 
     [data-accent-color="red"] {
@@ -309,6 +363,7 @@
         --jour-shadow: #a83232;
         --jour-entrybg: #c04848;
         --jour-entry-bord: #c04848;
+        --jour-pst-entry-shadow: #f48d8d9d;
     }
 
     [data-accent-color="purple"] {
@@ -325,8 +380,9 @@
         --navhl: #c18df4;
         --jour-border: #ab5cd8;
         --jour-shadow: #7b32a8;
-        --jour-entrybg: #9448c0;
-        --jour-entry-bord: #9648c0;
+        --jour-entrybg: #823eaa;
+        --jour-entry-bord: #823eaa;
+        --jour-pst-entry-shadow: #e38df48c;
     }
 
     [data-accent-color="orange"] {
@@ -345,6 +401,7 @@
         --jour-shadow: #a85f32;
         --jour-entrybg: #c07a48;
         --jour-entry-bord: #c07248;
+        --jour-pst-entry-shadow: #f4c28d86;
     }
 
     [data-accent-color="yellow"] {
@@ -363,6 +420,7 @@
         --jour-shadow: #a89832;
         --jour-entrybg: #c0ac48;
         --jour-entry-bord: #c0b048;
+        --jour-pst-entry-shadow: #f4e18d91;
     }
 
     body::before {
