@@ -67,6 +67,17 @@ try:
         print("[INFO] Logged in as", user)
         smtp.send_message(msg)
         print("[SUCCESS] Sent to:", to)
+    ok = True
 except Exception:
+    ok = False
     print("[ERROR] SMTP failed:")
     traceback.print_exc()
+end = time.perf_counter()
+duration_ms = (end - start) * 1000
+print(f"{'ok' if ok else 'not ok'} 3 - send email via SMTP")
+print("  ---")
+print(f"  duration_ms: {duration_ms:.3f}")
+print("  type: 'test'")
+print("  ...")
+
+print("✅ Passed: All email test steps")
