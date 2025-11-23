@@ -34,7 +34,7 @@
           {% endif %}
           <a href="{{ url_for('journal.journal') }}">Mood Journal</a>
           <a href="/recipe" class="btn">🍴 Open Recipe App</a>
-          <a role="menuitem" href="{{ url_for('account.settings') }}">Settings</a>
+          <a role="menuitem" href="{{ url_for('settings.settings') }}">Settings</a>
           
           {% if user %}
             <a href="#" class="nav-link" data-logout role="menuitem">Log out</a>

@@ -7,6 +7,7 @@ def create_app(config_object=None):
     from .utils import current_user_id, get_user_by_id
     from .auth.create_routes import auth_bp
     from .account.account_routes import account_bp
+    from .settings.settings_routes import settings_bp
     from .journal.journal_routes import journal_bp
     from .cycle.cycle_tracker_routes import cycle_bp
     from .main.main_routes import main_bp
@@ -44,6 +45,7 @@ def create_app(config_object=None):
     app.register_blueprint(main_bp)
     app.register_blueprint(auth_bp)
     app.register_blueprint(account_bp)
+    app.register_blueprint(settings_bp)
     app.register_blueprint(journal_bp)
     app.register_blueprint(cycle_bp)
     app.register_blueprint(api_bp)
