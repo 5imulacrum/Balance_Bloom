@@ -19,7 +19,7 @@ original_stdout = sys.stdout
 sys.stdout = output_buffer
 
 try:
-    pytest.main(["Starting_Flask/tests", "-s"], plugins=[counter])
+    pytest.main(["Starting_Flask/tests/account_test", "-s"], plugins=[counter])
 finally:
     sys.stdout = original_stdout
 
