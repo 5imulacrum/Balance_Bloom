@@ -6,6 +6,7 @@
 
 {% block head %}
   <link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/appearance_settings.css') }}">
   <style>
     /* push content below the sticky header */
     .site-header + .container {
@@ -95,7 +96,7 @@
         </span>
         <span class="label-text">Track fertility?</span>
       </label>
-      <input id="fertility" type="checkbox" name="fertility" {% if user_period.get('fertility_tracking') %} checked {% endif %}>
+      <input id="fertility" type="checkbox" name="fertility" {% if user_period and user_period.get('fertility_tracking') %} checked {% endif %}>
     </div>
 
   <div class="form-row">
@@ -109,7 +110,7 @@
 </span>
     <span class="label-text">Average cycle length</span>
   </label>
-  <input id="cycle_length" type="number" name="cycle_length" value="{{ user_period.cycle_length or 28 }}" min="1">
+  <input id="cycle_length" type="number" name="cycle_length" value="{{ user_period.get('cycle_length', 28) if user_period else 28 }}" min="1">
 </div>
 
 <div class="form-row">
@@ -122,8 +123,65 @@
     </span>
     <span class="label-text">Period length (days)</span>
   </label>
-  <input id="period_length" type="number" name="period_length" value="{{ user_period.period_length or 4 }}" min="1">
+  <input id="period_length" type="number" name="period_length" value="{{ user_period.get('period_length', 4) if user_period else 4 }}" min="1">
 </div>
+
+<div class="appearance-section">
+        <h2 class="appearance-section-title">Appearance</h2>
+        
+        <div class="form-row">
+          <label class="form-label">
+            <span class="icon" aria-hidden="true">
+              
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" focusable="false" role="img">
+                <path d="M12 3C7 3 3 7 3 12s4 9 9 9c.34 0 .67-.02 1-.06 3.84-1.25 6-5.06 6-9.44C19 7 15 3 12 3zm0 16c-3.86 0-7-3.14-7-7s3.14-7 7-7 7 3.14 7 7-3.14 7-7 7z"/>
+                <circle cx="6.5" cy="12" r="1.5"/><circle cx="9.5" cy="12" r="1.S5"/>
+                <circle cx="14.5" cy="12" r="1.5"/><circle cx="17.5" cy="12" r="1.5"/>
+              </svg>
+            </span>
+            <span class="label-text">Accent Color</span>
+          </label>
+          <div class="radio-group-swatch">
+            {% set colors = ['pink', 'green', 'red', 'purple', 'orange', 'blue', 'yellow'] %}
+            {% set current_accent = user.get('pref_accent_color', 'pink') %}
+            
+            {% for color in colors %}
+            
+            <div class="swatch-item">
+              <input type="radio" id="color-{{ color }}" class="color-swatch" name="pref_accent_color" value="{{ color }}" {% if current_accent == color %}checked{% endif %}>
+              <label for="color-{{ color }}" class="color-swatch-label" 
+                     style="--swatch-color-light: var(--accent-{{ color }}-light); --swatch-color-dark: var(--accent-{{ color }}-dark);" 
+                     title="{{ color|capitalize }}">
+              </label>
+              <label for="color-{{ color }}" class="swatch-name">{{ color|capitalize }}</label>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="form-row">
+        <label class="form-label">
+          <span class="icon" aria-hidden="true">
+            
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" focusable="false" role="img">
+              <path d="M9.88 18h4.24l-2.12-6.36zM12 4L6.5 18h2.3l1.04-3h4.3l1.04 3h2.3L12 4z"/>
+            </svg>
+          </span>
+          <span class="label-text">Font Size</span>
+        </label>
+
+        <div class="radio-group-segmented">
+          {% set current_font_size = user.get('pref_font_size', 'large') %}
+          <input type="radio" id="font-small" class="font-size-select" name="pref_font_size" value="small" {% if current_font_size == 'small' %}checked{% endif %}>
+          <label for="font-small">Small</label>
+          <input type="radio" id="font-medium" class="font-size-select" name="pref_font_size" value="medium" {% if current_font_size == 'medium' %}checked{% endif %}>
+          <label for="font-medium">Medium</label>
+          <input type="radio" id="font-large" class="font-size-select" name="pref_font_size" value="large" {% if current_font_size == 'large' %}checked{% endif %}>
+          <label for="font-large">Large</label>
+          <input type="radio" id="font-x-large" class="font-size-select" name="pref_font_size" value="x-large" {% if current_font_size == 'x-large' %}checked{% endif %}>
+          <label for="font-x-large">X-Large</label>
+        </div>
+      </div>
 
     {% include 's_preferences.html' %}
 

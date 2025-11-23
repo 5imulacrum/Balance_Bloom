@@ -78,9 +78,6 @@ h3 {
 .menu li a {
   text-decoration: none;
 }
-.menu li a:hover {
-  color: #f48db4;
-}
 
 /* Contact form */
 form label {
