@@ -33,7 +33,7 @@ def client():
     with app.test_client() as client:
         yield client
 
-def test_account_update_avatar(client):
+def test_account_update_avatar_basic(client):
     """Test uploading a profile avatar image."""
     
     with client.session_transaction() as sess:
@@ -52,3 +52,35 @@ def test_account_update_avatar(client):
         assert response.status_code == 200
         assert b"Profile image updated!" in response.data
         assert users["test_user_id"]["avatar"] == b"fake image bytes"
+
+def test_account_update_avatar_logging(client):
+    print("\n------------------------------------------------------------")
+    print("⚙️  Running: test_account_update_avatar")
+
+    print("[INFO] Setting session for test_user_id ...")
+    with client.session_transaction() as sess:
+        sess["uid"] = "test_user_id"
+    print("[INFO] Session set successfully")
+
+    print("[INFO] Preparing fake avatar file ...")
+    fake_file = (io.BytesIO(b"fake image bytes"), "avatar.png")
+    print("[INFO] Fake file ready")
+
+    print("[INFO] Sending POST request to /account/avatar ...")
+    response = client.post(
+        "/account/avatar",
+        data={"avatar": fake_file, "csrf_token": "testtoken"},
+        content_type="multipart/form-data",
+        follow_redirects=True
+    )
+    print(f"[INFO] Response received: status {response.status_code}")
+
+    try:
+        assert response.status_code == 200
+        assert b"Profile image updated!" in response.data
+        assert users["test_user_id"]["avatar"] == b"fake image bytes"
+        print(f"✅ Passed: Avatar upload works correctly for uid='test_user_id' → returned status {response.status_code}")
+    except AssertionError as err:
+        print("❌ Failed:", err)
+        raise
+    
