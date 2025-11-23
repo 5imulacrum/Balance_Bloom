@@ -33,15 +33,20 @@ export function FilteringEntries(){
     }
   
     function showAllEntries() {
+        expandCollapsible();
+        
         const entryCards = getCards();
         entryCards.forEach(card => card.style.display = "");
         if (noResultsEl) noResultsEl.style.display = "none";
         const countEl = document.querySelector(".collapsible .entry-count");
         if (countEl) countEl.textContent = entryCards.length;
-        expandCollapsible();
+        
     }
   
     function applyFilters() {
+
+        expandCollapsible();
+
         const entryCards=getCards();
         const selectedMood = moodSelect.value.toLowerCase();
 
@@ -70,7 +75,7 @@ export function FilteringEntries(){
         // Update collapsible header count
         const countEl = document.querySelector(".collapsible .entry-count");
         if (countEl) countEl.textContent = visibleCount;
-        expandCollapsible();
+        
     }
   
     applyBtn.addEventListener("click", applyFilters);
