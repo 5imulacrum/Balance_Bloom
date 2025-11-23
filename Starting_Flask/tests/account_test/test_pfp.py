@@ -52,3 +52,34 @@ def test_account_update_avatar(client):
         assert response.status_code == 200
         assert b"Profile image updated!" in response.data
         assert users["test_user_id"]["avatar"] == b"fake image bytes"
+
+
+def test_account_update_avatar(client):
+    print("\n------------------------------------------------------------")
+    print("⚙️  Running: test_account_update_avatar")
+
+    with client.session_transaction() as sess:
+        sess["uid"] = "test_user_id"
+
+    fake_file = (io.BytesIO(b"fake image bytes"), "avatar.png")
+
+    response = client.post(
+        "/account/avatar",
+        data={"avatar": fake_file, "csrf_token": "testtoken"},
+        content_type="multipart/form-data",
+        follow_redirects=True
+    )
+
+    try:
+        assert response.status_code == 200
+        assert b"Profile image updated!" in response.data
+        assert users["test_user_id"]["avatar"] == b"fake image bytes"
+
+        print(
+            f"✅ Passed: Avatar upload works correctly for uid='test_user_id' "
+            f"→ returned status {response.status_code}"
+        )
+    except AssertionError as err:
+        print("❌ Failed:", err)
+        raise
+    
