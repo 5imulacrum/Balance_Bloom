@@ -61,23 +61,73 @@
 }
 
 [data-accent-color="pink"] {
---card: #ff69b4;
---card-border: #9c0c54;
---click: #6a0839;
---link: #9c0c54;
---settingsbg: #fff0f5;
---settborder: #ffb6c1;
---navbg: #c9356c;
+    --card: #ff69b4;
+    --card-border: #9c0c54;
+    --click: #6a0839;
+    --link: #9c0c54;
+    --settingsbg: #fff0f5;
+    --settborder: #ffb6c1;
+    --navbg: #c9356c;
+}
+
+[data-accent-color="blue"] {
+    --card: var(--accent-blue-light);
+    --card-border: var(--accent-blue-dark);
+    --click: #004085;
+    --link: var(--accent-blue-dark);
+    --settingsbg: #f0f7ff;
+    --settborder: #b6d4ff;
+    --navbg: #0069d9;
+}
+
+[data-accent-color="green"] {
+    --card: var(--accent-green-light);
+    --card-border: var(--accent-green-dark);
+    --click: #155724;
+    --link: var(--accent-green-dark);
+    --settingsbg: #f0fff5;
+    --settborder: #b6ffc1;
+    --navbg: #218838;
+}
+
+[data-accent-color="red"] {
+    --card: var(--accent-red-light);
+    --card-border: var(--accent-red-dark);
+    --click: #842029;
+    --link: var(--accent-red-dark);
+    --settingsbg: #fff5f6;
+    --settborder: #ffb6bc;
+    --navbg: #c82333;
+}
+
+[data-accent-color="purple"] {
+    --card: var(--accent-purple-light);
+    --card-border: var(--accent-purple-dark);
+    --click: #442a6e;
+    --link: var(--accent-purple-dark);
+    --settingsbg: #f8f6fd;
+    --settborder: #e0d7f2;
+    --navbg: #5f36ad;
+}
+
+[data-accent-color="orange"] {
+    --card: var(--accent-orange-light);
+    --card-border: var(--accent-orange-dark);
+    --click: #994d0c;
+    --link: var(--accent-orange-dark);
+    --settingsbg: #fff8f2;
+    --settborder: #ffe1c7;
+    --navbg: #e67312;
 }
 
 [data-accent-color="yellow"] {
---card: #ffc107;
---card-border: #d39e00;
---click: #b88b00;
---link: #d39e00;
---settingsbg: #fffcf2;
---settborder: #fff0b8;
---navbg: #e6ad00;
+    --card: #ffc107;
+    --card-border: #d39e00;
+    --click: #b88b00;
+    --link: #d39e00;
+    --settingsbg: #fffcf2;
+    --settborder: #fff0b8;
+    --navbg: #e6ad00;
 }
 
 @media (prefers-color-scheme: dark){
@@ -134,7 +184,57 @@
         --settborder: var(--card-border);
         --navbg: #ac2858;
     }
-    
+
+    [data-accent-color="blue"] {
+        --card: var(--accent-blue-dark);
+        --card-border: var(--accent-blue-light);
+        --click: var(--accent-blue-light);
+        --link: var(--accent-blue-light);
+        --settingsbg: #102a4d;
+        --settborder: var(--card-border);
+        --navbg: #004085;
+    }
+
+    [data-accent-color="green"] {
+        --card: var(--accent-green-dark);
+        --card-border: var(--accent-green-light);
+        --click: var(--accent-green-light);
+        --link: var(--accent-green-light);
+        --settingsbg: #0f3017;
+        --settborder: var(--card-border);
+        --navbg: #155724;
+    }
+
+    [data-accent-color="red"] {
+        --card: var(--accent-red-dark);
+        --card-border: var(--accent-red-light);
+        --click: var(--accent-red-light);
+        --link: var(--accent-red-light);
+        --settingsbg: #420f15;
+        --settborder: var(--card-border);
+        --navbg: #842029;
+    }
+
+    [data-accent-color="purple"] {
+        --card: var(--accent-purple-dark);
+        --card-border: var(--accent-purple-light);
+        --click: var(--accent-purple-light);
+        --link: var(--accent-purple-light);
+        --settingsbg: #2a1a4a;
+        --settborder: var(--card-border);
+        --navbg: #442a6e;
+    }
+
+    [data-accent-color="orange"] {
+        --card: var(--accent-orange-dark);
+        --card-border: var(--accent-orange-light);
+        --click: var(--accent-orange-light);
+        --link: var(--accent-orange-light);
+        --settingsbg: #4d2d09;
+        --settborder: var(--card-border);
+        --navbg: #994d0c;
+    }
+
     [data-accent-color="yellow"] {
         --card: #d39e00;
         --card-border: #ffc107;
