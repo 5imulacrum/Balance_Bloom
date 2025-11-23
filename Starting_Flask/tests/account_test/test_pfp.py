@@ -33,7 +33,7 @@ def client():
     with app.test_client() as client:
         yield client
 
-def test_account_update_avatar(client):
+def test_account_update_avatar_basic(client):
     """Test uploading a profile avatar image."""
     
     with client.session_transaction() as sess:
@@ -53,7 +53,7 @@ def test_account_update_avatar(client):
         assert b"Profile image updated!" in response.data
         assert users["test_user_id"]["avatar"] == b"fake image bytes"
 
-def test_account_update_avatar(client):
+def test_account_update_avatar_logging(client):
     print("\n------------------------------------------------------------")
     print("⚙️  Running: test_account_update_avatar")
 
