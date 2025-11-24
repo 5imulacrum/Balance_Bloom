@@ -21,4 +21,17 @@
     updateCount(title, titleCount, titleLimit);
     updateCount(content, contentCount, contentLimit);
     }
+
+    // added functionality so that the cancel button works with the character count code
+    const cancelBtn = document.getElementById("cancel-btn");
+    if (cancelBtn) {
+        cancelBtn.addEventListener("click", () => {
+            // Disable HTML form validation when cancel is pressed
+            const form = cancelBtn.closest("form");
+            if (form) {
+                form.noValidate = true;
+            }
+        });
+    }
+
 });
