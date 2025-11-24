@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from "react";
 import "./index.css"; // Assuming this is your main CSS
+import MealPlan from './components/MealPlan';
+
 
 // Import Data
 import { RecommendedRecipes } from "./data/constants";
@@ -107,6 +109,9 @@ function App() {
           onToggleFavorite={toggleFavorite}
         />
       )}
+
+      {/* --- 7-Day Meal Plan --- */}
+      <MealPlan recipes={showSearchResults ? recipes : RecommendedRecipes} />
 
       {/* --- Other Sections --- */}
       <FavoritesList favorites={favorites} onToggleFavorite={toggleFavorite} />
