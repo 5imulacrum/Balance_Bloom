@@ -249,3 +249,20 @@
         filter: brightness(1) invert(1);
     }
 }
+
+/*FONT SIZE HANDLER*/
+html {
+    font-size: 16px; /*Default*/
+}
+
+body[data-font-size="small"] > .container {
+    font-size: 0.75rem;
+}
+
+body[data-font-size="medium"] > .container {
+    font-size: 1rem;
+}
+
+body[data-font-size="large"] > .container {
+    font-size: 1.4rem;
+}
