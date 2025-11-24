@@ -17,6 +17,7 @@
   font-size: 1.5rem;
   text-align: center;
 }
+
 .radio-group-segmented {
   display: flex;
   border: 1px solid var(--settborder);
@@ -24,12 +25,45 @@
   overflow: hidden;
   width: 100%;
 }
+
 .radio-group-swatch {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
   gap: 1.25rem; 
   width: 100%; 
   margin-top: 0.5rem;
+}
+
+.radio-group-segmented input[type="radio"] {
+  display: none;
+}
+
+.radio-group-segmented label {
+  flex: 1;
+  text-align: center;
+  padding: 0.6rem 0.5rem;
+  cursor: pointer;
+  background-color: var(--bg);
+  color: var(--text);
+  font-weight: 500;
+  font-family: Helvetica, sans-serif;
+  transition: all 0.2s ease-in-out;
+  margin-bottom: 0;
+  border-right: 1px solid var(--settborder);
+}
+
+.radio-group-segmented label:last-of-type {
+  border-right: none;
+}
+
+.radio-group-segmented input[type="radio"]:checked + label {
+  background-color: var(--accent, var(--card));
+  color: white;
+  font-weight: bold;
+}
+
+.radio-group-segmented label:hover {
+  background-color: var(--settingsbg);
 }
 
 .swatch-item {
