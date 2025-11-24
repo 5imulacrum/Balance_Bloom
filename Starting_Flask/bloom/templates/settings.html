@@ -159,6 +159,28 @@
           </div>
         </div>
 
+        <div class="form-row">
+        <label class="form-label">
+          <span class="icon" aria-hidden="true">
+            
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" focusable="false" role="img">
+              <path d="M9.88 18h4.24l-2.12-6.36zM12 4L6.5 18h2.3l1.04-3h4.3l1.04 3h2.3L12 4z"/>
+            </svg>
+          </span>
+          <span class="label-text">Font Size</span>
+        </label>
+
+        <div class="radio-group-segmented">
+          {% set current_font_size = user.get('pref_font_size', 'medium') %}
+          <input type="radio" id="font-small" class="font-size-select" name="pref_font_size" value="small" {% if current_font_size == 'small' %}checked{% endif %}>
+          <label for="font-small">Small</label>
+          <input type="radio" id="font-medium" class="font-size-select" name="pref_font_size" value="medium" {% if current_font_size == 'medium' %}checked{% endif %}>
+          <label for="font-medium">Medium</label>
+          <input type="radio" id="font-large" class="font-size-select" name="pref_font_size" value="large" {% if current_font_size == 'large' %}checked{% endif %}>
+          <label for="font-large">Large</label>
+        </div>
+      </div>
+
     {% include 's_preferences.html' %}
 
     <div class="form-row">
