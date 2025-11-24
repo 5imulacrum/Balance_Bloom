@@ -50,6 +50,9 @@
   transition: all 0.2s ease-in-out;
   margin-bottom: 0;
   border-right: 1px solid var(--settborder);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .radio-group-segmented label:last-of-type {
@@ -64,6 +67,18 @@
 
 .radio-group-segmented label:hover {
   background-color: var(--settingsbg);
+}
+
+.radio-group-segmented label[for="font-small"] {
+  font-size: 0.75rem;
+}
+
+.radio-group-segmented label[for="font-medium"] {
+  font-size: 1rem;
+}
+
+.radio-group-segmented label[for="font-large"] {
+  font-size: 1.4rem;
 }
 
 .swatch-item {
