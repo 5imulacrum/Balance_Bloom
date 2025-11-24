@@ -58,7 +58,8 @@
 .latest-entry {
   display: flex;
   flex-direction: column;
-  background-color: var(--bg);
+  background-color: var(--mbg);
+  color: var(--text);
   padding: 20px;
   border-radius: 5px;
   margin-bottom: 30px;
@@ -70,34 +71,34 @@
 
 /* Mood-specific mappings (adjust image paths and colors) */
 .latest-entry[data-mood="great"] {
-  --bg: #b9ffc2;
-  --latest-accent: #7be495;
-  --shadow: rgba(123,228,149,0.12);
+  --mbg: var(--mood-great-bg);
+  --latest-accent: var(--mood-great-accent);
+  --shadow: var(--mood-great-shadow);
 }
 
 
 .latest-entry[data-mood="alright"] {
-  --bg: #cfffc5;
-  --latest-accent: #9bde8d;
-  --shadow: rgba(255,211,107,0.10);
+  --mbg: var(--mood-alright-bg);
+  --latest-accent: var(--mood-alright-accent);
+  --shadow: var(--mood-alright-shadow);
 }
 
 .latest-entry[data-mood="ok"] {
-  --bg: #ffe8bb;
-  --latest-accent: #eccc8c;
-  --shadow: rgba(158,193,255,0.10);
+  --mbg: var(--mood-ok-bg);
+  --latest-accent: var(--mood-ok-accent);
+  --shadow: var(--mood-ok-shadow);
 }
 
 .latest-entry[data-mood="not_great"] {
-  --bg: #ffd4c9;
-  --latest-accent: #dea090;
-  --shadow: rgba(244,141,180,0.08);
+  --mbg: var(--mood-not-great-bg);
+  --latest-accent: var(--mood-not-great-accent);
+  --shadow: var(--mood-not-great-shadow);
 }
 
 .latest-entry[data-mood="bad"] {
-  --bg: #ffd5d5;
-  --latest-accent: #ff8c8c;
-  --shadow: rgba(255,107,107,0.10);
+  --mbg: var(--mood-bad-bg);
+  --latest-accent: var(--mood-bad-accent);
+  --shadow: var(--mood-bad-shadow);
 }
 
 .PE-format{
@@ -109,7 +110,7 @@
 
 .current-date {
   text-align: center;
-  color: var(--otherText);
+  color: var(--text);
   font-weight: normal;
   margin-bottom: 1.5rem;
 }
@@ -120,7 +121,8 @@
 }
 
 .current-content{
-  border: 2px solid var(--jour-border);
+  background-color: var(--bg);
+  border: 2px solid var(--latest-accent);
   border-radius: 10px;           
   padding: 1.5rem;
   max-width: 1000px;              

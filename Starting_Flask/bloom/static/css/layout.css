@@ -34,6 +34,26 @@
     --jour-pst-entry-shadow: #f48db55c;
     --maxchar: rgb(119, 5, 5);
 
+    --mood-great-bg: #a7f1b1;
+    --mood-great-accent: #82cb8d;
+    --mood-great-shadow: rgba(62, 119, 76, 0.665);
+
+    --mood-alright-bg: #bef1b5;
+    --mood-alright-accent: #afdca7;
+    --mood-alright-shadow: rgba(123, 228, 149, 0.345);
+
+    --mood-ok-bg: #fce1b0;
+    --mood-ok-accent: #eccc8c;
+    --mood-ok-shadow: rgba(99, 101, 62, 0.548);
+
+    --mood-not-great-bg: #fac9bc;
+    --mood-not-great-accent: #e7b2a3;
+    --mood-not-great-shadow: rgba(183, 126, 83, 0.503);
+
+    --mood-bad-bg: #f1b5b5;
+     --mood-bad-accent: #e59b9b;
+    --mood-bad-shadow: rgba(203, 87, 87, 0.624);
+
     /* period tracker */
     --period-today:  #75b3f0;
     --underline: #f8c8dc;
@@ -235,6 +255,26 @@
         --jour-pst-entrybg: #565454;
         --jour-pst-entry-shadow: #f48db58d;
         --maxchar: rgb(129, 4, 4);
+
+        --mood-great-bg: #88cf92;
+        --mood-great-accent: #7dbe86;
+        --mood-great-shadow: rgba(123, 228, 149, 0.345);
+
+        --mood-alright-bg: #aed9a6;
+        --mood-alright-accent: #9ec597;
+        --mood-alright-shadow: rgba(255,211,107,0.10);
+
+        --mood-ok-bg: #e2cb9f;
+        --mood-ok-accent: #eccc8c;
+        --mood-ok-shadow: rgba(158,193,255,0.20);
+
+        --mood-not-great-bg: #e8bbaf;
+        --mood-not-great-accent: #dca99b;
+        --mood-not-great-shadow: rgba(244,141,180,0.15);
+
+        --mood-bad-bg: #f1b5b5;
+        --mood-bad-accent: #e59b9b;
+        --mood-bad-shadow: rgba(255,107,107,0.20);
 
         /* period tracker */
         --period-today: #3391ef;
