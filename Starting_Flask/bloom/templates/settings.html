@@ -96,7 +96,7 @@
         </span>
         <span class="label-text">Track fertility?</span>
       </label>
-      <input id="fertility" type="checkbox" name="fertility" {% if user_period.get('fertility_tracking') %} checked {% endif %}>
+      <input id="fertility" type="checkbox" name="fertility" {% if user_period and user_period.get('fertility_tracking') %} checked {% endif %}>
     </div>
 
   <div class="form-row">
@@ -110,7 +110,7 @@
 </span>
     <span class="label-text">Average cycle length</span>
   </label>
-  <input id="cycle_length" type="number" name="cycle_length" value="{{ user_period.cycle_length or 28 }}" min="1">
+  <input id="cycle_length" type="number" name="cycle_length" value="{{ user_period.get('cycle_length', 28) if user_period else 28 }}" min="1">
 </div>
 
 <div class="form-row">
@@ -123,7 +123,7 @@
     </span>
     <span class="label-text">Period length (days)</span>
   </label>
-  <input id="period_length" type="number" name="period_length" value="{{ user_period.period_length or 4 }}" min="1">
+  <input id="period_length" type="number" name="period_length" value="{{ user_period.get('period_length', 4) if user_period else 4 }}" min="1">
 </div>
 
 <div class="appearance-section">
@@ -171,13 +171,15 @@
         </label>
 
         <div class="radio-group-segmented">
-          {% set current_font_size = user.get('pref_font_size', 'medium') %}
+          {% set current_font_size = user.get('pref_font_size', 'large') %}
           <input type="radio" id="font-small" class="font-size-select" name="pref_font_size" value="small" {% if current_font_size == 'small' %}checked{% endif %}>
           <label for="font-small">Small</label>
           <input type="radio" id="font-medium" class="font-size-select" name="pref_font_size" value="medium" {% if current_font_size == 'medium' %}checked{% endif %}>
           <label for="font-medium">Medium</label>
           <input type="radio" id="font-large" class="font-size-select" name="pref_font_size" value="large" {% if current_font_size == 'large' %}checked{% endif %}>
           <label for="font-large">Large</label>
+          <input type="radio" id="font-x-large" class="font-size-select" name="pref_font_size" value="x-large" {% if current_font_size == 'x-large' %}checked{% endif %}>
+          <label for="font-x-large">X-Large</label>
         </div>
       </div>
 

@@ -63,7 +63,7 @@ def settings():
             bg_theme = "system"
         
         accent_color = request.form.get("pref_accent_color", "pink")
-        font_size = request.form.get("pref_font_size", "medium")
+        font_size = request.form.get("pref_font_size", "large")
 
         def safe_int(val, default=None):
             try:

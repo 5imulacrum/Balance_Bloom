@@ -386,3 +386,7 @@ body[data-font-size="medium"] > .container {
 body[data-font-size="large"] > .container {
     font-size: 1.4rem;
 }
+
+body[data-font-size="x-large"] > .container {
+    font-size: 1.75rem;
+}

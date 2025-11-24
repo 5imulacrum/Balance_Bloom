@@ -81,6 +81,10 @@
   font-size: 1.4rem;
 }
 
+.radio-group-segmented label[for="font-x-large"] {
+  font-size: 1.75rem;
+}
+
 .swatch-item {
   display: flex;
   flex-direction: column;
