@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/popup.css') }}">
   </head>
   <body data-accent-color="{{ user.get('pref_accent_color', 'pink') }}"
-        data-font-size="{{ user.get('pref_font_size', 'medium') }}">
+        data-font-size="{{ user.get('pref_font_size', 'large') }}">
 
   {% block head %}{% endblock %}
   <header class="site-header{% if user %} has-avatar{% endif %}">
