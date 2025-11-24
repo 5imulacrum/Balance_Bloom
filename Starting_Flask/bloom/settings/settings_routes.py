@@ -62,6 +62,9 @@ def settings():
         if not bg_theme:
             bg_theme = "system"
         
+        accent_color = request.form.get("pref_accent_color", "pink")
+        font_size = request.form.get("pref_font_size", "medium")
+
         def safe_int(val, default=None):
             try:
                 return int(val) if val not in (None, "") else default
@@ -108,6 +111,9 @@ def settings():
         # Update preferences
         updates["notifications_enabled"] = notifications
         updates["pref_theme"] = bg_theme
+
+        updates["pref_accent_color"] = accent_color
+        updates["pref_font_size"] = font_size
 
         # Update period related info
         #if period_tracking is not None:
