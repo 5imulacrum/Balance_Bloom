@@ -273,7 +273,7 @@
 /* Dashboard two-column layout */
 .dashboard-grid {
   display: grid;
-  grid-template-columns: 1fr 320px; /* main column and sidebar width */
+  grid-template-columns: 1fr 380px; /* main column and sidebar width */
   gap: 24px;
   align-items: start;
 }
@@ -283,6 +283,10 @@
   .dashboard-grid {
     grid-template-columns: 1fr;
   }
+  .dashboard-sidebar { padding: 0; }
+  .ct-compact { max-width: 100%; font-size: 0.95rem; }
+  .ct-compact .calendar { max-width: 100%; }
+  .ct-compact .dates li { min-height: 36px; padding: 0.45rem; }
 }
 
 /* Sidebar inner spacing */
@@ -291,19 +295,18 @@
 }
 
 /* Compact mode for the cycle tracker (applies only inside .ct-compact) */
-.ct-compact { font-size: 0.85rem; max-width: 320px; }
+.ct-compact { font-size: 1rem; max-width: 380px; }
 .ct-compact .outer_container { max-width: none; padding: 0.5rem; }
-.ct-compact .calendar { max-width: 300px; min-width: unset; border-radius: 6px; }
-.ct-compact .calendar_inner { padding: 1rem; }
+.ct-compact .calendar { max-width: 360px; min-width: unset; border-radius: 8px; }
+.ct-compact .calendar_inner { padding: 1.5rem; }
 .ct-compact .title { font-size: 1.2rem; margin-bottom: 0.5rem; }
 .ct-compact .month_year { display: none !important }
 .ct-compact .calendar_headings { display: none !important;}
-.ct-compact .fa-solid.fa-arrow-left,
-.ct-compact .fa-solid.fa-arrow-right { display: none !important }
 .ct-compact .current_datetime .daytxt { padding: 0.3rem 0.6rem; }
-.ct-compact .dates li { padding: 0.3rem; margin: 0.1rem; font-size: 0.85rem; }
-.ct-compact .legend { display: none; } /* hide legend to save vertical space */
-.ct-compact .below { display: none; }  /* hide projection/toggles; show later on click if desired */
+.ct-outer .dates li:nth-child(n+36) { display: none !important; } /* So that only 35 days show */
+.ct-compact .dates li { padding: 0.6rem; margin: 0.2rem; font-size: 0.95rem; min-height: 40px; display:flex; align-items: center; justify-content: center;}
+.ct-compact .legend { display: none; } /* hide legend */
+.ct-compact .below { display: none; }  /* hide projection/toggles */
 
 /* Prevent ct_stylesheet from changing the whole page background */
 body {
