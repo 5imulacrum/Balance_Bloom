@@ -81,6 +81,19 @@
   </aside>
 </div>
 
+<div class="cycle-recipe-section">
+    <h2 class="cycle-recipe-title">Recipes Tailored to Your Cycle 🍽️:</h2>
+    <h3 class="cycle-recipe-subtitle">Based on your current cycle phase above, click below to see recommendations!</h3>
+    <div class="cycle-recipe-buttons">
+        <button class="cycle-recipe-button" data-phase="menstrual">Menstrual Phase</button>
+        <button class="cycle-recipe-button" data-phase="follicular">Follicular Phase</button>
+        <button class="cycle-recipe-button" data-phase="ovulatory">Ovulatory Phase</button>
+        <button class="cycle-recipe-button" data-phase="luteal">Luteal Phase</button>
+    </div>
+    <div id="cycle-recipes-display" class="cycle-recipes-grid"></div>
+</div>
+
+
 <link rel="stylesheet" href="{{ url_for('static', filename='css/ct_stylesheet.css') }}">
 <script>window.CYCLE_ENTRY_API = "{{ url_for('cycle.cycle_entry') }}";</script> 
 <script defer src="https://kit.fontawesome.com/0e1f7d564f.js" crossorigin="anonymous"></script>
