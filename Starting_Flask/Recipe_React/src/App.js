@@ -13,14 +13,34 @@ import RecipeSearchForm from "./components/RecipeSearchForm";
 import RecipeList from "./components/RecipeList";
 import FavoritesList from "./components/FavoritesList";
 import TipOfTheDay from "./components/TipOfTheDay";
+import NavBar from "./components/NavBar"; 
 
 function App() {
   // State for favorites (shared between lists)
+  const [user, setUser] = useState(null); // <- new state for user
   const [favorites, setFavorites] = useState([]);
   const [recipes, setRecipes] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [hasSearched, setHasSearched] = useState(false);
+
+  const [theme, setTheme] = useState("light");
+
+    // Fetch user from Flask
+  useEffect(() => {
+    async function fetchUser() {
+      try {
+        const res = await fetch("/api/current-user", { credentials: "same-origin" });
+        if (res.ok) {
+          const data = await res.json();
+          setUser(data); // either object or null
+        }
+      } catch (err) {
+        console.error("Failed to fetch user:", err);
+      }
+    }
+    fetchUser();
+  }, []);
 
   useEffect(() => {
     async function fetchFavorites() {
@@ -43,6 +63,18 @@ function App() {
       setFavorites([...favorites, recipe]);
     }
   };
+
+  // Theme handling
+ 
+// On mount, check saved theme or device preference
+  useEffect(() => {
+    const prefersDark = window.matchMedia &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+    const theme = prefersDark ? "dark" : "light";
+    document.body.setAttribute("data-theme", theme);
+  }, []);
+
 
   // Decide which list to show
   const showPopular = !hasSearched && recipes.length === 0;
@@ -79,6 +111,10 @@ function App() {
     };
 
     return (
+    <>
+     <NavBar/>
+
+
     <div className="recipe-feature">
       <h2>🔎 Recipe Recommendation</h2>
       
@@ -118,6 +154,7 @@ function App() {
       <TipOfTheDay />
       <FoodPyramid />
     </div>
+    </>
   );
 }
 
