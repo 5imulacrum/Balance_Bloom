@@ -1,5 +1,20 @@
+:root{
+  /* Light mode (default) */
+  --bg: #f5f5f5;
+  --text: #333333;
+}
+
+body[data-theme="dark"] {
+  /* Dark mode */
+  --bg: #1e1e1e;
+  --text: #ffffff;
+}
+
 .App {
   text-align: center;
+  background-color: var(--bg); /* page background */
+  color: var(--text); /* default text color */
+  min-height: 100vh; /* full screen */
 }
 
 .App-logo {
@@ -14,14 +29,14 @@
 }
 
 .App-header {
-  background-color: #282c34;
+  background-color: var(--bg); /* use same page bg as Flask */
+  color: var(--text);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start; /* so header and recipes align top */
   font-size: calc(10px + 2vmin);
-  color: white;
 }
 
 .App-link {
