@@ -34,7 +34,7 @@ export const RecommendedRecipes = [
     {
       id: "rec5",
       title: "Strawberry Horchata",
-      image: "https://www.mamalatinatips.com/wp-content/uploads/2017/07/strawberry-horchata-mamalatinatips-v2.jpg.webp",
+      image: "https://i0.wp.com/chicanoeats.com/wp-content/uploads/2021/08/strawberry-horchata-13760.jpg?resize=2048%2C2048&ssl=1",
       readyInMinutes: 15,
       servings: 10,
       sourceUrl: "https://chicanoeats.com/strawberry-horchata/"
