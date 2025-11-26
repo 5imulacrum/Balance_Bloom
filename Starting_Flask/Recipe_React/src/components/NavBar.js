@@ -1,5 +1,5 @@
 // NavBar.js
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import "./Nav.css";
 
 const NavBar = ({ theme, toggleTheme }) => {
@@ -7,45 +7,65 @@ const NavBar = ({ theme, toggleTheme }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
 
-  // Fetch current user info on mount
+  // Fetch current user
   useEffect(() => {
-    fetch("/api/current-user")
-      .then(res => res.json())
-      .then(data => {
-        if (data) setUser(data);
-      });
-  }, []);
+    const controller = new AbortController();
 
-  // Close menu when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (e) => {
-      if (menuRef.current && !menuRef.current.contains(e.target)) {
-        setMenuOpen(false);
+    const fetchUser = async () => {
+      try {
+        const res = await fetch("/api/current-user", { signal: controller.signal });
+        if (!res.ok) return;
+        const data = await res.json();
+        setUser(data || null);
+      } catch (err) {
+        if (err.name !== "AbortError") console.error("User fetch error:", err);
       }
     };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+
+    fetchUser();
+    return () => controller.abort();
   }, []);
 
-  const toggleMenu = () => setMenuOpen(!menuOpen);
+  // Close menu on outside click
+  const handleClickOutside = useCallback((e) => {
+    if (menuRef.current && !menuRef.current.contains(e.target)) {
+      setMenuOpen(false);
+    }
+  }, []);
 
-  const handleLogout = () => {
-    const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+  useEffect(() => {
+    if (menuOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    } else {
+      document.removeEventListener("mousedown", handleClickOutside);
+    }
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [menuOpen, handleClickOutside]);
 
-    fetch("/account/logout", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "X-CSRFToken": csrfToken,
-      },
-    }).then(() => {
+  const handleLogout = async () => {
+    const csrfMeta = document.querySelector('meta[name="csrf-token"]');
+    const csrfToken = csrfMeta?.content;
+
+    try {
+      await fetch("/account/logout", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(csrfToken && { "X-CSRFToken": csrfToken }),
+        },
+      });
       setUser(null);
       setMenuOpen(false);
-    });
+      window.location.href = "/";
+    } catch (err) {
+      console.error("Logout failed:", err);
+    }
   };
 
   return (
-    <header className={`site-header${user ? " has-avatar" : ""} ${theme === "dark" ? "dark-mode" : ""}`}>
+    <header
+      className={`site-header ${user ? "has-avatar" : ""} ${theme === "dark" ? "dark-mode" : ""}`}
+    >
       <div className="container">
         <h1 className="logo">Balance Bloom</h1>
 
@@ -53,44 +73,53 @@ const NavBar = ({ theme, toggleTheme }) => {
           <ul className="menu">
             <li><a href="/">Home</a></li>
 
-            <button
-              id="moreOptions"
-              className="nav__options"
-              aria-haspopup="true"
-              aria-expanded={menuOpen}
-              aria-controls="moreMenu"
-              aria-label="More options"
-              onClick={toggleMenu}
-            >
-              ☰
-            </button>
+            <li>
+              <button
+                id="moreOptions"
+                className="nav__options"
+                aria-haspopup="true"
+                aria-expanded={menuOpen}
+                aria-controls="moreMenu"
+                aria-label="More options"
+                onClick={() => setMenuOpen(!menuOpen)}
+              >
+                ☰
+              </button>
 
-            <div
-              id="moreMenu"
-              className={`nav__menu${menuOpen ? " open" : ""}`}
-              role="menu"
-              ref={menuRef}
-            >
-              <a role="menuitem" href="/about">About</a>
-              <a role="menuitem" href="/faq">FAQ</a>
-              {user?.track_period_data && <a role="menuitem" href="/cycle">Cycle Tracker</a>}
-              <a role="menuitem" href="/journal">Mood Journal</a>
-              <a role="menuitem" href="/recipe" className="btn">🍴 Open Recipe App</a>
-              <a role="menuitem" href="/settings">Settings</a>
-
-              {user ? (
-                <a
-                  href="#"
-                  className="nav-link"
-                  role="menuitem"
-                  onClick={handleLogout}
+              {menuOpen && (
+                <ul
+                  id="moreMenu"
+                  className="nav__menu open"
+                  role="menu"
+                  ref={menuRef}
                 >
-                  Log out
-                </a>
-              ) : (
-                <a role="menuitem" href="/login">Log In</a>
+                  <li><a role="menuitem" href="/about">About</a></li>
+                  <li><a role="menuitem" href="/faq">FAQ</a></li>
+                  {user?.track_period_data && (
+                    <li><a role="menuitem" href="/cycle">Cycle Tracker</a></li>
+                  )}
+                  <li><a role="menuitem" href="/journal">Mood Journal</a></li>
+                  <li><a role="menuitem" href="/recipe" className="btn">🍴 Open Recipe App</a></li>
+                  <li><a role="menuitem" href="/settings">Settings</a></li>
+
+                  {user ? (
+                    <li>
+                      <button
+                        className="menu-auth-btn"
+                        role="menuitem"
+                        onClick={handleLogout}
+                      >
+                        Log out
+                      </button>
+                    </li>
+                  ) : (
+                    <li>
+                      <a role="menuitem" href="/login" className="menu-auth-btn">Log In</a>
+                    </li>
+                  )}
+                </ul>
               )}
-            </div>
+            </li>
           </ul>
         </nav>
 
@@ -101,8 +130,10 @@ const NavBar = ({ theme, toggleTheme }) => {
               alt="Account"
               width="36"
               height="36"
-              onError={(e) => { e.target.src = "/static/img/account-placeholder-image.png"; }}
               loading="lazy"
+              onError={(e) => {
+                e.currentTarget.src = "/static/img/account-placeholder-image.png";
+              }}
             />
           </a>
         )}
