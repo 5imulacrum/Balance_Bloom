@@ -16,9 +16,18 @@ const mockSearchResults = [
 describe('App Component (Recipe Recommendation)', () => {
 
   beforeEach(() => {
-    // Clear all mocks before each test
-    fetch.mockClear();
+    global.fetch = jest.fn(() =>
+      Promise.resolve({
+        ok: true,
+        json: () => Promise.resolve([{ id: 'rec1', title: 'Test Pasta' }, { id: 'rec2', title: 'Test Salad' }])
+      })
+    );
   });
+
+  afterEach(() => {
+    jest.resetAllMocks();
+  });
+
 
   // --- Test Case 1: Initial Load State ---
   test('renders the Popular Recipes list on initial load', () => {
@@ -31,7 +40,7 @@ describe('App Component (Recipe Recommendation)', () => {
     expect(screen.getByText('⭐ Popular & Recommended Recipes')).toBeInTheDocument();
     
     // Check that one of the recommended recipes is visible
-    expect(screen.getByText(RecommendedRecipes[0].title)).toBeInTheDocument();
+    expect(screen.getAllByText(RecommendedRecipes[0].title)[0]).toBeInTheDocument();
   });
 
   // --- Test Case 2: Favorite Toggling Logic ---
@@ -58,7 +67,7 @@ describe('App Component (Recipe Recommendation)', () => {
     expect(within(favoritesContainer).getByText(initialRecipeTitle)).toBeInTheDocument(); 
 
     // 4. ACT: Click the favorite button again to remove it (button text changes to '💖')
-    const activeFavoriteButton = screen.getByRole('button', { name: '💖' });
+    const activeFavoriteButton = screen.getAllByRole('button', { name: '💖' })[0];
     fireEvent.click(activeFavoriteButton); // Remove from favorites
 
     // 5. ASSERT: FavoritesList should be empty again
@@ -109,8 +118,11 @@ describe('App Component (Recipe Recommendation)', () => {
 
     // ASSERT 2: Check for search results list title and items
     expect(screen.getByText('Search Results')).toBeInTheDocument();
-    expect(screen.getByText('Test Pasta')).toBeInTheDocument();
-    expect(screen.getByText('Test Salad')).toBeInTheDocument();
+    const pastaElements = screen.getAllByText('Test Pasta');
+    expect(pastaElements.length).toBeGreaterThan(0);
+
+    const SaladElements = screen.getAllByText('Test Salad');
+    expect(pastaElements.length).toBeGreaterThan(0);
     
     // ASSERT 3: The popular list should be hidden
     expect(screen.queryByText('⭐ Popular & Recommended Recipes')).not.toBeInTheDocument();

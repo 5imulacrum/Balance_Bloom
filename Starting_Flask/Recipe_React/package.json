@@ -17,6 +17,8 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
+    "test:json": "react-scripts test --json --outputFile=unit-test-results.json",
+    "test:report": "npx jest-html-reporter --inputPath=unit-test-results.json --outputPath=test-report.html --pageTitle='Balance Bloom Test Report'",
     "postbuild": "rimraf ../bloom/static/recipe_react && cpx \"build/**\" ../bloom/static/recipe_react",
     "eject": "react-scripts eject"
   },
@@ -40,7 +42,12 @@
   },
   "devDependencies": {
     "cpx": "^1.2.1",
-    "react-scripts": "^5.0.1",
+    "jest-html-reporter": "^4.3.0",
+    "react-scripts": "^0.0.0",
     "rimraf": "^6.1.0"
+  },
+  "jest-html-reporter": {
+    "outputPath": "test-report.html",
+    "pageTitle": "Balance Bloom Test Report"
   }
 }
