@@ -4,7 +4,7 @@ export function FilteringEntries(){
 
     const clearBtn = document.getElementById("filter-clear");
     const applyBtn = document.getElementById("filter-apply");
-    if (!clearBtn) return;
+    if (!clearBtn || !applyBtn) return;
   
     const fromInput = document.getElementById("filter-from");
     const toInput = document.getElementById("filter-to");

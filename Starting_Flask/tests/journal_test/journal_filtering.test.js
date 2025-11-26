@@ -1,7 +1,5 @@
-//import { test, beforeEach } from "node:test";
-//import { strictEqual, deepStrictEqual } from "node:assert/strict";
-//import { test } from "node:test";
-//import { deepStrictEqual } from "node:assert/strict";
+// runs from a root of journal_test
+
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
