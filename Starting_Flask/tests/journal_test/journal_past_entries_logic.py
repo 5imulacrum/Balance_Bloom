@@ -1,4 +1,5 @@
-# tests how the PastEntriesLogic class interacts with the db layer 
+# tests how the PastEntriesLogic class interacts with the db layer
+# must run from a root of Starting_Flask
 import pytest
 from unittest.mock import MagicMock, PropertyMock, patch
 from datetime import datetime, timezone

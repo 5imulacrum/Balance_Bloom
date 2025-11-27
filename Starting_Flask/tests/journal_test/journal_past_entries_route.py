@@ -1,3 +1,5 @@
+# must run from a root of Starting_Flask
+
 import pytest
 from unittest.mock import MagicMock
 from bson.objectid import ObjectId
