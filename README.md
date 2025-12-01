@@ -461,3 +461,49 @@ As someone tracking mental health, I want to see mood trends over the past month
 - Add more search and filter functionality for recipes
 - Improve UI/UX with responsive design and loading/error states
 - Conduct integration testing and optimize API performance
+
+---
+
+---
+
+## Sprint 3 (November 10th - November 26th)
+
+## Review and Retrospective
+
+- Sprint 3 Retrospective : <https://txst-my.sharepoint.com/:p:/g/personal/eqe1_txstate_edu/IQBVhQ85JH_wQJcqJeicjviiATDaRFN7rZ1-wTPXxtAT0PI?e=CloSef>
+
+## Burnup Chart
+
+![Burnup_Chart](./img/burnupThree.png)
+
+### Contributions
+
+**Olivia:** Connected favorite recipes from recipe recommendation page to MongoDB, added fertility tracking and the option to choose whether to track fertility or periods as a whole. Also created unit tests that tested three methods related to the period tracking functionality.
+
+- `Jira Task - SCRUM-139: Create a new file that handles the calculation of fertile dates`
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-139)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/63)
+
+- `Jira Task - SCRUM-140: Add onto existing files, such as CSS and UI, to implement the new feature`
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-140)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/68)
+
+- `Jira Task - SCRUM-169: Connect MongoDB to the favorite feature`
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-169)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/77)
+
+- `Jira Task - SCRUM-141: Add the ability to toggle period and fertility tracking in the settings.`
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-141)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/72)
+
+- `Jira Task - SCRUM-144: Create at least 3 unit tests for period tracker`
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-144)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/86)
+
+- `Jira Task - SCRUM-145: Record and analyze results to see if they match with expected results`
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-145)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/87)
+
+- `Jira Task - SCRUM-136: Research macro and micronutrients related to menstrual cycles.`
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-136)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/98)
