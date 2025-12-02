@@ -481,29 +481,68 @@ As someone tracking mental health, I want to see mood trends over the past month
 **Olivia:** Connected favorite recipes from recipe recommendation page to MongoDB, added fertility tracking and the option to choose whether to track fertility or periods as a whole. Also created unit tests that tested three methods related to the period tracking functionality.
 
 - `Jira Task - SCRUM-139: Create a new file that handles the calculation of fertile dates`
+
   - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-139)
   - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/63)
 
 - `Jira Task - SCRUM-140: Add onto existing files, such as CSS and UI, to implement the new feature`
+
   - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-140)
   - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/68)
 
 - `Jira Task - SCRUM-169: Connect MongoDB to the favorite feature`
+
   - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-169)
   - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/77)
 
 - `Jira Task - SCRUM-141: Add the ability to toggle period and fertility tracking in the settings.`
+
   - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-141)
   - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/72)
 
 - `Jira Task - SCRUM-144: Create at least 3 unit tests for period tracker`
+
   - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-144)
   - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/86)
 
 - `Jira Task - SCRUM-145: Record and analyze results to see if they match with expected results`
+
   - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-145)
   - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/87)
 
 - `Jira Task - SCRUM-136: Research macro and micronutrients related to menstrual cycles.`
+
   - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-136)
   - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/98)
+
+  **Prakriti:** I adjusted the way recipes can be fetched, added meal type filter(e.g. breakfast, lunch, dinner, snacks, drinks), added a way to filter recipes based on nutrients, and also created unit tests for the RecipeRecommendation component to validate core functionalities, including cooking tip updates, favorite toggling, and loading state behavior.
+
+- `Jira Task - SCRUM-147 Adjust the way recipes can be fetched`
+
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-147)
+  - [Bitbucket pull request](https://bitbucket.org/%7B678c7291-54a8-409f-b443-135c83419f33%7D/%7B0ba2be23-5a93-434a-bb0b-1233d9c911f6%7D/pull-requests/61)
+
+- `Jira Task - SCRUM-170 real pr- Add meal type filter (e.g., breakfast, lunch, dinner, snacks, drinks). `
+
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-170)
+  - [Bitbucket pull request](https://bitbucket.org/%7B678c7291-54a8-409f-b443-135c83419f33%7D/%7B0ba2be23-5a93-434a-bb0b-1233d9c911f6%7D/pull-requests/73)
+
+- `Jira Task - SCRUM-148 Add a way to filter recipes based on nutrients/ help with period cycle`
+
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-148)
+  - [Bitbucket pull request](https://bitbucket.org/%7B678c7291-54a8-409f-b443-135c83419f33%7D/%7B0ba2be23-5a93-434a-bb0b-1233d9c911f6%7D/pull-requests/82)
+
+- `Jira Task - SCRUM-146 Add more search parameters to the page`
+
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-146)
+  - [Bitbucket pull request](https://bitbucket.org/%7B678c7291-54a8-409f-b443-135c83419f33%7D/%7B0ba2be23-5a93-434a-bb0b-1233d9c911f6%7D/pull-requests/96)
+
+- `Jira Task - SCRUM_155 Implement unit tests for the RecipeRecommendation component to validate core functionalities, including cooking tip updates, favorite toggling, and loading state behavior.`
+
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-155)
+  - [Bitbucket pull request](https://bitbucket.org/%7B678c7291-54a8-409f-b443-135c83419f33%7D/%7B0ba2be23-5a93-434a-bb0b-1233d9c911f6%7D/pull-requests/76)
+
+- `Jira Task - SCRUM-171 Analyze the output with the expectations`
+
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-171)
+  - [Bitbucket pull request](https://bitbucket.org/%7B678c7291-54a8-409f-b443-135c83419f33%7D/%7B0ba2be23-5a93-434a-bb0b-1233d9c911f6%7D/pull-requests/90)
