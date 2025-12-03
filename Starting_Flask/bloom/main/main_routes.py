@@ -108,5 +108,7 @@ def current_user_api():
         "first_name": user.get("first_name"),
         "display_name": user.get("display_name"),
         "track_period_data": user.get("track_period_data", False),
-        "avatar_url": user.get("avatar_url", "/static/img/account-placeholder-image.png")
+        "avatar_url": user.get("avatar_url", "/static/img/account-placeholder-image.png"),
+        "pref_accent_color": user.get("pref_accent_color", "pink"),
+        "pref_font_size": user.get("pref_font_size", "large")
     })
