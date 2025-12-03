@@ -2,7 +2,6 @@ import React, { useState, useEffect } from "react";
 import "./index.css"; // Assuming this is your main CSS
 import MealPlan from './components/MealPlan';
 
-
 // Import Data
 import { RecommendedRecipes } from "./data/constants";
 import { add_recipe, delete_recipe } from "./components/DatabaseConnection";
@@ -15,6 +14,16 @@ import FavoritesList from "./components/FavoritesList";
 import TipOfTheDay from "./components/TipOfTheDay";
 import NavBar from "./components/NavBar"; 
 
+const navThemes = {
+  pink:   { light: '#c9356c', dark: '#ac2858', highlight: '#f48db4' },
+  blue:   { light: '#0056b3', dark: '#004494', highlight: '#4da3ff' },
+  green:  { light: '#1e7e34', dark: '#145523', highlight: '#28a745' },
+  red:    { light: '#b02a37', dark: '#8a1f2a', highlight: '#dc3545' },
+  purple: { light: '#5a359a', dark: '#3d2469', highlight: '#6f42c1' },
+  orange: { light: '#c66410', dark: '#9c4d0b', highlight: '#fd7e14' },
+  yellow: { light: '#d39e00', dark: '#997100', highlight: '#ffc107' }
+};
+
 function App() {
   // State for favorites (shared between lists)
   const [user, setUser] = useState(null); // <- new state for user
@@ -24,7 +33,6 @@ function App() {
   const [error, setError] = useState("");
   const [hasSearched, setHasSearched] = useState(false);
 
-  const [theme, setTheme] = useState("light");
 
     // Fetch user from Flask
   useEffect(() => {
@@ -53,6 +61,41 @@ function App() {
     fetchFavorites();
 }, []);
 
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    const isDarkMode = mediaQuery.matches;
+
+    const theme = isDarkMode ? "dark" : "light";
+    document.body.setAttribute("data-theme", theme);
+
+    const accentColor = (user && user.pref_accent_color) ? user.pref_accent_color : 'pink';
+
+    const themeColors = navThemes[accentColor] || navThemes['pink'];
+    const bgToUse = isDarkMode ? themeColors.dark : themeColors.light;
+
+    const root = document.documentElement;
+    root.style.setProperty('--navbg', bgToUse);
+    root.style.setProperty('--navhl', themeColors.highlight);
+
+    document.body.setAttribute("data-accent-color", accentColor);
+    if (user && user.pref_font_size) {
+        document.body.setAttribute("data-font-size", user.pref_font_size);
+    }
+
+    const handleChange = (e) => {
+        const newDarkMode = e.matches;
+        document.body.setAttribute("data-theme", newDarkMode ? "dark" : "light");
+        
+        const newColors = navThemes[accentColor] || navThemes['pink'];
+        const newBg = newDarkMode ? newColors.dark : newColors.light;
+        root.style.setProperty('--navbg', newBg);
+    };
+
+    mediaQuery.addEventListener("change", handleChange);
+    return () => mediaQuery.removeEventListener("change", handleChange);
+
+  }, [user]); // <--- IMPORTANT: Re-run this when 'user' is fetched!
+
   // Favorite logic stays here, as it's shared state
   const toggleFavorite = (recipe) => {
     if (favorites.find((fav) => fav.id === recipe.id)) {
@@ -64,23 +107,11 @@ function App() {
     }
   };
 
-  // Theme handling
- 
-// On mount, check saved theme or device preference
-  useEffect(() => {
-    const prefersDark = window.matchMedia &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-    const theme = prefersDark ? "dark" : "light";
-    document.body.setAttribute("data-theme", theme);
-  }, []);
-
-
   // Decide which list to show
   const showPopular = !hasSearched && recipes.length === 0;
   const showSearchResults = hasSearched && recipes.length > 0;
 
-  const searchRecipes = async (diet, time, mealType,nutrient, cycle) => {
+  const searchRecipes = async (diet, time, mealType, nutrient, cycle) => {
     setHasSearched(true);
     setLoading(true);
     setError("");
@@ -112,8 +143,7 @@ function App() {
 
     return (
     <>
-     <NavBar/>
-
+      <NavBar/>
 
     <div className="recipe-feature">
       <h2>🔎 Recipe Recommendation</h2>
@@ -138,7 +168,7 @@ function App() {
       )}
       
       {showSearchResults && (
-         <RecipeList
+          <RecipeList
           title="Search Results"
           recipes={recipes}
           favorites={favorites}
