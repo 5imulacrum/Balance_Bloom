@@ -546,3 +546,45 @@ As someone tracking mental health, I want to see mood trends over the past month
 
   - [Jira link](https://cs3398-jawa-fall.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-171)
   - [Bitbucket pull request](https://bitbucket.org/%7B678c7291-54a8-409f-b443-135c83419f33%7D/%7B0ba2be23-5a93-434a-bb0b-1233d9c911f6%7D/pull-requests/90)
+
+  **Jade:** I created Unit Tests for settings, utils, and login routes and pages. Created the calendar for the dashboard, fixed settings responsibilities, journal entry info and popups.
+
+- `Jira Task - SCRUM-166 REAL PR - Splitting the settings page and account page responsibilities`
+
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-166)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/62)
+
+- `Jira Task - SCRUM-109 Selecting mood changes color of entry`
+
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-109)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/70)
+
+- `Jira Task - SCRUM-150 Testing Plan - settings.html`
+
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-150)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/75)
+
+- `Jira Task - SCRUM-151 Test execution - settings.html`
+
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-151)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/80)
+
+- `Jira Task - SCRUM_137 Create a filter button for past entries`
+
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-137)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/84)
+
+- `Jira Task - SCRUM-138 Add completion and error popups`
+
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-138)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/83)
+  
+- `Jira Task - SCRUM-172 Create a functional dashboard that displays a mini calendar`
+
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-172)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/89)
+  
+- `Jira Task - SCRUM-160 REAL PR - Ensure MongoDB is connected properly to display the current user's personal data`
+
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-160)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/97)
