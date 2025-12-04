@@ -18,6 +18,19 @@
 - Database: MongoDB
 - Frameworks / Libraries: Flask (backend API), React (frontend), Express (if used for additional Node services)
 
+## How to Run
+- Create a .venv using the requirements.txt file
+- Create a .env file and include the following:
+
+MONGO_URI = "enter MongoDB connection string here"
+
+FLASK_SECRET= "BLOOM_SUPER_SECRET"
+
+SPOONACULAR_KEY= "enter spoonacular api key here"
+
+- The api keys can be found in the social section of the Team Jawa slack
+- Run the run.py file
+
 ## Features
 
 - Home Page
@@ -626,3 +639,41 @@ As someone tracking mental health, I want to see mood trends over the past month
     
     - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-168)
     - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/100)
+  
+  **Nina:** I created a past entries feature for the mood journal and made it possible for the past features to be filtered by date and the selected mood. I also did unit testing on the filtering and past entry features.
+
+- `Jira Task - SCRUM-133: connect past entries to mongoDB`
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-133)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/65)
+  - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/65/commits)
+  
+- `Jira Task - SCRUM-131: edit Journal entry UI for past entries`
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-131)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/69)
+  - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/69/commits)
+  
+- `Jira Task - SCRUM-134: selecting a past entry makes it viewable`
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-134)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/78)
+  - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/78/commits)
+  
+- `Jira Task - SCRUM-117: ability to filter based on mood `
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-117)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/88)
+  - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/88/commits)
+  
+- `Jira Task - SCRUM-116: ability to filter past journal entries by date `
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-116)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/95)
+  - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/95/commits)
+
+- `Jira Task - SCRUM-152: Creating Unit tests for past journal entries, and sorting and filtering `
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-152)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/101)
+  - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/101/commits)
+  
+- `Jira Task - SCRUM-153: showing journal past entry testing results for NK `
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-153)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/102)
+  - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/102/commits)
+  
