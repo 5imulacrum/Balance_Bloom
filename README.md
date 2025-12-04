@@ -677,3 +677,44 @@ As someone tracking mental health, I want to see mood trends over the past month
   - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/102)
   - [Commits](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/102/commits)
   
+**Gloria:** I designed the website so it has beautiful colors on all pages now, it also has font size being able to be changed. I added error messages for clarifications, and unit test on all these features included light and dark mode.
+
+- `Jira Task - SCRUM-165: add restrictions for creating an account`
+
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-165)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/66)
+
+- `Jira Task - SCRUM-79: Display error messages for login/sign-up`
+
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-79)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/64)
+
+- `Jira Task - SCRUM-164: Make the whole website light/dark mode compatiable`
+
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-164)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/71)
+
+- `Jira Task - SCRUM-142: fix the time stamps through out the app so they match the users time zone`
+
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-142)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/67)
+
+- `Jira Task - SCRUM-154: Create Unit Test for sending and receving emails, Create Unit test for Website Customization, Create Unit Test for Account pfp stuff`
+
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-154)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/91)
+
+- `Jira Task - SCRUM-156: Result of SCRUM-154`
+
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-156)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/92)
+
+- `Jira Task - SCRUM-130: save customizable colors to user in Backend MongoDB`
+
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-130)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/93)
+  
+- `Jira Task - SCRUM-129: Redesign the website so it looks consistent with new customizational colors`
+
+  - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-129)
+  - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/94)
