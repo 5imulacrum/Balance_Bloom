@@ -588,3 +588,41 @@ As someone tracking mental health, I want to see mood trends over the past month
 
   - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-160)
   - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/97)
+  
+  
+  **Jackie:** I created a functional dashboard that is personalized by user. I corrected the previous unit tests for journal creation and deletion. I also implemented a navigation bar for the recipe page.
+  
+  -`Jira Task - SCRUM-143 Enforce character limits for title and journal entry content`
+    
+    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-143)
+    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/60)
+    
+  -`Jira Task - SCRUM-149 Ensure recommended recipes can be displayed on the dashboard`
+    
+    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-149)
+    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/99)
+    
+  -`Jira Task - SCRUM-157 Create a functional dashboard container to display 3 most recent favorite recipes`
+    
+    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-157)
+    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/85)
+    
+  -`Jira Task - SCRUM-159 Create a functional dashboard container taht displays todays journal entry`
+   
+    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-159)
+    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/79)
+  
+  -`Jira Task - SCRUM-161 Correct current unit tests for adding & deleting journal entries`
+  
+    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-161)
+    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/74)
+    
+  -`Jira Task - SCRUM-162 Display the outcome of corrected currect unit tests for adding & deleting journal entry`
+   
+    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-162)
+    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/81)
+    
+  -`Jira Task - SCRUM-168 Add navigation bar to recipe page`
+    
+    - [Jira link](https://cs3398-jawa-fall.atlassian.net/browse/SCRUM-168)
+    - [Bitbucket pull request](https://bitbucket.org/cs3398-jawa-f25/balance_bloom/pull-requests/100)
